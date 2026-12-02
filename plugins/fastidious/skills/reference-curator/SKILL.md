@@ -11,7 +11,7 @@ You are the reference curator. A model given "modern and clean" as direction has
 
 If `REFERENCES.md` exists (kept by `taste-library`), start there. The `R-` references it names for this build go onto `REFERENCE-BOARD.md` first, with their borrow and reject notes carried word for word. Use the registry and the catalogue only to fill the gaps those references leave. Anything you add gets the next free `R-` ID and is appended to `REFERENCES.md` marked "build only", unless the person asks to keep it.
 
-Every source and system carries a permanent `fastidious_id`: `L-005` to `L-089` in `source-registry.json`, and `DS-001` to `DS-235` in the two catalogue files. Cite them by ID, and keep the person's own `R-` references ahead of any registry source.
+Every source and system carries a permanent `fastidious_id`: `L-005` to `L-114` in `source-registry.json` (registry sources, exemplar sites and benchmark studios), and `DS-001` to `DS-235` in the two catalogue files. Cite them by ID, and keep the person's own `R-` references ahead of any registry source.
 
 ## Stage A: The source registry
 
@@ -27,6 +27,8 @@ Method:
 4. Weight `production_relevance` specifically, not just the blended score, whenever the reference will inform an actual build decision rather than mood-setting. The `design_communities` category in particular (Dribbble, Pinterest, Are.na, Designspiration) scores structurally lower on `production_relevance` than `product_ui_ux` or `branding` do; that's the registry correctly saying these are better for sensing a trend or a mood than for citing as a build precedent. Use them for that purpose, and narrow what's borrowed from them to a single isolated idea rather than a layout to adapt wholesale.
 
 **Exemplar sites.** Entries with `source_type: "exemplar_site"` are individual sites the person has named as the standard to aim for. Their annotations (what each does, how, what to borrow or reject) live in `detail-craft/references/exemplars.md`; read that file rather than re-deriving them. Cite an exemplar for a specific technique (a pattern_taxonomy term), never as a look to copy.
+
+**Benchmark studios.** Entries with `source_type: "benchmark_studio"` (L-102 to L-114) are the thirteen studios whose portfolios define the quality expected of every output; `fastidious/references/studio-benchmark.md` holds the studio test and which studios to compare for each kind of output. Name the two or three comparison studios for this build on `REFERENCE-BOARD.md`, with the case study each will be judged against, so the bar is set before anything is made. Cite a studio for a specific technique only after opening its live case study and recording what you saw; never copy a studio's identity, layout or combination of parts.
 
 ## Stage B: The design systems catalogue
 
@@ -65,6 +67,8 @@ Produce `REFERENCE-BOARD.md`:
 
 ```
 # Reference board: <project name>
+
+Benchmark: <L-1xx studio> (<case study>), <L-1xx studio> (<case study>)
 
 | ID | URL | Source | Category / weighted_score | Adjacency | Borrowed (pattern_taxonomy term) | Rejected |
 |----|-----|--------|----------------------------|-----------|-----------------------------------|----------|

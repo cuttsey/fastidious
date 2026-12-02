@@ -2,6 +2,24 @@
 
 All notable changes to this repository. Versions follow [Semantic Versioning](https://semver.org/).
 
+## Fastidious 1.7.0: 2026-12-02
+
+### Added
+
+- The studio benchmark, `fastidious/references/studio-benchmark.md`: thirteen studios (Holographik, Twenty Nine, Porto Rocha, Bakken & Bæck, Phantom, Verve, HOW+HOW, ToyFight, Analogue, Ragged Edge, Studio Dumbar, Bleed and Koto) define the quality expected from every output. It sets out the studio test, the ten qualities the benchmark shares, and which studios to compare for each kind of output.
+- The thirteen studios in `source-registry.json` as `benchmark_studio` entries, L-102 to L-114.
+- Seven component libraries in `parts-librarian`, sorted by licence: Magic UI, Motion Primitives, Cult UI and affectUI (MIT, parts shelf candidates); Animate UI, React Bits and Aceternity UI (install only, as their licences forbid redistributing source).
+
+### Changed
+
+- House rules: a new first rule, studio-portfolio quality for every output, from a whole site to a single hover.
+- `studio-conductor`: the studio test joins the Assure phase and its exit gate.
+- `build-sequencer`: the premium bar gains a tenth marker, studio-portfolio quality.
+- `reference-curator`: names the comparison studios and case studies on `REFERENCE-BOARD.md` before anything is made.
+- `taste-library`: the benchmark sets the floor for what the personal library keeps; ID ranges updated.
+- `parts-librarian`: gate 1 rejects licences that forbid redistributing source; a build stacks at most one outside animated library.
+- `motion-choreographer`: a composition rule allowing one outside library per build.
+
 ## Fastidious 1.6.0: 2026-11-22
 
 ### Added

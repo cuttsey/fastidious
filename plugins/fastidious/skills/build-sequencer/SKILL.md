@@ -40,7 +40,7 @@ Do not invoke a later-stage specialist until the file the previous stage was mea
 
 ## The premium bar
 
-A build that passes accessibility and performance can still look AI-made. Check every signed-off build against these markers before calling it finished. Each failure is returned to the stage that owns it, named below, and the build is checked again.
+A build that passes accessibility and performance can still look AI-made. Check every signed-off build against these ten markers before calling it finished. Each failure is returned to the stage that owns it, named below, and the build is checked again.
 
 1. **One signature, statable in a sentence.** The site has one signature object or interaction, describable in a single sentence naming the object, how the visitor acts on it, and what it pays off. Owner: `narrative-architect` or `interaction-minimum-designer`.
 2. **Copy built on facts.** Headlines carry real quantities, durations, places or process details from `FACTS.md`. Any line a competitor could publish unchanged fails. No vague superlatives ("seamless", "cutting-edge", "elevate"). Owner: `positioning-strategist`.
@@ -51,3 +51,4 @@ A build that passes accessibility and performance can still look AI-made. Check 
 7. **No AI defaults.** None of: purple or blue-violet gradients on white; emoji used as feature icons; a centred row of three identical feature cards; a dark page with a single neon accent; a warm off-white page with a serif headline and one terracotta accent. Any of these is allowed only when a named `R-` reference led there, and the reference is cited. Owner: `reference-curator`.
 8. **Style persists.** A project-root `CLAUDE.md` records the signature, tokens, motion vocabulary and copy rules, so later edits stay in style. Owner: `build-sequencer`.
 9. **Registry type only.** No basic or generic face (Arial, Helvetica, Georgia, Times, system-ui, Roboto, Menlo and the like) anywhere in the build, except a generic keyword as the last fallback in a stack. Every face comes from `font-registry`, set through `--fd-display`, `--fd-body` and `--fd-mono`. Owner: `font-registry`.
+10. **Studio-portfolio quality.** Set beside the strongest comparable case study from two or three of the thirteen benchmark studios in `fastidious/references/studio-benchmark.md`, the build could sit in that portfolio without being its weakest piece. Record the studios, case study and verdict as a `D-` decision. Owner: the stage named in the verdict as owning the gap.
