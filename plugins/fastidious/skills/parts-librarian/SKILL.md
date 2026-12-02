@@ -27,7 +27,7 @@ React, Tailwind and Motion component kits are candidates, sorted by licence. Eac
 - **Parts shelf candidates** go through the five gates like any other source, and are normalised: tokens instead of values, demo content removed, a framework-neutral module with the React version kept alongside.
 - **Install only** means the licence allows use inside a client's site but forbids redistributing the components themselves. Fastidious is published under MIT, so their code never enters `parts/`, `recipes/` or `examples/`. A build may install a component from them directly from the source, restyled to the build's tokens, and it must still pass gates 2 to 4 before it ships. Record the library, component and licence in the build's `## Parts used`.
 - **Stack one, not five.** A build draws on at most one outside animated library, alongside shadcn/ui when the build uses it. Parts from `parts/` do not count, because they are already normalised to one sign system. Two libraries in one build is a collage; see motion-choreographer's composition rules.
-- **Quality bar.** A component is admitted only if it would sit in a case study from the benchmark studios in `fastidious/references/studio-benchmark.md`. Most of a kit's catalogue will not.
+- **Quality bar.** A component is admitted only if it would sit in one of the benchmark works in `fastidious/references/benchmark-works.md`. Most of a kit's catalogue will not.
 
 ## Admission: five gates
 

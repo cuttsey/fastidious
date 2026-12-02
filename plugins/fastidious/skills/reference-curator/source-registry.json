@@ -2530,7 +2530,7 @@
     {
       "id": "bench_holographik",
       "name": "Holographik (benchmark studio)",
-      "url": "https://holographik.co/",
+      "url": "https://holographik.co/work",
       "category": "branding",
       "subcategories": [
         "benchmark",
@@ -2553,13 +2553,13 @@
         "benchmark"
       ],
       "weighted_score": 8.5,
-      "provenance": "user_supplied_benchmark_2026-12-02; the quality bar for every output, see fastidious/references/studio-benchmark.md; scores set to fit the schema, not measured",
+      "provenance": "user_supplied_benchmark_2026-12-02; the studio's client work is the quality bar for every output, inventoried with B- IDs in fastidious/references/benchmark-works.md; the studio's own site is not the benchmark; scores set to fit the schema, not measured",
       "fastidious_id": "L-102"
     },
     {
       "id": "bench_twenty_nine",
       "name": "Twenty Nine (benchmark studio)",
-      "url": "https://xxix.co/",
+      "url": "https://www.xxix.co/work",
       "category": "web_design",
       "subcategories": [
         "benchmark",
@@ -2581,13 +2581,13 @@
         "benchmark"
       ],
       "weighted_score": 8.5,
-      "provenance": "user_supplied_benchmark_2026-12-02; the quality bar for every output, see fastidious/references/studio-benchmark.md; scores set to fit the schema, not measured",
+      "provenance": "user_supplied_benchmark_2026-12-02; the studio's client work is the quality bar for every output, inventoried with B- IDs in fastidious/references/benchmark-works.md; the studio's own site is not the benchmark; scores set to fit the schema, not measured",
       "fastidious_id": "L-103"
     },
     {
       "id": "bench_porto_rocha",
       "name": "Porto Rocha (benchmark studio)",
-      "url": "https://portorocha.com/",
+      "url": "https://www.portorocha.com/",
       "category": "branding",
       "subcategories": [
         "benchmark",
@@ -2609,13 +2609,13 @@
         "benchmark"
       ],
       "weighted_score": 8.5,
-      "provenance": "user_supplied_benchmark_2026-12-02; the quality bar for every output, see fastidious/references/studio-benchmark.md; scores set to fit the schema, not measured",
+      "provenance": "user_supplied_benchmark_2026-12-02; the studio's client work is the quality bar for every output, inventoried with B- IDs in fastidious/references/benchmark-works.md; the studio's own site is not the benchmark; scores set to fit the schema, not measured",
       "fastidious_id": "L-104"
     },
     {
       "id": "bench_bakken_baeck",
       "name": "Bakken & Bæck (benchmark studio)",
-      "url": "https://bakkenbaeck.com/",
+      "url": "https://bakkenbaeck.com/work",
       "category": "product_ui_ux",
       "subcategories": [
         "benchmark",
@@ -2637,7 +2637,7 @@
         "benchmark"
       ],
       "weighted_score": 8.5,
-      "provenance": "user_supplied_benchmark_2026-12-02; the quality bar for every output, see fastidious/references/studio-benchmark.md; scores set to fit the schema, not measured",
+      "provenance": "user_supplied_benchmark_2026-12-02; the studio's client work is the quality bar for every output, inventoried with B- IDs in fastidious/references/benchmark-works.md; the studio's own site is not the benchmark; scores set to fit the schema, not measured",
       "fastidious_id": "L-105"
     },
     {
@@ -2665,13 +2665,13 @@
         "benchmark"
       ],
       "weighted_score": 8.5,
-      "provenance": "user_supplied_benchmark_2026-12-02; the quality bar for every output, see fastidious/references/studio-benchmark.md; scores set to fit the schema, not measured",
+      "provenance": "user_supplied_benchmark_2026-12-02; the studio's client work is the quality bar for every output, inventoried with B- IDs in fastidious/references/benchmark-works.md; the studio's own site is not the benchmark; scores set to fit the schema, not measured",
       "fastidious_id": "L-106"
     },
     {
       "id": "bench_verve",
       "name": "Verve (benchmark studio)",
-      "url": "https://verveagency.com/",
+      "url": "https://verveagency.com/work",
       "category": "branding",
       "subcategories": [
         "benchmark",
@@ -2692,13 +2692,13 @@
         "benchmark"
       ],
       "weighted_score": 8.5,
-      "provenance": "user_supplied_benchmark_2026-12-02; the quality bar for every output, see fastidious/references/studio-benchmark.md; scores set to fit the schema, not measured",
+      "provenance": "user_supplied_benchmark_2026-12-02; the studio's client work is the quality bar for every output, inventoried with B- IDs in fastidious/references/benchmark-works.md; the studio's own site is not the benchmark; scores set to fit the schema, not measured",
       "fastidious_id": "L-107"
     },
     {
       "id": "bench_how_and_how",
       "name": "HOW+HOW (benchmark studio)",
-      "url": "https://how.studio/",
+      "url": "https://how.studio/work",
       "category": "branding",
       "subcategories": [
         "benchmark",
@@ -2719,13 +2719,13 @@
         "benchmark"
       ],
       "weighted_score": 8.5,
-      "provenance": "user_supplied_benchmark_2026-12-02; the quality bar for every output, see fastidious/references/studio-benchmark.md; scores set to fit the schema, not measured",
+      "provenance": "user_supplied_benchmark_2026-12-02; the studio's client work is the quality bar for every output, inventoried with B- IDs in fastidious/references/benchmark-works.md; the studio's own site is not the benchmark; scores set to fit the schema, not measured",
       "fastidious_id": "L-108"
     },
     {
       "id": "bench_toyfight",
       "name": "ToyFight (benchmark studio)",
-      "url": "https://toyfight.co/",
+      "url": "https://toyfight.co/work",
       "category": "web_design",
       "subcategories": [
         "benchmark",
@@ -2747,13 +2747,13 @@
         "benchmark"
       ],
       "weighted_score": 8.5,
-      "provenance": "user_supplied_benchmark_2026-12-02; the quality bar for every output, see fastidious/references/studio-benchmark.md; scores set to fit the schema, not measured",
+      "provenance": "user_supplied_benchmark_2026-12-02; the studio's client work is the quality bar for every output, inventoried with B- IDs in fastidious/references/benchmark-works.md; the studio's own site is not the benchmark; scores set to fit the schema, not measured",
       "fastidious_id": "L-109"
     },
     {
       "id": "bench_analogue",
       "name": "Analogue (benchmark studio)",
-      "url": "https://analogueagency.com/",
+      "url": "https://www.analogueagency.com/cases-overview",
       "category": "web_design",
       "subcategories": [
         "benchmark",
@@ -2775,13 +2775,13 @@
         "benchmark"
       ],
       "weighted_score": 8.5,
-      "provenance": "user_supplied_benchmark_2026-12-02; the quality bar for every output, see fastidious/references/studio-benchmark.md; scores set to fit the schema, not measured",
+      "provenance": "user_supplied_benchmark_2026-12-02; the studio's client work is the quality bar for every output, inventoried with B- IDs in fastidious/references/benchmark-works.md; the studio's own site is not the benchmark; scores set to fit the schema, not measured",
       "fastidious_id": "L-110"
     },
     {
       "id": "bench_ragged_edge",
       "name": "Ragged Edge (benchmark studio)",
-      "url": "https://raggededge.com/",
+      "url": "https://raggededge.com/partnerships/everything",
       "category": "branding",
       "subcategories": [
         "benchmark",
@@ -2802,13 +2802,13 @@
         "benchmark"
       ],
       "weighted_score": 8.5,
-      "provenance": "user_supplied_benchmark_2026-12-02; the quality bar for every output, see fastidious/references/studio-benchmark.md; scores set to fit the schema, not measured",
+      "provenance": "user_supplied_benchmark_2026-12-02; the studio's client work is the quality bar for every output, inventoried with B- IDs in fastidious/references/benchmark-works.md; the studio's own site is not the benchmark; scores set to fit the schema, not measured",
       "fastidious_id": "L-111"
     },
     {
       "id": "bench_studio_dumbar",
       "name": "Studio Dumbar (benchmark studio)",
-      "url": "https://studiodumbar.com/",
+      "url": "https://studiodumbar.com/work",
       "category": "branding",
       "subcategories": [
         "benchmark",
@@ -2831,13 +2831,13 @@
         "benchmark"
       ],
       "weighted_score": 8.5,
-      "provenance": "user_supplied_benchmark_2026-12-02; the quality bar for every output, see fastidious/references/studio-benchmark.md; scores set to fit the schema, not measured",
+      "provenance": "user_supplied_benchmark_2026-12-02; the studio's client work is the quality bar for every output, inventoried with B- IDs in fastidious/references/benchmark-works.md; the studio's own site is not the benchmark; scores set to fit the schema, not measured",
       "fastidious_id": "L-112"
     },
     {
       "id": "bench_bleed",
       "name": "Bleed (benchmark studio)",
-      "url": "https://bleed.com/",
+      "url": "https://bleed.com/work",
       "category": "branding",
       "subcategories": [
         "benchmark",
@@ -2858,13 +2858,13 @@
         "benchmark"
       ],
       "weighted_score": 8.5,
-      "provenance": "user_supplied_benchmark_2026-12-02; the quality bar for every output, see fastidious/references/studio-benchmark.md; scores set to fit the schema, not measured",
+      "provenance": "user_supplied_benchmark_2026-12-02; the studio's client work is the quality bar for every output, inventoried with B- IDs in fastidious/references/benchmark-works.md; the studio's own site is not the benchmark; scores set to fit the schema, not measured",
       "fastidious_id": "L-113"
     },
     {
       "id": "bench_koto",
       "name": "Koto (benchmark studio)",
-      "url": "https://koto.com/",
+      "url": "https://koto.com/work",
       "category": "branding",
       "subcategories": [
         "benchmark",
@@ -2885,7 +2885,7 @@
         "benchmark"
       ],
       "weighted_score": 8.5,
-      "provenance": "user_supplied_benchmark_2026-12-02; the quality bar for every output, see fastidious/references/studio-benchmark.md; scores set to fit the schema, not measured",
+      "provenance": "user_supplied_benchmark_2026-12-02; the studio's client work is the quality bar for every output, inventoried with B- IDs in fastidious/references/benchmark-works.md; the studio's own site is not the benchmark; scores set to fit the schema, not measured",
       "fastidious_id": "L-114"
     }
   ],

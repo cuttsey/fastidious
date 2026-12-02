@@ -34,7 +34,7 @@ Next free ID: R-003
 - **Fit:** `direct` (similar industry, register and audience) or `aspirational`.
 - **From:** `own`, the registry ID (`L-xxx`) when it came from the source registry, or the catalogue ID (`DS-xxx`) when it came from the design systems catalogue.
 
-IDs follow reference-curator's data files, where each entry carries the same `fastidious_id`: L-001 to L-004 are reserved for the third-party skill packages, L-005 to L-089 are the 85 registry sources, L-090 to L-101 are the exemplar sites, L-102 to L-114 are the benchmark studios that set the quality bar (see `fastidious/references/studio-benchmark.md`), and DS-001 to DS-235 are the production design systems. A design system is a structure reference: borrow how it organises and names components, never its values without fetching the live page. When the person pastes a references table of their own, in this format or close to it, adopt it as it is, keep their IDs and wording, and fill only the columns they left empty, saying which ones you filled.
+IDs follow reference-curator's data files, where each entry carries the same `fastidious_id`: L-001 to L-004 are reserved for the third-party skill packages, L-005 to L-089 are the 85 registry sources, L-090 to L-101 are the exemplar sites, L-102 to L-114 are the benchmark studios, whose client work (`B-` IDs in `fastidious/references/benchmark-works.md`) sets the quality bar, and DS-001 to DS-235 are the production design systems. A design system is a structure reference: borrow how it organises and names components, never its values without fetching the live page. When the person pastes a references table of their own, in this format or close to it, adopt it as it is, keep their IDs and wording, and fill only the columns they left empty, saying which ones you filled.
 
 ## Start from the person's own library
 
@@ -78,7 +78,7 @@ When briefing reference-curator, say so directly: "Start from R-004, R-009 and R
 
 ## Keep the bar rising
 
-The floor is fixed by the benchmark studios in `fastidious/references/studio-benchmark.md`: a reference the person keeps should show work at that level or teach one technique that does. At the end of each project:
+The floor is fixed by the benchmark works in `fastidious/references/benchmark-works.md`: a reference the person keeps should show work at that level or teach one technique that does. At the end of each project:
 
 - Offer to send the project's best new references back to the personal library, with their notes and images. Only the person decides what enters it.
 - Retire the weakest reference and add the best thing met during the project. Retiring changes status; the ID stays taken.

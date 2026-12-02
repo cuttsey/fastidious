@@ -28,7 +28,7 @@ Method:
 
 **Exemplar sites.** Entries with `source_type: "exemplar_site"` are individual sites the person has named as the standard to aim for. Their annotations (what each does, how, what to borrow or reject) live in `detail-craft/references/exemplars.md`; read that file rather than re-deriving them. Cite an exemplar for a specific technique (a pattern_taxonomy term), never as a look to copy.
 
-**Benchmark studios.** Entries with `source_type: "benchmark_studio"` (L-102 to L-114) are the thirteen studios whose portfolios define the quality expected of every output; `fastidious/references/studio-benchmark.md` holds the studio test and which studios to compare for each kind of output. Name the two or three comparison studios for this build on `REFERENCE-BOARD.md`, with the case study each will be judged against, so the bar is set before anything is made. Cite a studio for a specific technique only after opening its live case study and recording what you saw; never copy a studio's identity, layout or combination of parts.
+**Benchmark studios and works.** Entries with `source_type: "benchmark_studio"` (L-102 to L-114) are the thirteen studios whose client work defines the quality expected of every output. The benchmark is that work, inventoried with permanent `B-` IDs in `fastidious/references/benchmark-works.md`, never the studios' own websites. Before anything is made, name on `REFERENCE-BOARD.md` the two or three `B-` works of the same kind the build will be judged against, and study any that are not yet studied (open the case study and the live client site, look at screenshots, annotate in `benchmark-works.md`). A studied work may also be cited for a specific technique; never copy its identity, layout or combination of parts.
 
 ## Stage B: The design systems catalogue
 
@@ -68,7 +68,7 @@ Produce `REFERENCE-BOARD.md`:
 ```
 # Reference board: <project name>
 
-Benchmark: <L-1xx studio> (<case study>), <L-1xx studio> (<case study>)
+Benchmark: B-xxx <work> (<studio>), B-xxx <work> (<studio>)
 
 | ID | URL | Source | Category / weighted_score | Adjacency | Borrowed (pattern_taxonomy term) | Rejected |
 |----|-----|--------|----------------------------|-----------|-----------------------------------|----------|

@@ -6,7 +6,8 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ### Added
 
-- The studio benchmark, `fastidious/references/studio-benchmark.md`: thirteen studios (Holographik, Twenty Nine, Porto Rocha, Bakken & Bæck, Phantom, Verve, HOW+HOW, ToyFight, Analogue, Ragged Edge, Studio Dumbar, Bleed and Koto) define the quality expected from every output. It sets out the studio test, the ten qualities the benchmark shares, and which studios to compare for each kind of output.
+- The studio benchmark, `fastidious/references/studio-benchmark.md`: thirteen studios (Holographik, Twenty Nine, Porto Rocha, Bakken & Bæck, Phantom, Verve, HOW+HOW, ToyFight, Analogue, Ragged Edge, Studio Dumbar, Bleed and Koto) define the quality expected from every output. The benchmark is their client work, never their own websites. It sets out the studio test, the standards the work holds and which works to compare for each kind of output.
+- `fastidious/references/benchmark-works.md` and `benchmark-works.json`: an inventory of 507 works from the thirteen portfolios, each with a permanent `B-` ID, type and case study link. ToyFight and Holographik are only partly listed, as their indexes load in script.
 - The thirteen studios in `source-registry.json` as `benchmark_studio` entries, L-102 to L-114.
 - Seven component libraries in `parts-librarian`, sorted by licence: Magic UI, Motion Primitives, Cult UI and affectUI (MIT, parts shelf candidates); Animate UI, React Bits and Aceternity UI (install only, as their licences forbid redistributing source).
 
