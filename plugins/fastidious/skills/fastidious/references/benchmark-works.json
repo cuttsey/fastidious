@@ -34,14 +34,16 @@
           "kind": "Brand identity, website",
           "url": "",
           "id": "B-004",
-          "studied": false
+          "studied": true,
+          "studied_on": "2026-12-02"
         },
         {
           "title": "Paul Kalkbrenner",
           "kind": "Art direction, website",
           "url": "",
           "id": "B-005",
-          "studied": false
+          "studied": true,
+          "studied_on": "2026-12-02"
         },
         {
           "title": "Trawelt",
@@ -77,7 +79,8 @@
           "kind": "",
           "url": "https://www.xxix.co/work/salt-and-stone",
           "id": "B-009",
-          "studied": false
+          "studied": true,
+          "studied_on": "2026-12-02"
         },
         {
           "title": "CivLab",
@@ -526,7 +529,8 @@
           "kind": "Rebrand and design system",
           "url": "https://www.portorocha.com/tinder",
           "id": "B-072",
-          "studied": false
+          "studied": true,
+          "studied_on": "2026-12-02"
         },
         {
           "title": "FURSYS",
@@ -877,14 +881,16 @@
           "kind": "Brand, web, product",
           "url": "https://bakkenbaeck.com/case/sierra",
           "id": "B-121",
-          "studied": false
+          "studied": true,
+          "studied_on": "2026-12-02"
         },
         {
           "title": "Parallel",
           "kind": "Brand, web, product",
           "url": "https://bakkenbaeck.com/case/parallel",
           "id": "B-122",
-          "studied": false
+          "studied": true,
+          "studied_on": "2026-12-02"
         },
         {
           "title": "n8n",
@@ -1130,7 +1136,8 @@
           "kind": "WebGL website",
           "url": "https://phantom.land/projects/dojacat-clubvie",
           "id": "B-156",
-          "studied": false
+          "studied": true,
+          "studied_on": "2026-12-02"
         },
         {
           "title": "Johnnie Walker Festive Greetings (Diageo, 2025)",
@@ -1193,7 +1200,8 @@
           "kind": "Explorable website",
           "url": "https://phantom.land/projects/ai-compass",
           "id": "B-165",
-          "studied": false
+          "studied": true,
+          "studied_on": "2026-12-02"
         },
         {
           "title": "Diamond Valley (Google, 2024)",
@@ -1354,7 +1362,8 @@
           "kind": "3D interactive tool",
           "url": "https://phantom.land/projects/home-truths",
           "id": "B-188",
-          "studied": false
+          "studied": true,
+          "studied_on": "2026-12-02"
         },
         {
           "title": "Help my AI (Zendesk, 2023)",
@@ -1712,7 +1721,8 @@
           "kind": "Mascot-led identity",
           "url": "https://verveagency.com/work/inbox-monster-mascot-led-branding",
           "id": "B-238",
-          "studied": false
+          "studied": true,
+          "studied_on": "2026-12-02"
         },
         {
           "title": "Findest",
@@ -1846,7 +1856,8 @@
           "kind": "Name, strategy, identity, website",
           "url": "https://how.studio/work/meteoric",
           "id": "B-256",
-          "studied": false
+          "studied": true,
+          "studied_on": "2026-12-02"
         },
         {
           "title": "Bristol Dockyards",
@@ -2092,7 +2103,8 @@
           "kind": "Website, marketing",
           "url": "https://toyfight.co/work/ink",
           "id": "B-290",
-          "studied": false
+          "studied": true,
+          "studied_on": "2026-12-02"
         }
       ]
     },
@@ -2121,7 +2133,8 @@
           "kind": "Campaign website",
           "url": "https://www.analogueagency.com/case/vitra",
           "id": "B-293",
-          "studied": false
+          "studied": true,
+          "studied_on": "2026-12-02"
         },
         {
           "title": "Honeybalm",
@@ -2381,7 +2394,8 @@
           "kind": "Rebrand and campaign",
           "url": "https://raggededge.com/partnerships/granola",
           "id": "B-329",
-          "studied": false
+          "studied": true,
+          "studied_on": "2026-12-02"
         },
         {
           "title": "Palmetto",
@@ -2395,7 +2409,8 @@
           "kind": "Rebrand",
           "url": "https://raggededge.com/partnerships/wise",
           "id": "B-331",
-          "studied": false
+          "studied": true,
+          "studied_on": "2026-12-02"
         },
         {
           "title": "Papier",
@@ -2634,7 +2649,8 @@
           "kind": "",
           "url": "https://studiodumbar.com/work/utah-jazz-25-26",
           "id": "B-364",
-          "studied": false
+          "studied": true,
+          "studied_on": "2026-12-02"
         },
         {
           "title": "OpenAI DevDay 2025",
@@ -3160,7 +3176,8 @@
           "kind": "Identity, design system, motion, digital",
           "url": "https://bleed.com/work/sanity",
           "id": "B-438",
-          "studied": false
+          "studied": true,
+          "studied_on": "2026-12-02"
         },
         {
           "title": "Edra",
@@ -3307,7 +3324,8 @@
           "kind": "Naming, identity, UX/UI",
           "url": "https://bleed.com/work/sbanken",
           "id": "B-459",
-          "studied": false
+          "studied": true,
+          "studied_on": "2026-12-02"
         },
         {
           "title": "The National Museum",
@@ -3399,14 +3417,16 @@
           "kind": "",
           "url": "https://koto.com/projects/amazon",
           "id": "B-471",
-          "studied": false
+          "studied": true,
+          "studied_on": "2026-12-02"
         },
         {
           "title": "Nubank",
           "kind": "",
           "url": "https://koto.com/projects/nubank",
           "id": "B-472",
-          "studied": false
+          "studied": true,
+          "studied_on": "2026-12-02"
         },
         {
           "title": "Oxford Street",

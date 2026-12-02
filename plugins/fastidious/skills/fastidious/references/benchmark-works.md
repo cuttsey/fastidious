@@ -604,4 +604,178 @@ Inventoried 2 December 2026 from each studio's portfolio index: 507 works. Every
 
 ## Studied works
 
-None yet. For each work studied, add: the ID, what it is, the idea it performs, the details worth learning, and what not to take, in the form used in `detail-craft/references/exemplars.md`. Record the live client URL where there is one.
+Studied 2 December 2026 in Chrome at 1470 x 812 (and 1512 x 785), with each live client site and case study opened, scrolled and probed for type, colour and build. Where the live site has changed since the studio's work, that is noted. The synthesis of what these works share is in `great-websites.md`.
+### B-121 Sierra (Bakken & Bæck)
+
+Looked at: sierra.ai.
+- Case study: one-sentence claim as H1, then table (Starting point / Outcome / Tech stack / Credits). Stack React, Next, Tailwind, Framer Motion, React Aria, Rive, Sanity. Credits list film, CG, motion, sound partners.
+- Live: hero is a full-bleed film of a sleeping baby on a parent's shoulder, not a robot; AI made human. Glass chat bubble floats over the film ("Hi Kay, it's Dr. Patel's office...") = product shown inside the life it serves.
+- Type: GT America, weight 400 at 65px, tracking -1.3px, two short lines. Restraint: no bold anywhere in the hero.
+- Colour: warm near-black #302e2d text, one deep green #006838 for actions and mark; blurred nature gradients (green/teal) as card fields instead of illustrations.
+- Rhythm: hero film > logo wall (30 marks, greyed) > centred two-line claim > big gradient card + three cards > quotes with named people.
+- Lesson: an AI company's site with no AI clichés. Humanity in film, calm type, one colour, proof by logos and named quotes.
+
+### B-122 Parallel (Bakken & Bæck)
+
+Looked at: parallel.ai.
+- Type: Gerstner Programm (36px/500) for statements, FT System Mono uppercase for buttons, tabs and labels. Two voices: sans speaks, mono operates.
+- Colour: near-black #181818 on white, warm grey panels, one orange #fb631b reserved for the primary action and for highlighting what the agent retrieved.
+- Structure: hairline vertical rails frame the content column all the way down, like a document margin; logo wall; a ranked proof panel ("#1 on the Artificial Analysis Search Index"); product demos as live-looking UI on sky / orange fields.
+- Signature: a HUMAN / MACHINE switch fixed at the bottom. Machine turns the whole site into its markdown, links and all, the way an agent reads it (URL becomes /ai). The site performs the product: web search built for AI. One toggle, whole idea.
+- Demos show the product doing the job (orange highlights of retrieved facts inside an agent answer) rather than describing it.
+
+### B-329 Granola (Ragged Edge)
+
+Looked at: granola.ai.
+- Type: Quadrant, a characterful text serif, set huge (100px, weight 400, -2px tracking) for headlines; Melange for body. A notebook voice, not a tech voice.
+- Colour: ink #292929 on white and paper greys, one olive green for the download button, a chartreuse field for the Chat chapter, near-black chapter for proof.
+- Material world: paper. Product windows sit on painted landscapes and pencilled, oversized handwritten letterforms (scribbled "Notes" behind the app icons). The product's world (handwritten notes made good) is the texture.
+- Product UI is the hero and is real (a meeting note with a Brief, a live-typing chat box "What did I promise to do in my meetings t|").
+- Voice at every seam: the cookie banner reads "OK with Cookies? Not the granola kind."
+- Structure: floating pill nav that fills on scroll; sticky left index (Before / In / After the meeting) beside scrolling demos; app-store rating as proof.
+
+### B-438 Sanity (Bleed; Bakken & Bæck lists its product work as B-135)
+
+Looked at: case bleed.com/work/sanity, live sanity.io.
+- Case study: three-column editorial opener (category / brief text / services), credits in a mono italic, then a stacked collage of dithered and halftoned portraits, a black film frame with one line ("Content doesn't live in one place."), then the letterforms shown huge with their orange bezier handles: the construction of the type is part of the story.
+- Live: Waldenburg (a grotesk) for all statements at weight 400; IBM Plex Mono uppercase for nav, labels and data. Black #0b0b0b on white, one red-orange for the main action.
+- Signature texture: a dither / halftone dot screen. It sits behind section headlines as a highlight block, inside stat tiles, at the corners of buttons, and as pixel-block icons (44 canvases animate them). One texture, used everywhere, carries the identity across marketing and product.
+- Ground: a faint square grid behind everything, like a schema; sections are boxed by hairlines.
+- Proof: logo strip interleaved with numbers (50k, 98%, 80h) each in its own dithered cell, then named customer quotes with photography.
+- Lesson: the brand's texture is derived from the subject (structured content = pixels on a grid), and the same device works at 16px and full bleed.
+
+### B-293 Vitra, 100 years of Panton (Analogue)
+
+Looked at: analogueagency.com/case/vitra.
+- Idea: a centenary site that behaves the way Panton designed, colour first and form fluid; "not an archive of a career". Seven "worlds" built from his curves; choose a card and you enter its world, where the colour sets the atmosphere.
+- Motion: shapes morph like liquid plastic; transitions "melt" rather than load. Case opens on a tilting card whose purple field and red blob morph as you scroll; next a full-bleed orange four-pointed curve form around the wordmark.
+- Colour: seven original Pantone codes as the palette, with soft light blue and deep burgundy as breathing space. Big flat fields of pure colour, edge to edge.
+- Type: Vitra's own typeface pushed (weight, spacing, scale, caps), not replaced.
+- Participation: a live scoreboard where the public voted the colours of the 2026 limited edition. The site is something you take part in, tied to a real product decision, and a social campaign drove the votes.
+- UI: a pill tab bar (Intro / Colours / About) over the fields; device shots photographed on deep blue velvet and in real interiors.
+- Case study craft: deliverables listed by year; huge one-paragraph claim; renders of the real product in rooms alongside the screens.
+
+### B-290 Ink Games (ToyFight)
+
+Looked at: inkgames.com.
+- Type: Ruder Plakat LL (Lineto's poster face) uppercase at 225px, weight 400, tightly packed lines: the headline is a poster. Small mono labels with a square bullet ("■ INKGAMES") as the editorial system.
+- Hero: "JOIN THE NEW ERA OF GAMING" filling the screen, with glossy 3D game objects (coins, dice, characters, a bow-wielding bird) orbiting it and a game card rising through the middle. The product's own cast is the decoration.
+- Chapters switch ground: near-black #0b0f10, then a full violet field with dark-purple type, then black again; neon lime / blue / violet card colours from the games.
+- Motion: photographs and game stills sit in perspective-skewed frames that straighten as they scroll in; colour cards rotate in 3D to reveal artwork ("PLAY / Build your kingdom", "WIN", "EARN"); headings reveal line by line through masks.
+- People: the studio's own team photographed at work, framed as skewed cards, so a game company shows makers, not just characters.
+- News as a plain ledger (date, category, title) after all the spectacle: quiet information inside a loud world.
+
+### B-165 AI Compass, B-188 Home Truths and B-156 Doja Cat: Club Vie (Phantom)
+- AI Compass: complexity becomes a place. Three business areas as planets in a calm "intergalactic expanse"; glassy spheres in orbit rings on warm umber. Toggle between foundational and advanced knowledge (one switch personalises depth). Deliberately slow against fast AI news: room to pause, ambient sound, gentle motion. Measured: CTR 0.37% vs 0.11% benchmark, 717 hours of engagement.
+- Home Truths: your own day in an isometric, real-time 3D flat. Each action (making coffee, choosing products) reveals its environmental cost. Light changes with the hour; soft PCSS shadows; Web Audio for key moments. Hit six-month targets in the first month; 31% C-suite audience. Lesson: make the abstract personal by putting it in the visitor's own routine.
+- Club Vie: the album launch as a night out in WebGL. A holding scene (a dressing room: write in lipstick on the vanity mirror, a Walkman leaking a muted snippet, an invitation on the table), then a club with bouncers where fan data forms the guest list; superfans skip the queue. Spin the disco ball to control track previews. Easter eggs, one hiding a message from the artist.
+- Pattern across Phantom: the interaction IS the idea (spin the ball to play; pick a habit to see its cost; choose your depth). Each world has a lighting and sound atmosphere. Results reported in numbers.
+- Phantom's own case pages: giant display title, client lockups with an x, tags as pills, live clock for both studios, "Sound [off]" toggle, floating pill nav at the bottom.
+
+### B-072 Tinder (Porto Rocha)
+
+Looked at: portorocha.com/tinder.
+- Strategy in four words: "Possibility is the point." Reframed from hook-up app to a place to explore freely; celebrates "the ones along the way", not "the one".
+- Mark: bold all-caps wordmark; the flame refined (sharper details against its curves for tension), not replaced. Keep the equity, sharpen it.
+- Colour as temperature: a spectrum of heat around one hero red, Flame; "slightly analog".
+- Type: Society (AllCaps), a sassy serif for voice, italic for a wink; FT Regola (Formula Type) as the technical counterpart. Emotive plus exact.
+- Motion from the brand's own gesture: everything enters and transitions with the swipe; type reveals with a typewriter movement.
+- Voice: an invented dating columnist, "T" ("Xo, T"), witty and empathetic. A persona carries the verbal identity.
+- Imagery between candid realism (daters in real life) and pop still-life symbolism; geometric icon set; the identity steps back in-app so people and photos lead.
+- Outcome stated: match growth doubled quarter on quarter; best year-on-year daily actives in three years.
+- Case page format: live New York clock, a persistent project index on the left as app-icon tiles, challenge / solution panels, then full-bleed applications (a Tinder column on a subway platform), full credits for both sides, font credits, downloadable images.
+
+### B-471 Amazon (Koto)
+
+Looked at: koto.com/projects/amazon.
+- Scale: 18 months, 15 markets, 50+ sub-brands. Problem named plainly: "fixing a fractured brand".
+- Moves: first logo update in 20 years shifts emphasis from the A-to-Z arrow to a deeper smile (the promise is delight, not range); a full custom alphabet (Amazon Logo Sans) so any sub-brand logo is correct and built in seconds; many oranges unified into one Smile Orange; Ember (built for Kindle screens) evolved into Ember Modern with NaN, covering 364 languages ("From A to Я to あ"); one icon system born from the smile.
+- Fixed and flex points: sub-brands grouped into cohorts (Parent & Retail, Prime, Grocery, Devices, Health), each with its own register (expressive, fresh, premium, trustworthy) inside one family.
+- Opening image: the tape on a real cardboard parcel carrying the smile and the line "Deals today. Cheer tomorrow." The brand shown on the object customers actually touch.
+- Case page format: black, a sticky chapter index on the left (Challenge, Logo, Logotype, Colour System... Outcome) that tracks reading; huge mosaic of applications; thanks to partners named.
+- Lesson: a system's quality shows in what it lets others do quickly and correctly at scale.
+
+### B-364 Utah Jazz, 52nd season (Studio Dumbar)
+
+Looked at: studiodumbar.com/work/utah-jazz-25-26.
+- Strategy: shift the emphasis from Jazz to Utah, from music to mountains. The revived 1990s purple jersey and the 7,000 ft Wasatch peaks visible from downtown become the proposition.
+- Two principles govern everything: Ascend (type, patterns and transitions keep climbing, mirroring the sport's verticality) and Impact (huge type, flash frames, high-intensity cuts, dramatic light). A whole season's system from two verbs.
+- Toolkit: palettes, type, patterns, 3D illustration, motion. Case opens on a deep purple field with the mountain mark in lilac and white, then film (with an "unmute" control) carries the rest.
+- Positioning against the category: sophisticated rather than the glossy look of American sports graphics.
+- Lesson: name two or three motion principles in plain verbs and every animator and designer can judge their own work against them.
+
+### B-256 Meteoric (HOW+HOW)
+
+Looked at: how.studio/work/meteoric, live meteoric.energy.
+- Whole brand from one word: the name Meteoric, a new power arriving on Earth. Hero is a rendered meteorite, molten orange at its core, glowing on warm off-white; the mark is a hand-drawn comet streak with a star.
+- Type: Rauschen at weight 183 (very light, 64px, uppercase) for statements; ABC Whyte Semi Mono for body and UI. Light, technical, calm: energy without shouting.
+- Colour: warm paper #f6f5ee, near-black, one ember orange (only in the meteor and the cookie panel border); satellite imagery of sea and ice frames the product diagrams.
+- Product shown as a system diagram: markets on the left flowing through dotted lines into "Industrial enterprise", out to sites, PV and battery storage. Then live-looking workflow cards ("Tranche planned / Approval pending").
+- Voice: three registers by design. Headlines in the cadence of space films; technical secondary copy; and OSKAR, a HAL-like LLM persona that writes the FAQs. AI-coded asset generators and Krea imagery for things no camera can capture.
+- Case lists what was "all in" (naming to development), status facts (customers live since July), and a wall of press features.
+- Lesson: an unglamorous B2B category (SME energy procurement) made aspirational through one metaphor, while the product UI stays plain and legible.
+
+### B-004 Sui (Holographik)
+
+Looked at: sui.io.
+- Caveat: the live site may have moved on since Holographik's work; judged as it stands.
+- Hero: "Where AI transacts" in TWK Everett at 105px, weight 400, tracking -5.85px (very tight), over a canvas of blue light streaks radiating from the centre like a jump to light speed. One blue for actions.
+- Big argument as display type: a whole paragraph ("Money and work are being handed to agents. When you can't watch every action, the rules have to...") set at headline size, under a small mono tag on a grey chip. The reasoning is the hero, not a feature list.
+- Transitions: full-bleed bars of blue and black light sweep between chapters (canvas, GSAP; 14 canvases).
+- Nav: dark bar with each item paired to a small square icon chip (+, book, chat), a quiet system detail.
+- Lesson: a crypto brand that avoids crypto clichés: no coins, no neon gradients; light, speed and confident sentences.
+
+### B-331 Wise (Ragged Edge)
+
+Looked at: raggededge.com/partnerships/wise.
+- Idea in three words: "The world's money". Not a better bank but a new money system, for $100 or $100 million, Chile to China.
+- Moves: the fast flag mark redrawn to keep its equity; Wise Sans, a bespoke face inspired by scripts worldwide, 960 languages; one vibrant green meaning both money and progress; "tapestries", graphic patterns drawn from the world's money; a verbal identity built to work in 175 countries (direct, like the product); a sub-brand for the boardroom (Wise Platform).
+- Into product: worked with Wise's product team so the system runs from button to billboard, beyond accessibility minimums; a living library of film and photography of people using money everywhere.
+- Results stated plainly: launched in 175 countries at once; conversions +10%; +34% new users using the account; share price +58% in 12 months; valuation near double.
+- Case page format: a full-bleed field in the client's colour with one large sentence; long body copy set as display-size serif paragraphs; a "Chapters +" pill to jump; the client's own designers quoted by name; awards listed with year.
+
+### B-238 Inbox Monster (Verve)
+
+Looked at: verveagency.com/work/inbox-monster-mascot-led-branding.
+- Insight named in the customer's words: "the sending scaries", the fear of pressing send to tens of thousands of inboxes. The mascot, Monstie, is an emotional support monster.
+- The mascot is a system, not a sticker: a family of colour variants each with its own character; it informs UX and UI; it forms the type (Monstie Sans has horns and tufts in the letters, with a zig-zag "ww" ligature for "rawwr").
+- Opening image: hundreds of tiny monster heads arranged to spell letters. Craft made physical: furry green Monstie hands, hand-stitched, typing on a laptop showing the live site, photographed on a real desk.
+- Discipline: the playfulness never hides the technical value (deliverability, rendering, dark mode) for expert email teams.
+- Credits name every maker: photographer, icon animator, 3D swag, type foundry, the person who stitched the hands.
+
+### B-009 Salt & Stone (Twenty Nine)
+
+Looked at: xxix.co/work/salt-and-stone, live saltandstone.com.
+- Ongoing stewardship rather than a one-off: three years across ecommerce, packaging (50+ SKUs with a colour strategy), physical products and a Sephora in-store launch.
+- Numbers on the case: the redesign contributed to 5x growth in year one and a 6.5% conversion rate; later $165M+ revenue, #1 deodorant at Sephora and Amazon, acquired by Advent.
+- Look: quiet premium. Product photography is the art direction (sculptural stacks of bottles, a hand on a blue sky); the site's type is one grotesk (Oracle) at regular weight, uppercase product names, prices plain. The product is the colour.
+- Twenty Nine's case format: a persistent left rail that doubles as navigation and project metadata (model "Sell something online", industry, services, link), a one-sentence result as the H1, the live site shown in a browser frame, and a "Validation" carousel of hard numbers.
+- Caveat: the live site now carries promotional pop-ups and a holiday campaign; the case shows the system without them. A great system still has to survive its owner's marketing.
+
+### B-459 Sbanken (Bleed)
+
+Looked at: bleed.com/work/sbanken.
+- Context: Norway's first fully digital bank, most satisfied customers since 2002, separating from Skandia under a new name. The task was to change the name without losing the trust.
+- Idea: "your sphere". A circle stands for the bank's presence wherever the customer is; it becomes the dot on the S, the dot in sub-brands ("S• spare"), and the construction is shown on a grid with its guides, so the logic is visible.
+- Type: a modified Maison Neue, Book and Demi only. Ink navy on white; imagery of homes and patterned Scandinavian ceramics in warm light; posters say one plain thing ("Low interest and no fees").
+- Values kept as constraints: simple, rebellious, open, fee-free. The design is quiet so the promise is loud.
+- Bleed's case format: three columns (category / awards / services) above long editorial text, then the construction drawing, then applications in real streets; a fixed footer with "OSL,NO" and a live CET clock.
+
+### B-472 Nubank (Koto)
+
+Looked at: koto.com/projects/nubank.
+- Problem: 140 million customers and many markets, but a brand built for a smaller, simpler Nubank. "As the business became more complex, the experience couldn't."
+- System: a few ingredients (colour, modules, layers) that recombine; motion follows the same rules from brand film down to in-app interactions. Words and pictures interleave: "to [photo strip] manage".
+- Art direction: the benefit of effortless banking is spending less time thinking about money, so photography shows people absorbed in living (a card on a restaurant receipt beside a plate of tomatoes; a billboard reading "Freedom felt."). No piggy banks, no phones held up to camera as the point.
+- Tiers as worlds: Croma (more expressive, for customers who have grown with the bank) and Ultravioleta (premium) stretch the same ingredients rather than borrowing old codes of exclusivity.
+- Digital: nu.com works across products, languages and regulation while staying effortless; complexity kept behind the scenes.
+- Case page includes an interactive "deep dive" widget to play with the motion system.
+
+### B-005 Paul Kalkbrenner (Holographik)
+
+Looked at: paulkalkbrenner.net.
+- Hero: just the name, very large, black on white in ABC Diatype Plus (variable), with a small photo of the artist set inline between "Paul" and "Kalkbrenner" like a word. Footer bar: "Now playing: Time To Dance" with an equaliser glyph, a one-line description, "Sound OFF".
+- Type as architecture: huge words sit on hairline grid rules with solid black circles as markers ("● Electronic ● Music"). Monochrome type, colour only from photography.
+- Transition: a full-bleed portrait breaks into square pixel blocks that step away as you scroll, like a beat grid or a low-res fade: an electronic-music device, cheap and memorable.
+- Information stays plain: streaming-service logos in a row; Recordings with years as tabs (2025 / 2018 / 2015) and "View all albums".
+- Lesson: a musician's site where the type and the transitions carry the genre, with no stock "music" visuals.

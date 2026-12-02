@@ -11,7 +11,7 @@ Before any output is shown to the person as finished, and again at the Assure ga
 1. **Pick the comparison.** From `benchmark-works.md`, choose two or three works of the same kind as the output (a fintech rebrand for a fintech rebrand, an immersive campaign site for an immersive campaign site), from at least two studios. Prefer works already studied; study any that are not (see "Studying a work").
 2. **Look at them.** Open each case study, and the live client site or product where there is one, in a real browser. Take full-scroll screenshots.
 3. **Set them side by side.** Look at the rendered output, never its code or its description, next to those screenshots at the same size.
-4. **Ask one question.** Could this output sit among these works without being the weakest? Judge the idea, the system behind it, the type, the colour, the motion, the imagery and the presentation, in that order.
+4. **Ask one question.** Could this output sit among these works without being the weakest? Judge the idea, the system behind it, the type, the colour, the motion, the imagery and the presentation, in that order, using the ten questions in `great-websites.md`.
 5. **Return it if not.** Name what falls short, the `B-` work it fell short of and the stage that owns the gap, then send it back. "Clean and correct" is not a pass; neither is "good for AI".
 6. **Record the verdict.** Log the `B-` IDs, the verdict and the reason as a `D-` decision through option-ledger, and in `DESIGN-RATIONALE.md`.
 
@@ -23,17 +23,7 @@ A work in the inventory is listed, not yet understood. To study one: open its ca
 
 ## What the benchmark sets
 
-Read across the inventory, the work holds these standards. An output that misses any of them is not finished. Each will sharpen as works are studied.
-
-1. **A system, not a set of pieces.** Identities that hold their character across hundreds of applications, markets and lines of business (Koto's Amazon and Instagram, Porto Rocha's W Hotels and Tinder, Studio Dumbar's Dutch Government and NS).
-2. **Motion as part of the identity.** Brands designed to move from the start, through animation systems, sound and code (Studio Dumbar's Utah Jazz seasons and DEMO festivals, Bleed's ORF 1 and Sanity, Holographik's motion-led identities).
-3. **One idea, carried everywhere.** Each work performs a single thought through name, mark, words and behaviour (Ragged Edge's Granola and Wise, Verve's Inbox Monster, HOW+HOW's Meteoric).
-4. **Technology in service of the idea.** WebGL, 3D, AI and AR appear only when the concept needs them (Phantom's Home Truths, AI Compass and Loop Virtual Try-On).
-5. **Identity, product and site from one hand.** Brand, interface and build designed together and to the same precision (Bakken & Bæck's Sierra and Lassie, Bleed's Sbanken and Morrow, Twenty Nine's Mirror and Stripe Apps).
-6. **Range of register.** The same bar holds for a museum, a bank, a festival and a chocolate shop (Studio Dumbar's Van Gogh Museum, Bleed's Sbanken, Porto Rocha's Sundance, Analogue's Tony's Chocolonely).
-7. **Type with a point of view.** Custom or carefully chosen typefaces that carry the brand (Studio Dumbar's Google Sans Flex, Twenty Nine's IBM Plex, Bleed's ORF 1 and Expo typefaces).
-8. **Shown in the world.** Work presented on real devices, in real places and on real products, with film first.
-9. **Outcomes stated plainly.** Results given as real, checkable facts. In Fastidious every figure comes from `FACTS.md`; none is invented.
+`great-websites.md` distils what the studied works share into fifteen principles, each backed by `B-` works, plus what to avoid and the studio test as ten questions. Read it before directing a build, and run its ten questions at step 4 of the studio test. In short: one idea, performed by the page; a device taken from the subject, never the category; one texture at every scale; large, regular-weight type with a second voice for controls; one accent with one job; the real product doing real work; people living; plain facts inside the spectacle; motion with named principles; proof in numbers and names.
 
 ## The studios
 
