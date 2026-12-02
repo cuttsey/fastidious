@@ -1,6 +1,6 @@
 # What makes the greatest websites
 
-Distilled on 2 December 2026 from 20 benchmark works across all thirteen studios, each opened in a browser, scrolled, screenshotted and probed for type, colour and build. Annotations for each work are under "Studied works" in `benchmark-works.md`; the `B-` IDs below point there. Use this file to direct a build before it starts and to run the studio test when it ends. Take the principle, never the work.
+Distilled on 2 December 2026 from 20 benchmark works across all thirteen studios, each opened in a browser, scrolled, screenshotted and probed for type, colour and build. Annotations for each work are under "Studied works" in `benchmark-works.md`; the `B-` IDs below point there. Use this file to direct a build before it starts and to run the studio test when it ends. Take the principle, never the work. For how the works are built (3D, scroll, motion curves, controls, with measured settings), see `execution-field-guide.md`.
 
 ## The short version
 

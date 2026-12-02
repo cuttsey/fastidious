@@ -23,7 +23,7 @@ A work in the inventory is listed, not yet understood. To study one: open its ca
 
 ## What the benchmark sets
 
-`great-websites.md` distils what the studied works share into fifteen principles, each backed by `B-` works, plus what to avoid and the studio test as ten questions. Read it before directing a build, and run its ten questions at step 4 of the studio test. In short: one idea, performed by the page; a device taken from the subject, never the category; one texture at every scale; large, regular-weight type with a second voice for controls; one accent with one job; the real product doing real work; people living; plain facts inside the spectacle; motion with named principles; proof in numbers and names.
+`great-websites.md` distils what the studied works share into fifteen principles, each backed by `B-` works, plus what to avoid and the studio test as ten questions. Read it before directing a build, and run its ten questions at step 4 of the studio test. `execution-field-guide.md` records how the works are built: the rendering ladder they use, house curves, scroll mechanics, 3D craft and controls, with measured settings. In short: one idea, performed by the page; a device taken from the subject, never the category; one texture at every scale; large, regular-weight type with a second voice for controls; one accent with one job; the real product doing real work; people living; plain facts inside the spectacle; motion with named principles; proof in numbers and names.
 
 ## The studios
 
