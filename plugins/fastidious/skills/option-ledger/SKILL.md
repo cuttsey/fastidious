@@ -17,7 +17,7 @@ It does not make design decisions. It makes them findable.
 | `D-` | A decision: the question, the options offered and what was chosen | D-007 Partner colour for the lead |
 | `A-` | An output: a version of a deliverable that was shown or delivered | A-019 Livery tokens, version 2 |
 | `R-` | A reference, shared with taste-library's `REFERENCES.md` | R-004 Godly, hero rhythm |
-| `B-` | A benchmark work, fixed in `fastidious/references/benchmark-works.md`; cited, never issued by the ledger | B-012 Sierra (Bakken & Bæck) |
+| `B-` | A benchmark work, fixed in `fastidious/references/benchmark-works.md`; cited, never issued by the ledger | B-121 Sierra (Bakken & Bæck) |
 
 Rules:
 
