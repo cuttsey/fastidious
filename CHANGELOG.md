@@ -15,7 +15,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 - House rules: rule 9, never the default house style (`default-detector` before the studio test), and rule 10, portfolios carry one person's world.
 - `studio-conductor`: a new working rule to read the tells before the first option, and `default-detector` joins the Assure phase and its exit gate.
 - `build-sequencer`: marker 7, no AI defaults, now passes only when `default-detector` does.
-- `font-registry`: a seventh rule against the default type pairings; Bebas Neue is never a default display face.
+- `font-registry`: a seventh rule against the default type pairings; Bebas Neue is never a default display face. Rule 3 now covers pages published as Claude artifacts, whose security policy blocks jsDelivr and Fontshare: use Google Fonts or embed the face from its official package.
 
 ### Known gaps
 
