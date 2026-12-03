@@ -93,7 +93,10 @@ def scan(name, text):
     for m in re.finditer(r"box-shadow\s*:[^;]*\b0\s+0\s+(\d+)px[^;]*(rgba?\([^)]*\)|#[0-9a-f]{3,8})", low):
         if int(m.group(1)) >= 24:
             add("T-03", m.start(), m.group(0))
-    for m in re.finditer(r"radial-gradient\([^;]*?(transparent|rgba\([^)]*,\s*0\))", low):
+    for m in re.finditer(r"(?<!repeating-)radial-gradient\([^;]*?(transparent|rgba\([^)]*,\s*0\))", low):
+        decl = low[max(low.rfind(";", 0, m.start()), low.rfind("{", 0, m.start())) + 1:m.start()]
+        if "mask" in decl:  # a mask shapes an effect; it is not a glow
+            continue
         add("T-03", m.start(), "radial-gradient fading to transparent (glow or orb)")
     # T-04 glass
     for m in re.finditer(r"backdrop-filter\s*:\s*(?!none)", low):
