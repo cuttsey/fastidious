@@ -2,6 +2,46 @@
 
 All notable changes to this repository. Versions follow [Semantic Versioning](https://semver.org/).
 
+## Fastidious 1.8.0: 2026-12-03
+
+### Added
+
+- `default-detector`, a new skill: finds the tells that mark work as a model's default house style and gates them before anything is shown as finished. `references/tells.md` catalogues 30 tells with permanent T- numbers, each with its source, whether it is hard or soft, and what to do instead. It starts from Benjamin Williams' seven (the one-sided border, the pulsing dot, the dash eyebrow, emoji doing an icon's job, the one fancy word, "01 / 02" in the header or footer, and Bebas Neue with Instrument Serif) and adds cream grounds, framework purples, glows, glass, gradient text, soft serif display, mono for every number, pills, icons in tinted tiles, centred heroes, cards for everything, stock people, invented proof, hedged copy and Jakub Antalík's point that default agents stop at layout and leave states to snap. It also sets out when a tell is the right call, from two portfolios that use them on purpose. `scripts/tells.py` scans HTML and CSS for the 19 tells that can be found in source, runs the copy lint on the visible text and fails on hard tells. A fresh critic then looks at the rendered work, lists every mismatch and answers whether Claude made it, for at most four rounds.
+- `fastidious/references/character-portfolios.md`: six portfolios with real character, each studied in a browser, and what they teach (one idea carried everywhere; the interface taken from the person's own world; a concept can redeem a default; one hidden reward; personal life as evidence; a sober frame for the serious work; saying how it was made). Case-study rules from Lena Kul and Marija Đurđević: two or three case studies chosen for the role, one structure, trade-offs over iterations, the role exact, a prototype over ten screens, titles that say what changed, never an invented metric. Showing where AI helped, after Eugene Trofimov, and keeping a portfolio current, after Melissa Withorn.
+- The six portfolios in `source-registry.json` as `character_portfolio` entries, L-115 to L-120.
+
+### Changed
+
+- House rules: rule 9, never the default house style (`default-detector` before the studio test), and rule 10, portfolios carry one person's world.
+- `studio-conductor`: a new working rule to read the tells before the first option, and `default-detector` joins the Assure phase and its exit gate.
+- `build-sequencer`: marker 7, no AI defaults, now passes only when `default-detector` does.
+- `font-registry`: a seventh rule against the default type pairings; Bebas Neue is never a default display face. Rule 3 now covers pages published as Claude artifacts, whose security policy blocks jsDelivr and Fontshare: use Google Fonts or embed the face from its official package.
+
+### Known gaps
+
+- Eugene Trofimov's 75-minute session on presenting AI work has not been watched; the AI attribution rules stand in until it is.
+
+## Fastidious 1.7.0: 2026-12-02
+
+### Added
+
+- The studio benchmark, `fastidious/references/studio-benchmark.md`: thirteen studios (Holographik, Twenty Nine, Porto Rocha, Bakken & Bæck, Phantom, Verve, HOW+HOW, ToyFight, Analogue, Ragged Edge, Studio Dumbar, Bleed and Koto) define the quality expected from every output. The benchmark is their client work, never their own websites. It sets out the studio test, the standards the work holds and which works to compare for each kind of output.
+- `fastidious/references/benchmark-works.md` and `benchmark-works.json`: an inventory of 507 works from the thirteen portfolios, each with a permanent `B-` ID, type and case study link. ToyFight and Holographik are only partly listed, as their indexes load in script.
+- `fastidious/references/great-websites.md`: what makes the greatest websites, distilled from 20 benchmark works across all thirteen studios, each studied in a browser: fifteen principles with `B-` evidence, observed type settings, what to avoid and the studio test as ten questions. The twenty works are annotated under "Studied works" in `benchmark-works.md`.
+- `fastidious/references/execution-field-guide.md`: how nine benchmark works are built, used by hand and probed in a browser: the rendering ladder they actually use, house easing curves with measured values, scroll mechanics (sticky CSS plus ScrollTrigger, scrub settings), 3D craft (compression, HDRI, pixel-ratio caps, covering the load), controls and sound, and where their accessibility falls short. `motion-choreographer` and `render-engineer` now start from it.
+- The thirteen studios in `source-registry.json` as `benchmark_studio` entries, L-102 to L-114.
+- Seven component libraries in `parts-librarian`, sorted by licence: Magic UI, Motion Primitives, Cult UI and affectUI (MIT, parts shelf candidates); Animate UI, React Bits and Aceternity UI (install only, as their licences forbid redistributing source).
+
+### Changed
+
+- House rules: a new first rule, studio-portfolio quality for every output, from a whole site to a single hover.
+- `studio-conductor`: the studio test joins the Assure phase and its exit gate.
+- `build-sequencer`: the premium bar gains a tenth marker, studio-portfolio quality.
+- `reference-curator`: names the comparison studios and case studies on `REFERENCE-BOARD.md` before anything is made.
+- `taste-library`: the benchmark sets the floor for what the personal library keeps; ID ranges updated.
+- `parts-librarian`: gate 1 rejects licences that forbid redistributing source; a build stacks at most one outside animated library.
+- `motion-choreographer`: a composition rule allowing one outside library per build.
+
 ## Fastidious 1.6.0: 2026-11-22
 
 ### Added

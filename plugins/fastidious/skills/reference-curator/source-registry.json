@@ -2,7 +2,7 @@
   "version": "1.1.0",
   "name": "Design Intelligence Source Registry",
   "description": "A curated registry of design inspiration and design intelligence sources for autonomous crawling, pattern extraction, trend detection and research. Extended with three sources added after the original registry (21st.dev, Godly, Motionsites.ai), and a precomputed weighted_score on every entry using the registry's own source_weight_formula (freshness converted from its qualitative label via low=2, medium=5, high=8, very_high=10, since reference-curator has no code-execution tool to compute this live).",
-  "updated": "2026-11-06",
+  "updated": "2026-12-02",
   "categories": [
     {
       "id": "product_ui_ux",
@@ -2526,7 +2526,530 @@
       "provenance": "user_supplied_exemplar_2026-11-06; annotated in detail-craft/references/exemplars.md",
       "weighted_score": 9.75,
       "fastidious_id": "L-101"
+    },
+    {
+      "id": "bench_holographik",
+      "name": "Holographik (benchmark studio)",
+      "url": "https://holographik.co/work",
+      "category": "branding",
+      "subcategories": [
+        "benchmark",
+        "identity",
+        "motion",
+        "3d"
+      ],
+      "priority": 9,
+      "authority": 9,
+      "freshness": "high",
+      "production_relevance": 8,
+      "crawl_frequency": "on_demand",
+      "source_type": "benchmark_studio",
+      "primary_value": "Brand identity, motion and 3D designed as one system and handed over for the client to extend",
+      "tags": [
+        "branding",
+        "motion",
+        "3d",
+        "identity",
+        "benchmark"
+      ],
+      "weighted_score": 8.5,
+      "provenance": "user_supplied_benchmark_2026-12-02; the studio's client work is the quality bar for every output, inventoried with B- IDs in fastidious/references/benchmark-works.md; the studio's own site is not the benchmark; scores set to fit the schema, not measured",
+      "fastidious_id": "L-102"
+    },
+    {
+      "id": "bench_twenty_nine",
+      "name": "Twenty Nine (benchmark studio)",
+      "url": "https://www.xxix.co/work",
+      "category": "web_design",
+      "subcategories": [
+        "benchmark",
+        "product",
+        "ecommerce"
+      ],
+      "priority": 9,
+      "authority": 9,
+      "freshness": "high",
+      "production_relevance": 8,
+      "crawl_frequency": "on_demand",
+      "source_type": "benchmark_studio",
+      "primary_value": "Positioning, product and ecommerce; work shown in real-world mock-ups and short loops",
+      "tags": [
+        "branding",
+        "ecommerce",
+        "product",
+        "layout",
+        "benchmark"
+      ],
+      "weighted_score": 8.5,
+      "provenance": "user_supplied_benchmark_2026-12-02; the studio's client work is the quality bar for every output, inventoried with B- IDs in fastidious/references/benchmark-works.md; the studio's own site is not the benchmark; scores set to fit the schema, not measured",
+      "fastidious_id": "L-103"
+    },
+    {
+      "id": "bench_porto_rocha",
+      "name": "Porto Rocha (benchmark studio)",
+      "url": "https://www.portorocha.com/",
+      "category": "branding",
+      "subcategories": [
+        "benchmark",
+        "identity",
+        "systems"
+      ],
+      "priority": 9,
+      "authority": 9,
+      "freshness": "high",
+      "production_relevance": 8,
+      "crawl_frequency": "on_demand",
+      "source_type": "benchmark_studio",
+      "primary_value": "Large-scale identity systems where craft and scale coexist; restraint as a premium choice",
+      "tags": [
+        "branding",
+        "typography",
+        "motion",
+        "identity",
+        "benchmark"
+      ],
+      "weighted_score": 8.5,
+      "provenance": "user_supplied_benchmark_2026-12-02; the studio's client work is the quality bar for every output, inventoried with B- IDs in fastidious/references/benchmark-works.md; the studio's own site is not the benchmark; scores set to fit the schema, not measured",
+      "fastidious_id": "L-104"
+    },
+    {
+      "id": "bench_bakken_baeck",
+      "name": "Bakken & Bæck (benchmark studio)",
+      "url": "https://bakkenbaeck.com/work",
+      "category": "product_ui_ux",
+      "subcategories": [
+        "benchmark",
+        "product",
+        "web"
+      ],
+      "priority": 9,
+      "authority": 9,
+      "freshness": "high",
+      "production_relevance": 8,
+      "crawl_frequency": "on_demand",
+      "source_type": "benchmark_studio",
+      "primary_value": "Digital products from zero to launch, strategy, design and code under one roof; technical precision",
+      "tags": [
+        "product",
+        "design_systems",
+        "branding",
+        "web",
+        "benchmark"
+      ],
+      "weighted_score": 8.5,
+      "provenance": "user_supplied_benchmark_2026-12-02; the studio's client work is the quality bar for every output, inventoried with B- IDs in fastidious/references/benchmark-works.md; the studio's own site is not the benchmark; scores set to fit the schema, not measured",
+      "fastidious_id": "L-105"
+    },
+    {
+      "id": "bench_phantom",
+      "name": "Phantom (benchmark studio)",
+      "url": "https://phantom.land/",
+      "category": "motion_interaction",
+      "subcategories": [
+        "benchmark",
+        "immersive",
+        "webgl"
+      ],
+      "priority": 9,
+      "authority": 9,
+      "freshness": "high",
+      "production_relevance": 8,
+      "crawl_frequency": "on_demand",
+      "source_type": "benchmark_studio",
+      "primary_value": "Technology-led experiences: immersive sites, installations and campaigns using WebGL, 3D, AI and AR",
+      "tags": [
+        "3d",
+        "motion",
+        "scroll",
+        "immersive",
+        "benchmark"
+      ],
+      "weighted_score": 8.5,
+      "provenance": "user_supplied_benchmark_2026-12-02; the studio's client work is the quality bar for every output, inventoried with B- IDs in fastidious/references/benchmark-works.md; the studio's own site is not the benchmark; scores set to fit the schema, not measured",
+      "fastidious_id": "L-106"
+    },
+    {
+      "id": "bench_verve",
+      "name": "Verve (benchmark studio)",
+      "url": "https://verveagency.com/work",
+      "category": "branding",
+      "subcategories": [
+        "benchmark",
+        "rebrand",
+        "tech"
+      ],
+      "priority": 9,
+      "authority": 9,
+      "freshness": "high",
+      "production_relevance": 8,
+      "crawl_frequency": "on_demand",
+      "source_type": "benchmark_studio",
+      "primary_value": "Strategic rebrands for technology companies; identities built to be impossible to replace",
+      "tags": [
+        "branding",
+        "identity",
+        "3d",
+        "benchmark"
+      ],
+      "weighted_score": 8.5,
+      "provenance": "user_supplied_benchmark_2026-12-02; the studio's client work is the quality bar for every output, inventoried with B- IDs in fastidious/references/benchmark-works.md; the studio's own site is not the benchmark; scores set to fit the schema, not measured",
+      "fastidious_id": "L-107"
+    },
+    {
+      "id": "bench_how_and_how",
+      "name": "HOW+HOW (benchmark studio)",
+      "url": "https://how.studio/work",
+      "category": "branding",
+      "subcategories": [
+        "benchmark",
+        "identity",
+        "verbal"
+      ],
+      "priority": 9,
+      "authority": 9,
+      "freshness": "high",
+      "production_relevance": 8,
+      "crawl_frequency": "on_demand",
+      "source_type": "benchmark_studio",
+      "primary_value": "Verbal and visual identity with the brand's truth at full volume; results shown as plain proof",
+      "tags": [
+        "branding",
+        "identity",
+        "copy",
+        "benchmark"
+      ],
+      "weighted_score": 8.5,
+      "provenance": "user_supplied_benchmark_2026-12-02; the studio's client work is the quality bar for every output, inventoried with B- IDs in fastidious/references/benchmark-works.md; the studio's own site is not the benchmark; scores set to fit the schema, not measured",
+      "fastidious_id": "L-108"
+    },
+    {
+      "id": "bench_toyfight",
+      "name": "ToyFight (benchmark studio)",
+      "url": "https://toyfight.co/work",
+      "category": "web_design",
+      "subcategories": [
+        "benchmark",
+        "playful",
+        "digital"
+      ],
+      "priority": 9,
+      "authority": 9,
+      "freshness": "high",
+      "production_relevance": 8,
+      "crawl_frequency": "on_demand",
+      "source_type": "benchmark_studio",
+      "primary_value": "Playful, unmistakably original brand and digital work; the studio site itself as an experience",
+      "tags": [
+        "branding",
+        "motion",
+        "typography",
+        "microinteraction",
+        "benchmark"
+      ],
+      "weighted_score": 8.5,
+      "provenance": "user_supplied_benchmark_2026-12-02; the studio's client work is the quality bar for every output, inventoried with B- IDs in fastidious/references/benchmark-works.md; the studio's own site is not the benchmark; scores set to fit the schema, not measured",
+      "fastidious_id": "L-109"
+    },
+    {
+      "id": "bench_analogue",
+      "name": "Analogue (benchmark studio)",
+      "url": "https://www.analogueagency.com/cases-overview",
+      "category": "web_design",
+      "subcategories": [
+        "benchmark",
+        "product_brands",
+        "photography"
+      ],
+      "priority": 9,
+      "authority": 9,
+      "freshness": "high",
+      "production_relevance": 8,
+      "crawl_frequency": "on_demand",
+      "source_type": "benchmark_studio",
+      "primary_value": "Identity and digital for design-led product brands; emotion first; product photography of the highest order",
+      "tags": [
+        "branding",
+        "hero",
+        "photography",
+        "web",
+        "benchmark"
+      ],
+      "weighted_score": 8.5,
+      "provenance": "user_supplied_benchmark_2026-12-02; the studio's client work is the quality bar for every output, inventoried with B- IDs in fastidious/references/benchmark-works.md; the studio's own site is not the benchmark; scores set to fit the schema, not measured",
+      "fastidious_id": "L-110"
+    },
+    {
+      "id": "bench_ragged_edge",
+      "name": "Ragged Edge (benchmark studio)",
+      "url": "https://raggededge.com/partnerships/everything",
+      "category": "branding",
+      "subcategories": [
+        "benchmark",
+        "rebrand",
+        "campaign"
+      ],
+      "priority": 9,
+      "authority": 9,
+      "freshness": "high",
+      "production_relevance": 8,
+      "crawl_frequency": "on_demand",
+      "source_type": "benchmark_studio",
+      "primary_value": "Brand strategy and design tied to a cause and to measurable business results",
+      "tags": [
+        "branding",
+        "identity",
+        "packaging",
+        "benchmark"
+      ],
+      "weighted_score": 8.5,
+      "provenance": "user_supplied_benchmark_2026-12-02; the studio's client work is the quality bar for every output, inventoried with B- IDs in fastidious/references/benchmark-works.md; the studio's own site is not the benchmark; scores set to fit the schema, not measured",
+      "fastidious_id": "L-111"
+    },
+    {
+      "id": "bench_studio_dumbar",
+      "name": "Studio Dumbar (benchmark studio)",
+      "url": "https://studiodumbar.com/work",
+      "category": "branding",
+      "subcategories": [
+        "benchmark",
+        "identity",
+        "motion",
+        "creative_coding"
+      ],
+      "priority": 9,
+      "authority": 9,
+      "freshness": "high",
+      "production_relevance": 8,
+      "crawl_frequency": "on_demand",
+      "source_type": "benchmark_studio",
+      "primary_value": "Bespoke identities across visual design, motion, sound and creative coding",
+      "tags": [
+        "branding",
+        "motion",
+        "typography",
+        "generative",
+        "benchmark"
+      ],
+      "weighted_score": 8.5,
+      "provenance": "user_supplied_benchmark_2026-12-02; the studio's client work is the quality bar for every output, inventoried with B- IDs in fastidious/references/benchmark-works.md; the studio's own site is not the benchmark; scores set to fit the schema, not measured",
+      "fastidious_id": "L-112"
+    },
+    {
+      "id": "bench_bleed",
+      "name": "Bleed (benchmark studio)",
+      "url": "https://bleed.com/work",
+      "category": "branding",
+      "subcategories": [
+        "benchmark",
+        "identity",
+        "spaces"
+      ],
+      "priority": 9,
+      "authority": 9,
+      "freshness": "high",
+      "production_relevance": 8,
+      "crawl_frequency": "on_demand",
+      "source_type": "benchmark_studio",
+      "primary_value": "Brands, digital products and spaces with Scandinavian restraint",
+      "tags": [
+        "branding",
+        "web",
+        "minimal",
+        "benchmark"
+      ],
+      "weighted_score": 8.5,
+      "provenance": "user_supplied_benchmark_2026-12-02; the studio's client work is the quality bar for every output, inventoried with B- IDs in fastidious/references/benchmark-works.md; the studio's own site is not the benchmark; scores set to fit the schema, not measured",
+      "fastidious_id": "L-113"
+    },
+    {
+      "id": "bench_koto",
+      "name": "Koto (benchmark studio)",
+      "url": "https://koto.com/work",
+      "category": "branding",
+      "subcategories": [
+        "benchmark",
+        "identity",
+        "transformation"
+      ],
+      "priority": 9,
+      "authority": 9,
+      "freshness": "high",
+      "production_relevance": 8,
+      "crawl_frequency": "on_demand",
+      "source_type": "benchmark_studio",
+      "primary_value": "Global brand transformations: one shared system that flexes across markets and lines of business",
+      "tags": [
+        "branding",
+        "identity",
+        "design_systems",
+        "benchmark"
+      ],
+      "weighted_score": 8.5,
+      "provenance": "user_supplied_benchmark_2026-12-02; the studio's client work is the quality bar for every output, inventoried with B- IDs in fastidious/references/benchmark-works.md; the studio's own site is not the benchmark; scores set to fit the schema, not measured",
+      "fastidious_id": "L-114"
+    },
+    {
+      "id": "port_nithin_aruswamy",
+      "name": "Nithin Aruswamy (character portfolio)",
+      "url": "https://nithinaruswamy.com",
+      "category": "web_design",
+      "subcategories": [
+        "portfolio",
+        "personal_site",
+        "character"
+      ],
+      "priority": 7,
+      "authority": 6,
+      "freshness": "high",
+      "production_relevance": 7,
+      "crawl_frequency": "on_demand",
+      "source_type": "character_portfolio",
+      "primary_value": "A map-style personal site that borrows Figma's selection frames: the designer's own tool as the interface",
+      "tags": [
+        "portfolio",
+        "personal_site",
+        "interaction",
+        "character"
+      ],
+      "weighted_score": 6.8,
+      "provenance": "user_supplied_2026-12-03, from a list of six portfolios with real character picked by Eugene Trofimov; studied in a browser on 2026-12-03 (loaded, scrolled, hovered, screenshots); notes in fastidious/references/character-portfolios.md; scores set to fit the schema, not measured",
+      "fastidious_id": "L-115"
+    },
+    {
+      "id": "port_rinat_seif",
+      "name": "Rinat Seif (character portfolio)",
+      "url": "https://seifrinat.com",
+      "category": "web_design",
+      "subcategories": [
+        "portfolio",
+        "personal_site",
+        "character"
+      ],
+      "priority": 7,
+      "authority": 6,
+      "freshness": "high",
+      "production_relevance": 7,
+      "crawl_frequency": "on_demand",
+      "source_type": "character_portfolio",
+      "primary_value": "A portfolio as a marking sheet you can shoot at: one metaphor carried through copy, layout and mechanics",
+      "tags": [
+        "portfolio",
+        "personal_site",
+        "interaction",
+        "character"
+      ],
+      "weighted_score": 6.8,
+      "provenance": "user_supplied_2026-12-03, from a list of six portfolios with real character picked by Eugene Trofimov; studied in a browser on 2026-12-03 (loaded, scrolled, hovered, screenshots); notes in fastidious/references/character-portfolios.md; scores set to fit the schema, not measured",
+      "fastidious_id": "L-116"
+    },
+    {
+      "id": "port_sofiia_matsiutsia",
+      "name": "Sofiia Matsiutsia (character portfolio)",
+      "url": "https://www.matsiutsia.com",
+      "category": "web_design",
+      "subcategories": [
+        "portfolio",
+        "personal_site",
+        "character"
+      ],
+      "priority": 7,
+      "authority": 6,
+      "freshness": "high",
+      "production_relevance": 7,
+      "crawl_frequency": "on_demand",
+      "source_type": "character_portfolio",
+      "primary_value": "Calm type, a hand-drawn logo and side projects in video, with scannable case studies and AI images captioned by model",
+      "tags": [
+        "portfolio",
+        "personal_site",
+        "interaction",
+        "character"
+      ],
+      "weighted_score": 6.8,
+      "provenance": "user_supplied_2026-12-03, from a list of six portfolios with real character picked by Eugene Trofimov; studied in a browser on 2026-12-03 (loaded, scrolled, hovered, screenshots); notes in fastidious/references/character-portfolios.md; scores set to fit the schema, not measured",
+      "fastidious_id": "L-117"
+    },
+    {
+      "id": "port_karthik_b",
+      "name": "Karthik B (character portfolio)",
+      "url": "https://karthikdesigns.co",
+      "category": "web_design",
+      "subcategories": [
+        "portfolio",
+        "personal_site",
+        "character"
+      ],
+      "priority": 7,
+      "authority": 6,
+      "freshness": "high",
+      "production_relevance": 7,
+      "crawl_frequency": "on_demand",
+      "source_type": "character_portfolio",
+      "primary_value": "A minimal B2B portfolio with a hidden card game that proves the stated speciality, micro-interactions",
+      "tags": [
+        "portfolio",
+        "personal_site",
+        "interaction",
+        "character"
+      ],
+      "weighted_score": 6.8,
+      "provenance": "user_supplied_2026-12-03, from a list of six portfolios with real character picked by Eugene Trofimov; studied in a browser on 2026-12-03 (loaded, scrolled, hovered, screenshots); notes in fastidious/references/character-portfolios.md; scores set to fit the schema, not measured",
+      "fastidious_id": "L-118"
+    },
+    {
+      "id": "port_long_wang",
+      "name": "Long Wang (character portfolio)",
+      "url": "https://cv.rocorgi.wang",
+      "category": "web_design",
+      "subcategories": [
+        "portfolio",
+        "personal_site",
+        "character"
+      ],
+      "priority": 7,
+      "authority": 6,
+      "freshness": "high",
+      "production_relevance": 7,
+      "crawl_frequency": "on_demand",
+      "source_type": "character_portfolio",
+      "primary_value": "A dog mascot, animated menus and sound; machine-readable CV files and an open note on building with AI tools",
+      "tags": [
+        "portfolio",
+        "personal_site",
+        "interaction",
+        "character"
+      ],
+      "weighted_score": 6.8,
+      "provenance": "user_supplied_2026-12-03, from a list of six portfolios with real character picked by Eugene Trofimov; studied in a browser on 2026-12-03 (loaded, scrolled, hovered, screenshots); notes in fastidious/references/character-portfolios.md; scores set to fit the schema, not measured",
+      "fastidious_id": "L-119"
+    },
+    {
+      "id": "port_greg_skriloff",
+      "name": "Greg Skriloff (character portfolio)",
+      "url": "https://gregskril.com",
+      "category": "web_design",
+      "subcategories": [
+        "portfolio",
+        "personal_site",
+        "character"
+      ],
+      "priority": 7,
+      "authority": 6,
+      "freshness": "high",
+      "production_relevance": 7,
+      "crawl_frequency": "on_demand",
+      "source_type": "character_portfolio",
+      "primary_value": "A line that draws itself on scroll and a log of every loaf baked: personal craft as evidence beside the software work",
+      "tags": [
+        "portfolio",
+        "personal_site",
+        "interaction",
+        "character"
+      ],
+      "weighted_score": 6.8,
+      "provenance": "user_supplied_2026-12-03, from a list of six portfolios with real character picked by Eugene Trofimov; studied in a browser on 2026-12-03 (loaded, scrolled, hovered, screenshots); notes in fastidious/references/character-portfolios.md; scores set to fit the schema, not measured",
+      "fastidious_id": "L-120"
     }
   ],
-  "fastidious_ids": "L-001 to L-004 are reserved for the third-party skill packages Fastidious builds on; L-005 to L-089 are the 85 registry sources and L-090 to L-101 the exemplar sites."
+  "fastidious_ids": "L-001 to L-004 are reserved for the third-party skill packages Fastidious builds on; L-005 to L-089 are the 85 registry sources, L-090 to L-101 the exemplar sites and L-102 to L-114 the benchmark studios, and L-115 to L-120 six character portfolios."
 }

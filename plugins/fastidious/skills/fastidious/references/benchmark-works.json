@@ -1,0 +1,3679 @@
+{
+  "updated": "2026-12-02",
+  "note": "Benchmark works: the client work in the thirteen studios' portfolios. IDs B-001 onwards are permanent. 'studied' turns true once the live case study has been looked at in a browser and annotated.",
+  "studios": [
+    {
+      "registry_id": "L-102",
+      "studio": "Holographik",
+      "portfolio": "https://holographik.co/work",
+      "complete": "Partial: 7 shown; the index loads more in script. Complete in a real browser.",
+      "works": [
+        {
+          "title": "Sui DeepBook",
+          "kind": "Brand identity, website",
+          "url": "",
+          "id": "B-001",
+          "studied": false
+        },
+        {
+          "title": "ANI AI",
+          "kind": "Brand identity, digital product",
+          "url": "",
+          "id": "B-002",
+          "studied": false
+        },
+        {
+          "title": "Casey Productions",
+          "kind": "Art direction",
+          "url": "",
+          "id": "B-003",
+          "studied": false
+        },
+        {
+          "title": "Sui Foundation",
+          "kind": "Brand identity, website",
+          "url": "",
+          "id": "B-004",
+          "studied": true,
+          "studied_on": "2026-12-02"
+        },
+        {
+          "title": "Paul Kalkbrenner",
+          "kind": "Art direction, website",
+          "url": "",
+          "id": "B-005",
+          "studied": true,
+          "studied_on": "2026-12-02"
+        },
+        {
+          "title": "Trawelt",
+          "kind": "Brand identity",
+          "url": "",
+          "id": "B-006",
+          "studied": false
+        },
+        {
+          "title": "Discord",
+          "kind": "Art direction",
+          "url": "",
+          "id": "B-007",
+          "studied": false
+        }
+      ]
+    },
+    {
+      "registry_id": "L-103",
+      "studio": "Twenty Nine",
+      "portfolio": "https://www.xxix.co/work",
+      "complete": "Complete: 63.",
+      "works": [
+        {
+          "title": "Thea",
+          "kind": "",
+          "url": "https://www.xxix.co/work/thea",
+          "id": "B-008",
+          "studied": false
+        },
+        {
+          "title": "Salt & Stone",
+          "kind": "",
+          "url": "https://www.xxix.co/work/salt-and-stone",
+          "id": "B-009",
+          "studied": true,
+          "studied_on": "2026-12-02"
+        },
+        {
+          "title": "CivLab",
+          "kind": "",
+          "url": "https://www.xxix.co/work/civlab",
+          "id": "B-010",
+          "studied": false
+        },
+        {
+          "title": "Light Three",
+          "kind": "",
+          "url": "https://www.xxix.co/work/light-three",
+          "id": "B-011",
+          "studied": false
+        },
+        {
+          "title": "Arena",
+          "kind": "",
+          "url": "https://www.xxix.co/work/arena",
+          "id": "B-012",
+          "studied": false
+        },
+        {
+          "title": "Alison Roman",
+          "kind": "",
+          "url": "https://www.xxix.co/work/alison-roman",
+          "id": "B-013",
+          "studied": false
+        },
+        {
+          "title": "Brooklyn Museum",
+          "kind": "",
+          "url": "https://www.xxix.co/work/brooklyn-museum",
+          "id": "B-014",
+          "studied": false
+        },
+        {
+          "title": "Williamstown Theatre Festival",
+          "kind": "",
+          "url": "https://www.xxix.co/work/williamstowntheatrefestival",
+          "id": "B-015",
+          "studied": false
+        },
+        {
+          "title": "Mac Miller Swimming",
+          "kind": "",
+          "url": "https://www.xxix.co/work/mac-miller-swimming",
+          "id": "B-016",
+          "studied": false
+        },
+        {
+          "title": "Stripe Apps",
+          "kind": "",
+          "url": "https://www.xxix.co/work/stripe-apps",
+          "id": "B-017",
+          "studied": false
+        },
+        {
+          "title": "Modern Life",
+          "kind": "",
+          "url": "https://www.xxix.co/work/modern-life",
+          "id": "B-018",
+          "studied": false
+        },
+        {
+          "title": "neoNutritions",
+          "kind": "",
+          "url": "https://www.xxix.co/work/neonutritions",
+          "id": "B-019",
+          "studied": false
+        },
+        {
+          "title": "Presq",
+          "kind": "",
+          "url": "https://www.xxix.co/work/presq",
+          "id": "B-020",
+          "studied": false
+        },
+        {
+          "title": "Mac Miller",
+          "kind": "",
+          "url": "https://www.xxix.co/work/mac-miller",
+          "id": "B-021",
+          "studied": false
+        },
+        {
+          "title": "Magic Leap",
+          "kind": "",
+          "url": "https://www.xxix.co/work/magic-leap",
+          "id": "B-022",
+          "studied": false
+        },
+        {
+          "title": "Firefly Health",
+          "kind": "",
+          "url": "https://www.xxix.co/work/firefly-health",
+          "id": "B-023",
+          "studied": false
+        },
+        {
+          "title": "Cocoon",
+          "kind": "",
+          "url": "https://www.xxix.co/work/cocoon",
+          "id": "B-024",
+          "studied": false
+        },
+        {
+          "title": "Gnosis",
+          "kind": "",
+          "url": "https://www.xxix.co/work/gnosis",
+          "id": "B-025",
+          "studied": false
+        },
+        {
+          "title": "Figma Typography",
+          "kind": "",
+          "url": "https://www.xxix.co/work/figma",
+          "id": "B-026",
+          "studied": false
+        },
+        {
+          "title": "Parafin",
+          "kind": "",
+          "url": "https://www.xxix.co/work/parafin",
+          "id": "B-027",
+          "studied": false
+        },
+        {
+          "title": "Gnosis Chain",
+          "kind": "",
+          "url": "https://www.xxix.co/work/gnosis-chain",
+          "id": "B-028",
+          "studied": false
+        },
+        {
+          "title": "WorkMade",
+          "kind": "",
+          "url": "https://www.xxix.co/work/workmade",
+          "id": "B-029",
+          "studied": false
+        },
+        {
+          "title": "Loupe This",
+          "kind": "",
+          "url": "https://www.xxix.co/work/loupe-this",
+          "id": "B-030",
+          "studied": false
+        },
+        {
+          "title": "Uniswap",
+          "kind": "",
+          "url": "https://www.xxix.co/work/uniswap",
+          "id": "B-031",
+          "studied": false
+        },
+        {
+          "title": "Air Company",
+          "kind": "",
+          "url": "https://www.xxix.co/work/air-company",
+          "id": "B-032",
+          "studied": false
+        },
+        {
+          "title": "BBG Ventures",
+          "kind": "",
+          "url": "https://www.xxix.co/work/bbgv",
+          "id": "B-033",
+          "studied": false
+        },
+        {
+          "title": "Index",
+          "kind": "",
+          "url": "https://www.xxix.co/work/index-space",
+          "id": "B-034",
+          "studied": false
+        },
+        {
+          "title": "Geneva",
+          "kind": "",
+          "url": "https://www.xxix.co/work/geneva",
+          "id": "B-035",
+          "studied": false
+        },
+        {
+          "title": "by Humankind",
+          "kind": "",
+          "url": "https://www.xxix.co/work/by-humankind",
+          "id": "B-036",
+          "studied": false
+        },
+        {
+          "title": "Fishbird",
+          "kind": "",
+          "url": "https://www.xxix.co/work/fishbird",
+          "id": "B-037",
+          "studied": false
+        },
+        {
+          "title": "Youswim",
+          "kind": "",
+          "url": "https://www.xxix.co/work/youswim",
+          "id": "B-038",
+          "studied": false
+        },
+        {
+          "title": "Mirror",
+          "kind": "",
+          "url": "https://www.xxix.co/work/mirror",
+          "id": "B-039",
+          "studied": false
+        },
+        {
+          "title": "Buoy",
+          "kind": "",
+          "url": "https://www.xxix.co/work/buoy",
+          "id": "B-040",
+          "studied": false
+        },
+        {
+          "title": "Aplós",
+          "kind": "",
+          "url": "https://www.xxix.co/work/aplos",
+          "id": "B-041",
+          "studied": false
+        },
+        {
+          "title": "Homebound",
+          "kind": "",
+          "url": "https://www.xxix.co/work/homebound",
+          "id": "B-042",
+          "studied": false
+        },
+        {
+          "title": "ACLU",
+          "kind": "",
+          "url": "https://www.xxix.co/work/aclu",
+          "id": "B-043",
+          "studied": false
+        },
+        {
+          "title": "Colophon",
+          "kind": "",
+          "url": "https://www.xxix.co/work/colophon",
+          "id": "B-044",
+          "studied": false
+        },
+        {
+          "title": "Pratt School of Architecture",
+          "kind": "",
+          "url": "https://www.xxix.co/work/pratt-soa",
+          "id": "B-045",
+          "studied": false
+        },
+        {
+          "title": "Hinge",
+          "kind": "",
+          "url": "https://www.xxix.co/work/hinge",
+          "id": "B-046",
+          "studied": false
+        },
+        {
+          "title": "Mailchimp",
+          "kind": "",
+          "url": "https://www.xxix.co/work/mailchimp",
+          "id": "B-047",
+          "studied": false
+        },
+        {
+          "title": "Mozilla",
+          "kind": "",
+          "url": "https://www.xxix.co/work/mozilla",
+          "id": "B-048",
+          "studied": false
+        },
+        {
+          "title": "XXXI",
+          "kind": "",
+          "url": "https://www.xxix.co/work/xxxi",
+          "id": "B-049",
+          "studied": false
+        },
+        {
+          "title": "Dropbox",
+          "kind": "",
+          "url": "https://www.xxix.co/work/dropbox",
+          "id": "B-050",
+          "studied": false
+        },
+        {
+          "title": "IBM Plex",
+          "kind": "",
+          "url": "https://www.xxix.co/work/ibm-plex",
+          "id": "B-051",
+          "studied": false
+        },
+        {
+          "title": "Google SPAN",
+          "kind": "",
+          "url": "https://www.xxix.co/work/google-span",
+          "id": "B-052",
+          "studied": false
+        },
+        {
+          "title": "Swell",
+          "kind": "",
+          "url": "https://www.xxix.co/work/swell",
+          "id": "B-053",
+          "studied": false
+        },
+        {
+          "title": "Ronan",
+          "kind": "",
+          "url": "https://www.xxix.co/work/ronan",
+          "id": "B-054",
+          "studied": false
+        },
+        {
+          "title": "Rōti online ordering",
+          "kind": "",
+          "url": "https://www.xxix.co/work/roti",
+          "id": "B-055",
+          "studied": false
+        },
+        {
+          "title": "Baggu Custom",
+          "kind": "",
+          "url": "https://www.xxix.co/work/baggu-custom",
+          "id": "B-056",
+          "studied": false
+        },
+        {
+          "title": "Endless West",
+          "kind": "",
+          "url": "https://www.xxix.co/work/endless-west",
+          "id": "B-057",
+          "studied": false
+        },
+        {
+          "title": "Black Socialists in America",
+          "kind": "",
+          "url": "https://www.xxix.co/work/black-socialists-in-america",
+          "id": "B-058",
+          "studied": false
+        },
+        {
+          "title": "Le Fleuriste",
+          "kind": "",
+          "url": "https://www.xxix.co/work/le-fleuriste",
+          "id": "B-059",
+          "studied": false
+        },
+        {
+          "title": "Rootine",
+          "kind": "",
+          "url": "https://www.xxix.co/work/rootine",
+          "id": "B-060",
+          "studied": false
+        },
+        {
+          "title": "Parsons",
+          "kind": "",
+          "url": "https://www.xxix.co/work/parsons",
+          "id": "B-061",
+          "studied": false
+        },
+        {
+          "title": "Storq",
+          "kind": "",
+          "url": "https://www.xxix.co/work/storq",
+          "id": "B-062",
+          "studied": false
+        },
+        {
+          "title": "Antfood",
+          "kind": "",
+          "url": "https://www.xxix.co/work/antfood",
+          "id": "B-063",
+          "studied": false
+        },
+        {
+          "title": "IBM Event Design",
+          "kind": "",
+          "url": "https://www.xxix.co/work/ibm-event-design",
+          "id": "B-064",
+          "studied": false
+        },
+        {
+          "title": "MIT-IBM",
+          "kind": "",
+          "url": "https://www.xxix.co/work/mit-ibm",
+          "id": "B-065",
+          "studied": false
+        },
+        {
+          "title": "OKREAL",
+          "kind": "",
+          "url": "https://www.xxix.co/work/okreal",
+          "id": "B-066",
+          "studied": false
+        },
+        {
+          "title": "@telier",
+          "kind": "",
+          "url": "https://www.xxix.co/work/at-elier",
+          "id": "B-067",
+          "studied": false
+        },
+        {
+          "title": "Aida",
+          "kind": "",
+          "url": "https://www.xxix.co/work/aida",
+          "id": "B-068",
+          "studied": false
+        },
+        {
+          "title": "Coffee Manufactory",
+          "kind": "",
+          "url": "https://www.xxix.co/work/coffee-manufactory",
+          "id": "B-069",
+          "studied": false
+        },
+        {
+          "title": "AYR",
+          "kind": "",
+          "url": "https://www.xxix.co/work/ayr",
+          "id": "B-070",
+          "studied": false
+        }
+      ]
+    },
+    {
+      "registry_id": "L-104",
+      "studio": "Porto Rocha",
+      "portfolio": "https://www.portorocha.com/",
+      "complete": "Client work as listed on the homepage index (50); the studio's own retrospectives and advocacy pieces are excluded. The page was cut off near its end, so a few older pieces may be missing.",
+      "works": [
+        {
+          "title": "Tom of Finland Foundation",
+          "kind": "Brand",
+          "url": "https://www.portorocha.com/tom-of-finland",
+          "id": "B-071",
+          "studied": false
+        },
+        {
+          "title": "Tinder",
+          "kind": "Rebrand and design system",
+          "url": "https://www.portorocha.com/tinder",
+          "id": "B-072",
+          "studied": true,
+          "studied_on": "2026-12-02"
+        },
+        {
+          "title": "FURSYS",
+          "kind": "Workplace brand and environment",
+          "url": "https://www.portorocha.com/fursys",
+          "id": "B-073",
+          "studied": false
+        },
+        {
+          "title": "MoMA PS1",
+          "kind": "Identity",
+          "url": "https://www.portorocha.com/moma-ps1",
+          "id": "B-074",
+          "studied": false
+        },
+        {
+          "title": "Robinhood Market",
+          "kind": "Merchandise and lifestyle brand",
+          "url": "https://www.portorocha.com/robinhood-market",
+          "id": "B-075",
+          "studied": false
+        },
+        {
+          "title": "United Flags of Fashion",
+          "kind": "Public installation identity",
+          "url": "https://www.portorocha.com/united-flags-of-fashion",
+          "id": "B-076",
+          "studied": false
+        },
+        {
+          "title": "Nike Run",
+          "kind": "Identity refresh",
+          "url": "https://www.portorocha.com/nikerun",
+          "id": "B-077",
+          "studied": false
+        },
+        {
+          "title": "Almeida & Dale",
+          "kind": "Gallery identity",
+          "url": "https://www.portorocha.com/almeida-dale",
+          "id": "B-078",
+          "studied": false
+        },
+        {
+          "title": "YOYOYO",
+          "kind": "Speculative brand for Google DeepMind",
+          "url": "https://yoyoyo.ai",
+          "id": "B-079",
+          "studied": false
+        },
+        {
+          "title": "Kunsthalle Basel",
+          "kind": "Institutional identity",
+          "url": "https://www.portorocha.com/kunsthallebasel",
+          "id": "B-080",
+          "studied": false
+        },
+        {
+          "title": "Gemini",
+          "kind": "Identity",
+          "url": "https://www.portorocha.com/gemini",
+          "id": "B-081",
+          "studied": false
+        },
+        {
+          "title": "MASP",
+          "kind": "Museum identity",
+          "url": "https://www.portorocha.com/masp",
+          "id": "B-082",
+          "studied": false
+        },
+        {
+          "title": "Robinhood",
+          "kind": "Rebrand",
+          "url": "https://www.portorocha.com/robinhood",
+          "id": "B-083",
+          "studied": false
+        },
+        {
+          "title": "Twitch",
+          "kind": "Identity",
+          "url": "https://www.portorocha.com/twitch",
+          "id": "B-084",
+          "studied": false
+        },
+        {
+          "title": "Melissa",
+          "kind": "Brand signature",
+          "url": "https://www.portorocha.com/melissa",
+          "id": "B-085",
+          "studied": false
+        },
+        {
+          "title": "Church",
+          "kind": "Identity",
+          "url": "https://www.portorocha.com/church",
+          "id": "B-086",
+          "studied": false
+        },
+        {
+          "title": "W Hotels",
+          "kind": "Global rebrand",
+          "url": "https://www.portorocha.com/whotels",
+          "id": "B-087",
+          "studied": false
+        },
+        {
+          "title": "Sundance Film Festival",
+          "kind": "Identity system",
+          "url": "https://www.portorocha.com/sundance",
+          "id": "B-088",
+          "studied": false
+        },
+        {
+          "title": "Nike au Centre Pompidou",
+          "kind": "Spatial design",
+          "url": "https://www.portorocha.com/nikepompidou",
+          "id": "B-089",
+          "studied": false
+        },
+        {
+          "title": "PAC NYC",
+          "kind": "Performing arts identity",
+          "url": "https://www.portorocha.com/pacnyc",
+          "id": "B-090",
+          "studied": false
+        },
+        {
+          "title": "GRAU",
+          "kind": "Brand repositioning",
+          "url": "https://www.portorocha.com/grau",
+          "id": "B-091",
+          "studied": false
+        },
+        {
+          "title": "Brazilian Homo",
+          "kind": "Magazine design",
+          "url": "https://www.portorocha.com/brazilianhomo",
+          "id": "B-092",
+          "studied": false
+        },
+        {
+          "title": "Nothing Precious",
+          "kind": "Photography book",
+          "url": "https://www.portorocha.com/nothingprecious",
+          "id": "B-093",
+          "studied": false
+        },
+        {
+          "title": "Vevo",
+          "kind": "Identity",
+          "url": "https://www.portorocha.com/vevo",
+          "id": "B-094",
+          "studied": false
+        },
+        {
+          "title": "VEEPS",
+          "kind": "Identity and product design",
+          "url": "https://www.portorocha.com/veeps",
+          "id": "B-095",
+          "studied": false
+        },
+        {
+          "title": "Tudum Global",
+          "kind": "Fan event brand",
+          "url": "https://www.portorocha.com/tudum-global",
+          "id": "B-096",
+          "studied": false
+        },
+        {
+          "title": "BPM",
+          "kind": "Brand and digital",
+          "url": "https://www.portorocha.com/bpm",
+          "id": "B-097",
+          "studied": false
+        },
+        {
+          "title": "Shop",
+          "kind": "Brand world",
+          "url": "https://www.portorocha.com/shop",
+          "id": "B-098",
+          "studied": false
+        },
+        {
+          "title": "Hiro",
+          "kind": "Identity",
+          "url": "https://www.portorocha.com/hiro",
+          "id": "B-099",
+          "studied": false
+        },
+        {
+          "title": "LUNGE",
+          "kind": "Identity",
+          "url": "https://www.portorocha.com/lunge",
+          "id": "B-100",
+          "studied": false
+        },
+        {
+          "title": "QUILO",
+          "kind": "Publication",
+          "url": "https://www.portorocha.com/quilo",
+          "id": "B-101",
+          "studied": false
+        },
+        {
+          "title": "Netflix Is a Joke: The Festival",
+          "kind": "Festival identity",
+          "url": "https://www.portorocha.com/netflixisajoke",
+          "id": "B-102",
+          "studied": false
+        },
+        {
+          "title": "Olympikus",
+          "kind": "Sportswear rebrand",
+          "url": "https://www.portorocha.com/olympikus",
+          "id": "B-103",
+          "studied": false
+        },
+        {
+          "title": "Zigzag",
+          "kind": "Brand reintroduction",
+          "url": "https://www.portorocha.com/zigzag",
+          "id": "B-104",
+          "studied": false
+        },
+        {
+          "title": "Brooklyn Rail",
+          "kind": "Editorial design",
+          "url": "https://www.portorocha.com/brooklynrail",
+          "id": "B-105",
+          "studied": false
+        },
+        {
+          "title": "Upwork",
+          "kind": "Brand design",
+          "url": "https://www.portorocha.com/upwork",
+          "id": "B-106",
+          "studied": false
+        },
+        {
+          "title": "Nike Be True",
+          "kind": "Brand platform",
+          "url": "https://www.portorocha.com/nikebetrue",
+          "id": "B-107",
+          "studied": false
+        },
+        {
+          "title": "QuintoAndar",
+          "kind": "Brand design",
+          "url": "https://www.portorocha.com/quintoandar",
+          "id": "B-108",
+          "studied": false
+        },
+        {
+          "title": "Netflix Tudum",
+          "kind": "Fan community identity",
+          "url": "https://www.portorocha.com/netflix-tudum",
+          "id": "B-109",
+          "studied": false
+        },
+        {
+          "title": "Airbnb Tyrus",
+          "kind": "Illustration toolkit",
+          "url": "https://www.portorocha.com/airbnb-tyrus",
+          "id": "B-110",
+          "studied": false
+        },
+        {
+          "title": "Samba",
+          "kind": "Cultural brand",
+          "url": "https://www.portorocha.com/samba",
+          "id": "B-111",
+          "studied": false
+        },
+        {
+          "title": "Museu Nacional",
+          "kind": "Identity and visitor experience",
+          "url": "https://www.portorocha.com/museu-nacional",
+          "id": "B-112",
+          "studied": false
+        },
+        {
+          "title": "Spotify Pollen",
+          "kind": "Playlist design",
+          "url": "https://www.portorocha.com/pollen",
+          "id": "B-113",
+          "studied": false
+        },
+        {
+          "title": "Comrade",
+          "kind": "Book design",
+          "url": "https://www.portorocha.com/comrade",
+          "id": "B-114",
+          "studied": false
+        },
+        {
+          "title": "Melissa Flygrl",
+          "kind": "Fashion campaign",
+          "url": "https://www.portorocha.com/melissa-flygrl",
+          "id": "B-115",
+          "studied": false
+        },
+        {
+          "title": "Electric Sky",
+          "kind": "Identity",
+          "url": "https://www.portorocha.com/electric-sky",
+          "id": "B-116",
+          "studied": false
+        },
+        {
+          "title": "Bonde",
+          "kind": "Publication",
+          "url": "https://www.portorocha.com/bonde",
+          "id": "B-117",
+          "studied": false
+        },
+        {
+          "title": "Chani Nicholas: You Were Born For This",
+          "kind": "Book cover",
+          "url": "https://www.portorocha.com/chani-nicholas-you-were-born-for-this",
+          "id": "B-118",
+          "studied": false
+        },
+        {
+          "title": "Emotional Landscapes",
+          "kind": "Exhibition design",
+          "url": "https://www.portorocha.com/emotional-landscapes",
+          "id": "B-119",
+          "studied": false
+        },
+        {
+          "title": "Yaga",
+          "kind": "Festival identity",
+          "url": "https://www.portorocha.com/yaga",
+          "id": "B-120",
+          "studied": false
+        }
+      ]
+    },
+    {
+      "registry_id": "L-105",
+      "studio": "Bakken & Bæck",
+      "portfolio": "https://bakkenbaeck.com/work",
+      "complete": "Complete: 20.",
+      "works": [
+        {
+          "title": "Sierra",
+          "kind": "Brand, web, product",
+          "url": "https://bakkenbaeck.com/case/sierra",
+          "id": "B-121",
+          "studied": true,
+          "studied_on": "2026-12-02"
+        },
+        {
+          "title": "Parallel",
+          "kind": "Brand, web, product",
+          "url": "https://bakkenbaeck.com/case/parallel",
+          "id": "B-122",
+          "studied": true,
+          "studied_on": "2026-12-02"
+        },
+        {
+          "title": "n8n",
+          "kind": "Brand, web",
+          "url": "https://bakkenbaeck.com/case/n8n",
+          "id": "B-123",
+          "studied": false
+        },
+        {
+          "title": "Wysp",
+          "kind": "Brand, web, product",
+          "url": "https://bakkenbaeck.com/case/project-wysp",
+          "id": "B-124",
+          "studied": false
+        },
+        {
+          "title": "Legora",
+          "kind": "Product",
+          "url": "https://bakkenbaeck.com/case/legora",
+          "id": "B-125",
+          "studied": false
+        },
+        {
+          "title": "Google DeepMind",
+          "kind": "Brand",
+          "url": "https://bakkenbaeck.com/case/deepmind",
+          "id": "B-126",
+          "studied": false
+        },
+        {
+          "title": "IKEA Voice",
+          "kind": "Brand, product",
+          "url": "https://bakkenbaeck.com/case/ikea-voice",
+          "id": "B-127",
+          "studied": false
+        },
+        {
+          "title": "IKEA Studio",
+          "kind": "Brand, product",
+          "url": "https://bakkenbaeck.com/case/ikea-studio",
+          "id": "B-128",
+          "studied": false
+        },
+        {
+          "title": "Ramp",
+          "kind": "Brand",
+          "url": "https://bakkenbaeck.com/case/ramp",
+          "id": "B-129",
+          "studied": false
+        },
+        {
+          "title": "Lassie",
+          "kind": "Brand, web, product",
+          "url": "https://bakkenbaeck.com/case/lassie",
+          "id": "B-130",
+          "studied": false
+        },
+        {
+          "title": "World Labs",
+          "kind": "Product",
+          "url": "https://bakkenbaeck.com/case/world-labs",
+          "id": "B-131",
+          "studied": false
+        },
+        {
+          "title": "Phantom (wallet)",
+          "kind": "Brand, web",
+          "url": "https://bakkenbaeck.com/case/phantom",
+          "id": "B-132",
+          "studied": false
+        },
+        {
+          "title": "CoinTracker",
+          "kind": "Brand, web",
+          "url": "https://bakkenbaeck.com/case/cointracker",
+          "id": "B-133",
+          "studied": false
+        },
+        {
+          "title": "Photoncycle",
+          "kind": "Brand, web",
+          "url": "https://bakkenbaeck.com/case/photoncycle",
+          "id": "B-134",
+          "studied": false
+        },
+        {
+          "title": "Sanity",
+          "kind": "Product",
+          "url": "https://bakkenbaeck.com/case/sanity",
+          "id": "B-135",
+          "studied": false
+        },
+        {
+          "title": "Pio",
+          "kind": "Web, product",
+          "url": "https://bakkenbaeck.com/case/pio",
+          "id": "B-136",
+          "studied": false
+        },
+        {
+          "title": "IKEA Carbon Banks",
+          "kind": "Brand",
+          "url": "https://bakkenbaeck.com/case/ikea-carbon-banks",
+          "id": "B-137",
+          "studied": false
+        },
+        {
+          "title": "Carbo Culture",
+          "kind": "Brand, web, product",
+          "url": "https://bakkenbaeck.com/case/carbo-culture",
+          "id": "B-138",
+          "studied": false
+        },
+        {
+          "title": "På(fyll)",
+          "kind": "Brand, web, product",
+          "url": "https://bakkenbaeck.com/case/pafyll",
+          "id": "B-139",
+          "studied": false
+        },
+        {
+          "title": "Starline",
+          "kind": "Brand",
+          "url": "https://bakkenbaeck.com/case/starline",
+          "id": "B-140",
+          "studied": false
+        }
+      ]
+    },
+    {
+      "registry_id": "L-106",
+      "studio": "Phantom",
+      "portfolio": "https://phantom.land/",
+      "complete": "Complete: 93, in the year-by-year index.",
+      "works": [
+        {
+          "title": "Casamigos World Cup 2026 (Diageo, 2026)",
+          "kind": "AI bottle personalisation",
+          "url": "https://phantom.land/projects/casamigos-world-cup-2026",
+          "id": "B-141",
+          "studied": false
+        },
+        {
+          "title": "Free Spirits Center (Sony Music, 2026)",
+          "kind": "3D website",
+          "url": "https://phantom.land/projects/free-spirits-center",
+          "id": "B-142",
+          "studied": false
+        },
+        {
+          "title": "Powering Purpose (Monocle, 2026)",
+          "kind": "Website",
+          "url": "https://phantom.land/projects/powering-purpose",
+          "id": "B-143",
+          "studied": false
+        },
+        {
+          "title": "Transforming Business (Financial Times, 2026)",
+          "kind": "Playable film, AI",
+          "url": "https://phantom.land/projects/transforming-business",
+          "id": "B-144",
+          "studied": false
+        },
+        {
+          "title": "Google Visitor Experience Guide (Google, 2026)",
+          "kind": "Wayfinding tool",
+          "url": "https://phantom.land/projects/google-visitor-experience-guide",
+          "id": "B-145",
+          "studied": false
+        },
+        {
+          "title": "Season's Treatings (Phantom, 2025)",
+          "kind": "3D, AI, physical",
+          "url": "https://phantom.land/projects/seasons-treatings",
+          "id": "B-146",
+          "studied": false
+        },
+        {
+          "title": "Stranger Things Walking Tour (Netflix, 2025)",
+          "kind": "App, experiential",
+          "url": "https://phantom.land/projects/stranger-things-hawkins-heroes-walking-tour",
+          "id": "B-147",
+          "studied": false
+        },
+        {
+          "title": "Casamigos Global Travel (Diageo, 2025)",
+          "kind": "Illustration, packaging",
+          "url": "https://phantom.land/projects/casamigos-global-travel",
+          "id": "B-148",
+          "studied": false
+        },
+        {
+          "title": "YouTube Brand Standards (YouTube, 2025)",
+          "kind": "WebGL website, CMS",
+          "url": "https://phantom.land/projects/youtube-brand-standards",
+          "id": "B-149",
+          "studied": false
+        },
+        {
+          "title": "Pixel for Travel (Google, 2025)",
+          "kind": "Campaign",
+          "url": "https://phantom.land/projects/pixel-for-travel",
+          "id": "B-150",
+          "studied": false
+        },
+        {
+          "title": "Don Julio World Class (Diageo, 2025)",
+          "kind": "AI personalisation",
+          "url": "https://phantom.land/projects/don-julio-world-class",
+          "id": "B-151",
+          "studied": false
+        },
+        {
+          "title": "Google Cloud BigQuery (Google, 2025)",
+          "kind": "Social film series",
+          "url": "https://phantom.land/projects/google-cloud-bigquery",
+          "id": "B-152",
+          "studied": false
+        },
+        {
+          "title": "AI Quests (Google, 2025)",
+          "kind": "Learning game",
+          "url": "https://phantom.land/projects/ai-quests",
+          "id": "B-153",
+          "studied": false
+        },
+        {
+          "title": "Pixel Singapore Takeover (Google, 2025)",
+          "kind": "Out of home",
+          "url": "https://phantom.land/projects/pixel-mrt-takeover",
+          "id": "B-154",
+          "studied": false
+        },
+        {
+          "title": "Virtual Try-On (Loop Earplugs, 2025)",
+          "kind": "Sound-reactive WebGL",
+          "url": "https://phantom.land/projects/loop-virtual-try-on",
+          "id": "B-155",
+          "studied": false
+        },
+        {
+          "title": "Doja Cat: Club Vie (Sony Music, 2025)",
+          "kind": "WebGL website",
+          "url": "https://phantom.land/projects/dojacat-clubvie",
+          "id": "B-156",
+          "studied": true,
+          "studied_on": "2026-12-02"
+        },
+        {
+          "title": "Johnnie Walker Festive Greetings (Diageo, 2025)",
+          "kind": "Packaging, 3D",
+          "url": "https://phantom.land/projects/johnnie-walker-festive-greetings",
+          "id": "B-157",
+          "studied": false
+        },
+        {
+          "title": "G-STAR Korea (Google, 2025)",
+          "kind": "Arcade booth",
+          "url": "https://phantom.land/projects/gstar-korea-2025",
+          "id": "B-158",
+          "studied": false
+        },
+        {
+          "title": "The Amigos Bottle (Diageo, 2025)",
+          "kind": "AI personalisation, icons",
+          "url": "https://phantom.land/projects/the-amigos-bottle",
+          "id": "B-159",
+          "studied": false
+        },
+        {
+          "title": "Snap[back] to the year 2000 (Smirnoff, 2025)",
+          "kind": "Snapchat lens",
+          "url": "https://phantom.land/projects/smirnoff-ice-snapchat-filter",
+          "id": "B-160",
+          "studied": false
+        },
+        {
+          "title": "Crafted for Dad (Diageo, 2025)",
+          "kind": "AI personalisation",
+          "url": "https://phantom.land/projects/crafted-for-dad",
+          "id": "B-161",
+          "studied": false
+        },
+        {
+          "title": "That Rightmove Filter (Rightmove, 2025)",
+          "kind": "AI generator",
+          "url": "https://phantom.land/projects/that-rightmove-filter",
+          "id": "B-162",
+          "studied": false
+        },
+        {
+          "title": "Bridget Jones OOH (NBC Universal, 2025)",
+          "kind": "Out of home",
+          "url": "https://phantom.land/projects/bridget-jones-ooh",
+          "id": "B-163",
+          "studied": false
+        },
+        {
+          "title": "Alter Ego (Sony Music, 2025)",
+          "kind": "Interactive website",
+          "url": "https://phantom.land/projects/alter-ego",
+          "id": "B-164",
+          "studied": false
+        },
+        {
+          "title": "AI Compass (Financial Times, 2024)",
+          "kind": "Explorable website",
+          "url": "https://phantom.land/projects/ai-compass",
+          "id": "B-165",
+          "studied": true,
+          "studied_on": "2026-12-02"
+        },
+        {
+          "title": "Diamond Valley (Google, 2024)",
+          "kind": "Game",
+          "url": "https://phantom.land/projects/diamond-valley",
+          "id": "B-166",
+          "studied": false
+        },
+        {
+          "title": "Data & AI Trends (Google, 2024)",
+          "kind": "Interactive report",
+          "url": "https://phantom.land/projects/data-ai-trends",
+          "id": "B-167",
+          "studied": false
+        },
+        {
+          "title": "Sleepy Girl (Bumble, 2024)",
+          "kind": "CGI campaign",
+          "url": "https://phantom.land/projects/sleepy-girl",
+          "id": "B-168",
+          "studied": false
+        },
+        {
+          "title": "Stop and Search (Phantom, 2024)",
+          "kind": "Street campaign",
+          "url": "https://phantom.land/projects/stop-and-search",
+          "id": "B-169",
+          "studied": false
+        },
+        {
+          "title": "Kick with Pixel (Google, 2024)",
+          "kind": "3D game",
+          "url": "https://phantom.land/projects/kick-pixel",
+          "id": "B-170",
+          "studied": false
+        },
+        {
+          "title": "Zedd in the Park (Google, 2024)",
+          "kind": "3D game",
+          "url": "https://phantom.land/projects/zedd-in-the-park",
+          "id": "B-171",
+          "studied": false
+        },
+        {
+          "title": "Letters from the Future (Google.org, 2024)",
+          "kind": "AI website",
+          "url": "https://phantom.land/projects/letters-from-the-future",
+          "id": "B-172",
+          "studied": false
+        },
+        {
+          "title": "Aurora: What Happened to the Heart? (Universal Music Group, 2024)",
+          "kind": "Installation, FOOH",
+          "url": "https://phantom.land/projects/aurora-what-happened-to-the-heart",
+          "id": "B-173",
+          "studied": false
+        },
+        {
+          "title": "Pint Protection (Yonder, 2024)",
+          "kind": "Brand film",
+          "url": "https://phantom.land/projects/pint-protection",
+          "id": "B-174",
+          "studied": false
+        },
+        {
+          "title": "Agency Excellence Awards (Google, 2024)",
+          "kind": "Platform",
+          "url": "https://phantom.land/projects/agency-excellence-awards",
+          "id": "B-175",
+          "studied": false
+        },
+        {
+          "title": "Explore Everywhere (Skyscanner, 2024)",
+          "kind": "Campaign",
+          "url": "https://phantom.land/projects/live-your-daydream-explore-everywhere",
+          "id": "B-176",
+          "studied": false
+        },
+        {
+          "title": "Be My Boo (Phantom, 2024)",
+          "kind": "AI tool",
+          "url": "https://phantom.land/projects/be-my-boo",
+          "id": "B-177",
+          "studied": false
+        },
+        {
+          "title": "AlloyDB (Google, 2024)",
+          "kind": "Developer campaign",
+          "url": "https://phantom.land/projects/alloydb",
+          "id": "B-178",
+          "studied": false
+        },
+        {
+          "title": "Rcade (Revolving Games, 2024)",
+          "kind": "3D hub",
+          "url": "https://phantom.land/projects/rcade",
+          "id": "B-179",
+          "studied": false
+        },
+        {
+          "title": "A Blend of Artistry (Diageo, 2024)",
+          "kind": "Generative AI tool",
+          "url": "https://phantom.land/projects/a-blend-of-artistry",
+          "id": "B-180",
+          "studied": false
+        },
+        {
+          "title": "Footboo (Phantom, 2024)",
+          "kind": "AI tool",
+          "url": "https://phantom.land/projects/footboo",
+          "id": "B-181",
+          "studied": false
+        },
+        {
+          "title": "Erase Your Ex (Photoroom, 2023)",
+          "kind": "Landing page",
+          "url": "https://phantom.land/projects/erase-your-ex",
+          "id": "B-182",
+          "studied": false
+        },
+        {
+          "title": "Follow Your Flavour (Diageo, 2023)",
+          "kind": "Quiz",
+          "url": "https://phantom.land/projects/follow-your-flavour",
+          "id": "B-183",
+          "studied": false
+        },
+        {
+          "title": "Business Resilience (Financial Times, 2023)",
+          "kind": "Interactive scenarios",
+          "url": "https://phantom.land/projects/business-resilience",
+          "id": "B-184",
+          "studied": false
+        },
+        {
+          "title": "Monumental Beanies (Sundays, 2023)",
+          "kind": "3D campaign",
+          "url": "https://phantom.land/projects/monumental-beanies",
+          "id": "B-185",
+          "studied": false
+        },
+        {
+          "title": "Mountain View Visitor Experience (Google, 2023)",
+          "kind": "Identity, website",
+          "url": "https://phantom.land/projects/visitor-experience",
+          "id": "B-186",
+          "studied": false
+        },
+        {
+          "title": "Ultimate Travel Hacker (Skyscanner, 2023)",
+          "kind": "Campaign",
+          "url": "https://phantom.land/projects/ultimate-travel-hacker",
+          "id": "B-187",
+          "studied": false
+        },
+        {
+          "title": "Home Truths (Financial Times, 2023)",
+          "kind": "3D interactive tool",
+          "url": "https://phantom.land/projects/home-truths",
+          "id": "B-188",
+          "studied": true,
+          "studied_on": "2026-12-02"
+        },
+        {
+          "title": "Help my AI (Zendesk, 2023)",
+          "kind": "Animated film",
+          "url": "https://phantom.land/projects/help-my-ai-zendesk",
+          "id": "B-189",
+          "studied": false
+        },
+        {
+          "title": "Ghosts of Christmas Cards (Phantom, 2023)",
+          "kind": "AI generator",
+          "url": "https://phantom.land/projects/ghosts-of-christmas-cards",
+          "id": "B-190",
+          "studied": false
+        },
+        {
+          "title": "Smirnoff Generator (Diageo, 2023)",
+          "kind": "AI packaging tool",
+          "url": "https://phantom.land/projects/smirnoff-generator",
+          "id": "B-191",
+          "studied": false
+        },
+        {
+          "title": "You Will See Us (UVU, 2023)",
+          "kind": "Campaign",
+          "url": "https://phantom.land/projects/you-will-see-us",
+          "id": "B-192",
+          "studied": false
+        },
+        {
+          "title": "Puffer AW23 (Superdry, 2023)",
+          "kind": "3D social films",
+          "url": "https://phantom.land/projects/puffer",
+          "id": "B-193",
+          "studied": false
+        },
+        {
+          "title": "Partner Summit (Google, 2023)",
+          "kind": "Event identity",
+          "url": "https://phantom.land/projects/premier-partner-summit",
+          "id": "B-194",
+          "studied": false
+        },
+        {
+          "title": "Navigator Tools (Google, 2023)",
+          "kind": "Interactive tools",
+          "url": "https://phantom.land/projects/navigator-tools",
+          "id": "B-195",
+          "studied": false
+        },
+        {
+          "title": "Festive Fiends (Phantom, 2022)",
+          "kind": "3D website, AI",
+          "url": "https://phantom.land/projects/festive-fiends",
+          "id": "B-196",
+          "studied": false
+        },
+        {
+          "title": "Extra Hot Drop (Nando's, 2022)",
+          "kind": "Apparel campaign",
+          "url": "https://phantom.land/projects/extra-hot-drop",
+          "id": "B-197",
+          "studied": false
+        },
+        {
+          "title": "Motion Identity (Inessa, 2022)",
+          "kind": "Motion identity",
+          "url": "https://phantom.land/projects/motion-identity",
+          "id": "B-198",
+          "studied": false
+        },
+        {
+          "title": "PERinaise (Nando's, 2022)",
+          "kind": "Films",
+          "url": "https://phantom.land/projects/perinaise",
+          "id": "B-199",
+          "studied": false
+        },
+        {
+          "title": "Shopper Hopper (Google, 2022)",
+          "kind": "Arcade game",
+          "url": "https://phantom.land/projects/shopper-hopper",
+          "id": "B-200",
+          "studied": false
+        },
+        {
+          "title": "Think Football (YouTube, 2022)",
+          "kind": "Activation",
+          "url": "https://phantom.land/projects/think-football",
+          "id": "B-201",
+          "studied": false
+        },
+        {
+          "title": "Climate Journey (Sweep, 2022)",
+          "kind": "3D interactive",
+          "url": "https://phantom.land/projects/climate-journey",
+          "id": "B-202",
+          "studied": false
+        },
+        {
+          "title": "15 Years (Zendesk, 2021)",
+          "kind": "Website, game",
+          "url": "https://phantom.land/projects/15-years",
+          "id": "B-203",
+          "studied": false
+        },
+        {
+          "title": "PERi-llucinations (Nando's, 2021)",
+          "kind": "Ad",
+          "url": "https://phantom.land/projects/peri-llucination",
+          "id": "B-204",
+          "studied": false
+        },
+        {
+          "title": "10 Weeks of Magic (Google, 2021)",
+          "kind": "Illustrated website",
+          "url": "https://phantom.land/projects/10-weeks-of-magic",
+          "id": "B-205",
+          "studied": false
+        },
+        {
+          "title": "Build Your Legend (Google, 2021)",
+          "kind": "Physical and digital game",
+          "url": "https://phantom.land/projects/build-your-legend",
+          "id": "B-206",
+          "studied": false
+        },
+        {
+          "title": "The Museum of Annoying Experiences (Zendesk, 2021)",
+          "kind": "Website, game",
+          "url": "https://phantom.land/projects/the-museum-of-annoying-experiences",
+          "id": "B-207",
+          "studied": false
+        },
+        {
+          "title": "Everyday Robots (Google, 2021)",
+          "kind": "Brand launch",
+          "url": "https://phantom.land/projects/everyday-robots",
+          "id": "B-208",
+          "studied": false
+        },
+        {
+          "title": "XXIM Records (Sony Music, 2021)",
+          "kind": "Platform, brand",
+          "url": "https://phantom.land/projects/xxim-records",
+          "id": "B-209",
+          "studied": false
+        },
+        {
+          "title": "Doja Cat: Planet Her (Sony Music, 2021)",
+          "kind": "Website",
+          "url": "https://phantom.land/projects/doja-cat-planet-her",
+          "id": "B-210",
+          "studied": false
+        },
+        {
+          "title": "Own The Blank Page (Alamy, 2021)",
+          "kind": "Brand evolution",
+          "url": "https://phantom.land/projects/own-the-blank-page",
+          "id": "B-211",
+          "studied": false
+        },
+        {
+          "title": "Doja Cat: Juicy Fruit (Sony Music, 2020)",
+          "kind": "Personalised website",
+          "url": "https://phantom.land/projects/doja-cat-juicy-fruit",
+          "id": "B-212",
+          "studied": false
+        },
+        {
+          "title": "Looking Beyond (Google, 2020)",
+          "kind": "AR guide",
+          "url": "https://phantom.land/projects/looking-beyond",
+          "id": "B-213",
+          "studied": false
+        },
+        {
+          "title": "London Grammar: Moodmix (Sony Music, 2020)",
+          "kind": "WebGL website",
+          "url": "https://phantom.land/projects/moodmix",
+          "id": "B-214",
+          "studied": false
+        },
+        {
+          "title": "Depop Blog (Depop, 2020)",
+          "kind": "Editorial platform",
+          "url": "https://phantom.land/projects/depop-blog",
+          "id": "B-215",
+          "studied": false
+        },
+        {
+          "title": "Now try and think about something else (Nando's, 2020)",
+          "kind": "Campaign",
+          "url": "https://phantom.land/projects/now-try-and-think-about-something-else",
+          "id": "B-216",
+          "studied": false
+        },
+        {
+          "title": "Hotel Insights (Google, 2020)",
+          "kind": "Tool",
+          "url": "https://phantom.land/projects/hotel-insights",
+          "id": "B-217",
+          "studied": false
+        },
+        {
+          "title": "10 Years of One Direction (Sony Music, 2020)",
+          "kind": "Interactive scrapbook",
+          "url": "https://phantom.land/projects/10-years-of-one-direction",
+          "id": "B-218",
+          "studied": false
+        },
+        {
+          "title": "Growth State of Mind (CapitalG, 2020)",
+          "kind": "Name, brand, website",
+          "url": "https://phantom.land/projects/growth-state-of-mind",
+          "id": "B-219",
+          "studied": false
+        },
+        {
+          "title": "It's Movie Night (NBC Universal, 2020)",
+          "kind": "Campaign",
+          "url": "https://phantom.land/projects/its-movie-night",
+          "id": "B-220",
+          "studied": false
+        },
+        {
+          "title": "Ancient Greeks (Auckland Museum, 2020)",
+          "kind": "Projection mapping",
+          "url": "https://phantom.land/projects/ancient-greeks",
+          "id": "B-221",
+          "studied": false
+        },
+        {
+          "title": "Octopus (Google, 2020)",
+          "kind": "Internal tool",
+          "url": "https://phantom.land/projects/octopus",
+          "id": "B-222",
+          "studied": false
+        },
+        {
+          "title": "Pinballer (Zendesk, 2019)",
+          "kind": "Direct mail game",
+          "url": "https://phantom.land/projects/pinballer",
+          "id": "B-223",
+          "studied": false
+        },
+        {
+          "title": "Bring Me The Horizon: Amo in Colour (Sony Music, 2019)",
+          "kind": "Personalised merchandise",
+          "url": "https://phantom.land/projects/bring-me-the-horizon-amo-in-colour",
+          "id": "B-224",
+          "studied": false
+        },
+        {
+          "title": "Judas Priest: Forged in Fire (Sony Music, 2018)",
+          "kind": "3D microsite",
+          "url": "https://phantom.land/projects/judas-priest",
+          "id": "B-225",
+          "studied": false
+        },
+        {
+          "title": "#IamRemarkable (Google, 2018)",
+          "kind": "Rebrand, website",
+          "url": "https://phantom.land/projects/iamremarkable",
+          "id": "B-226",
+          "studied": false
+        },
+        {
+          "title": "Haunting London (Phantom, 2018)",
+          "kind": "Projection",
+          "url": "https://phantom.land/projects/haunting-london",
+          "id": "B-227",
+          "studied": false
+        },
+        {
+          "title": "Online Safety (Google, 2018)",
+          "kind": "Campaign",
+          "url": "https://phantom.land/projects/online-safety",
+          "id": "B-228",
+          "studied": false
+        },
+        {
+          "title": "Rick Ross: Born to Drive (Sony Music, 2018)",
+          "kind": "Arcade game",
+          "url": "https://phantom.land/projects/rick-ross-born-to-drive",
+          "id": "B-229",
+          "studied": false
+        },
+        {
+          "title": "Qibla Finder (Google, 2017)",
+          "kind": "AR web tool",
+          "url": "https://phantom.land/projects/qibla-finder",
+          "id": "B-230",
+          "studied": false
+        },
+        {
+          "title": "Petra (Google, 2017)",
+          "kind": "Web VR tour",
+          "url": "https://phantom.land/projects/petra",
+          "id": "B-231",
+          "studied": false
+        },
+        {
+          "title": "Market Finder (Google, 2017)",
+          "kind": "Tool",
+          "url": "https://phantom.land/projects/market-finder",
+          "id": "B-232",
+          "studied": false
+        },
+        {
+          "title": "Mont Blanc (Google, 2016)",
+          "kind": "VR experience",
+          "url": "https://phantom.land/projects/mont-blanc",
+          "id": "B-233",
+          "studied": false
+        }
+      ]
+    },
+    {
+      "registry_id": "L-107",
+      "studio": "Verve",
+      "portfolio": "https://verveagency.com/work",
+      "complete": "Complete: 21.",
+      "works": [
+        {
+          "title": "Miro",
+          "kind": "Visual language and brand",
+          "url": "https://verveagency.com/work/miro",
+          "id": "B-234",
+          "studied": false
+        },
+        {
+          "title": "Zero",
+          "kind": "Strategy and identity",
+          "url": "https://verveagency.com/work/zero-brand-strategy-identity",
+          "id": "B-235",
+          "studied": false
+        },
+        {
+          "title": "Lebara",
+          "kind": "Rebrand",
+          "url": "https://verveagency.com/work/lebara-brand-identity-rebranding",
+          "id": "B-236",
+          "studied": false
+        },
+        {
+          "title": "Nuvion",
+          "kind": "Fintech rebrand",
+          "url": "https://verveagency.com/work/nuvion",
+          "id": "B-237",
+          "studied": false
+        },
+        {
+          "title": "Inbox Monster",
+          "kind": "Mascot-led identity",
+          "url": "https://verveagency.com/work/inbox-monster-mascot-led-branding",
+          "id": "B-238",
+          "studied": true,
+          "studied_on": "2026-12-02"
+        },
+        {
+          "title": "Findest",
+          "kind": "Brand",
+          "url": "https://verveagency.com/work/the-findest-light",
+          "id": "B-239",
+          "studied": false
+        },
+        {
+          "title": "Bynder",
+          "kind": "Brand evolution",
+          "url": "https://verveagency.com/work/bynder-brand-evolution",
+          "id": "B-240",
+          "studied": false
+        },
+        {
+          "title": "Ecommpay",
+          "kind": "Brand",
+          "url": "https://verveagency.com/work/ecommpay",
+          "id": "B-241",
+          "studied": false
+        },
+        {
+          "title": "Zenchef",
+          "kind": "Merger rebrand",
+          "url": "https://verveagency.com/work/zenchef",
+          "id": "B-242",
+          "studied": false
+        },
+        {
+          "title": "Juni",
+          "kind": "Brand",
+          "url": "https://verveagency.com/work/celebrate-friction",
+          "id": "B-243",
+          "studied": false
+        },
+        {
+          "title": "Flutterwave",
+          "kind": "Fintech rebrand",
+          "url": "https://verveagency.com/work/flutterwave-rebranding-fintech",
+          "id": "B-244",
+          "studied": false
+        },
+        {
+          "title": "Caya",
+          "kind": "Brand",
+          "url": "https://verveagency.com/work/caya",
+          "id": "B-245",
+          "studied": false
+        },
+        {
+          "title": "The Org",
+          "kind": "Employer brand",
+          "url": "https://verveagency.com/work/the-org",
+          "id": "B-246",
+          "studied": false
+        },
+        {
+          "title": "Phageguard",
+          "kind": "Brand",
+          "url": "https://verveagency.com/work/phageguard",
+          "id": "B-247",
+          "studied": false
+        },
+        {
+          "title": "Insify",
+          "kind": "Brand",
+          "url": "https://verveagency.com/work/insify",
+          "id": "B-248",
+          "studied": false
+        },
+        {
+          "title": "Send App",
+          "kind": "Identity",
+          "url": "https://verveagency.com/work/send-app",
+          "id": "B-249",
+          "studied": false
+        },
+        {
+          "title": "AliceNet",
+          "kind": "Brand",
+          "url": "https://verveagency.com/work/the-beauty-of-blockchain",
+          "id": "B-250",
+          "studied": false
+        },
+        {
+          "title": "YoungCapital NEXT",
+          "kind": "Brand",
+          "url": "https://verveagency.com/work/shaping-whats-next",
+          "id": "B-251",
+          "studied": false
+        },
+        {
+          "title": "NLIX",
+          "kind": "Identity",
+          "url": "https://verveagency.com/work/nlix",
+          "id": "B-252",
+          "studied": false
+        },
+        {
+          "title": "Nederlandse Reisopera",
+          "kind": "Brand",
+          "url": "https://verveagency.com/work/brutal-baroque-rocking-opera",
+          "id": "B-253",
+          "studied": false
+        },
+        {
+          "title": "Dutch Design Week",
+          "kind": "Brand",
+          "url": "https://verveagency.com/work/dutch-design-week",
+          "id": "B-254",
+          "studied": false
+        }
+      ]
+    },
+    {
+      "registry_id": "L-108",
+      "studio": "HOW+HOW",
+      "portfolio": "https://how.studio/work",
+      "complete": "Complete: 34.",
+      "works": [
+        {
+          "title": "Pets at Home (three identities)",
+          "kind": "Identities",
+          "url": "https://how.studio/work/pets",
+          "id": "B-255",
+          "studied": false
+        },
+        {
+          "title": "Meteoric",
+          "kind": "Name, strategy, identity, website",
+          "url": "https://how.studio/work/meteoric",
+          "id": "B-256",
+          "studied": true,
+          "studied_on": "2026-12-02"
+        },
+        {
+          "title": "Bristol Dockyards",
+          "kind": "Identity",
+          "url": "https://how.studio/work/bristol-dockyards",
+          "id": "B-257",
+          "studied": false
+        },
+        {
+          "title": "Ideogram",
+          "kind": "Brand",
+          "url": "https://how.studio/work/ideogram",
+          "id": "B-258",
+          "studied": false
+        },
+        {
+          "title": "Snooz",
+          "kind": "Identity",
+          "url": "https://how.studio/work/snooz",
+          "id": "B-259",
+          "studied": false
+        },
+        {
+          "title": "Trellis",
+          "kind": "Identity",
+          "url": "https://how.studio/work/trellis",
+          "id": "B-260",
+          "studied": false
+        },
+        {
+          "title": "Wild Thingz",
+          "kind": "Challenger brand",
+          "url": "https://how.studio/work/wildthingz",
+          "id": "B-261",
+          "studied": false
+        },
+        {
+          "title": "Chester Zoo",
+          "kind": "Logo animation",
+          "url": "https://how.studio/work/chester-zoo",
+          "id": "B-262",
+          "studied": false
+        },
+        {
+          "title": "Jupi",
+          "kind": "Identity",
+          "url": "https://how.studio/work/jupi",
+          "id": "B-263",
+          "studied": false
+        },
+        {
+          "title": "Everbloom",
+          "kind": "Brand",
+          "url": "https://how.studio/work/everbloom",
+          "id": "B-264",
+          "studied": false
+        },
+        {
+          "title": "Big Cartel",
+          "kind": "Rebrand",
+          "url": "https://how.studio/work/bigcartel",
+          "id": "B-265",
+          "studied": false
+        },
+        {
+          "title": "Aruba Conservation Foundation",
+          "kind": "Brand",
+          "url": "https://how.studio/work/aruba",
+          "id": "B-266",
+          "studied": false
+        },
+        {
+          "title": "Thirdway",
+          "kind": "Identity and key visual",
+          "url": "https://how.studio/work/thirdway",
+          "id": "B-267",
+          "studied": false
+        },
+        {
+          "title": "Orb",
+          "kind": "Identity and key visual",
+          "url": "https://how.studio/work/orb",
+          "id": "B-268",
+          "studied": false
+        },
+        {
+          "title": "Out of Office",
+          "kind": "Brand",
+          "url": "https://how.studio/work/soul",
+          "id": "B-269",
+          "studied": false
+        },
+        {
+          "title": "Yum Bun",
+          "kind": "Brand",
+          "url": "https://how.studio/work/yumbun",
+          "id": "B-270",
+          "studied": false
+        },
+        {
+          "title": "The Reserve",
+          "kind": "Brand",
+          "url": "https://how.studio/work/the-reserve",
+          "id": "B-271",
+          "studied": false
+        },
+        {
+          "title": "Yango Maps",
+          "kind": "Brand",
+          "url": "https://how.studio/work/yango-maps",
+          "id": "B-272",
+          "studied": false
+        },
+        {
+          "title": "Hometree",
+          "kind": "Brand",
+          "url": "https://how.studio/work/hometree",
+          "id": "B-273",
+          "studied": false
+        },
+        {
+          "title": "Sauce Labs",
+          "kind": "Brand",
+          "url": "https://how.studio/work/saucelabs",
+          "id": "B-274",
+          "studied": false
+        },
+        {
+          "title": "Hala",
+          "kind": "Identity refresh",
+          "url": "https://how.studio/work/hala",
+          "id": "B-275",
+          "studied": false
+        },
+        {
+          "title": "Hotjar",
+          "kind": "Brand",
+          "url": "https://how.studio/work/hotjar",
+          "id": "B-276",
+          "studied": false
+        },
+        {
+          "title": "Trackinsight",
+          "kind": "Identity",
+          "url": "https://how.studio/work/trackinsight",
+          "id": "B-277",
+          "studied": false
+        },
+        {
+          "title": "The Wombles",
+          "kind": "Brand",
+          "url": "https://how.studio/work/wombles",
+          "id": "B-278",
+          "studied": false
+        },
+        {
+          "title": "Pachama",
+          "kind": "Identity",
+          "url": "https://how.studio/work/pachama",
+          "id": "B-279",
+          "studied": false
+        },
+        {
+          "title": "Biozeroc",
+          "kind": "Identity",
+          "url": "https://how.studio/work/biozeroc",
+          "id": "B-280",
+          "studied": false
+        },
+        {
+          "title": "Freetree",
+          "kind": "Website",
+          "url": "https://how.studio/work/freetree",
+          "id": "B-281",
+          "studied": false
+        },
+        {
+          "title": "On the Edge",
+          "kind": "Identity",
+          "url": "https://how.studio/work/on-the-edge",
+          "id": "B-282",
+          "studied": false
+        },
+        {
+          "title": "emm",
+          "kind": "Identity",
+          "url": "https://how.studio/work/emm",
+          "id": "B-283",
+          "studied": false
+        },
+        {
+          "title": "Amphico",
+          "kind": "Identity",
+          "url": "https://how.studio/work/amphico",
+          "id": "B-284",
+          "studied": false
+        },
+        {
+          "title": "Veriff",
+          "kind": "Brand",
+          "url": "https://how.studio/work/veriff",
+          "id": "B-285",
+          "studied": false
+        },
+        {
+          "title": "Deadly Dust",
+          "kind": "Campaign artwork",
+          "url": "https://how.studio/work/deadly-dust",
+          "id": "B-286",
+          "studied": false
+        },
+        {
+          "title": "flyp",
+          "kind": "Brand",
+          "url": "https://how.studio/work/flyp",
+          "id": "B-287",
+          "studied": false
+        },
+        {
+          "title": "Kick Game",
+          "kind": "Brand",
+          "url": "https://how.studio/work/kick-game",
+          "id": "B-288",
+          "studied": false
+        }
+      ]
+    },
+    {
+      "registry_id": "L-109",
+      "studio": "ToyFight",
+      "portfolio": "https://toyfight.co/work",
+      "complete": "Partial: 2 of the 30 listed; the index renders in script. Complete in a real browser.",
+      "works": [
+        {
+          "title": "Cult Gaia App",
+          "kind": "App, ecommerce",
+          "url": "https://toyfight.co/work/cgapp",
+          "id": "B-289",
+          "studied": false
+        },
+        {
+          "title": "Ink Games",
+          "kind": "Website, marketing",
+          "url": "https://toyfight.co/work/ink",
+          "id": "B-290",
+          "studied": true,
+          "studied_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "registry_id": "L-110",
+      "studio": "Analogue",
+      "portfolio": "https://www.analogueagency.com/cases-overview",
+      "complete": "Complete: 38 client cases (the studio's own camera excluded).",
+      "works": [
+        {
+          "title": "Synchroon",
+          "kind": "Sustainable developer",
+          "url": "https://www.analogueagency.com/case/synchroon",
+          "id": "B-291",
+          "studied": false
+        },
+        {
+          "title": "Nike FTY x Jordan",
+          "kind": "",
+          "url": "https://www.analogueagency.com/case/fty",
+          "id": "B-292",
+          "studied": false
+        },
+        {
+          "title": "Vitra",
+          "kind": "Campaign website",
+          "url": "https://www.analogueagency.com/case/vitra",
+          "id": "B-293",
+          "studied": true,
+          "studied_on": "2026-12-02"
+        },
+        {
+          "title": "Honeybalm",
+          "kind": "",
+          "url": "",
+          "id": "B-294",
+          "studied": false
+        },
+        {
+          "title": "Menkind",
+          "kind": "Men's health",
+          "url": "https://www.analogueagency.com/case/menkind",
+          "id": "B-295",
+          "studied": false
+        },
+        {
+          "title": "M1 Capital",
+          "kind": "Digital asset fund",
+          "url": "https://www.analogueagency.com/case/m1capital",
+          "id": "B-296",
+          "studied": false
+        },
+        {
+          "title": "Atomic Bootfinder",
+          "kind": "Product finder",
+          "url": "https://www.analogueagency.com/case/bootfinder",
+          "id": "B-297",
+          "studied": false
+        },
+        {
+          "title": "Erwin Olaf Magazine",
+          "kind": "Digital landing",
+          "url": "https://www.analogueagency.com/case/erwinolafmagazine",
+          "id": "B-298",
+          "studied": false
+        },
+        {
+          "title": "ILGM",
+          "kind": "",
+          "url": "https://www.analogueagency.com/case/ilgm",
+          "id": "B-299",
+          "studied": false
+        },
+        {
+          "title": "Jitter",
+          "kind": "Motion design tool",
+          "url": "",
+          "id": "B-300",
+          "studied": false
+        },
+        {
+          "title": "BSTRD",
+          "kind": "",
+          "url": "https://www.analogueagency.com/case/bstrd",
+          "id": "B-301",
+          "studied": false
+        },
+        {
+          "title": "UPC Renewables",
+          "kind": "",
+          "url": "https://www.analogueagency.com/case/upc",
+          "id": "B-302",
+          "studied": false
+        },
+        {
+          "title": "Conversation Design Institute",
+          "kind": "",
+          "url": "https://www.analogueagency.com/case/cdi",
+          "id": "B-303",
+          "studied": false
+        },
+        {
+          "title": "Guiker",
+          "kind": "Real estate investing",
+          "url": "https://www.analogueagency.com/case/guiker",
+          "id": "B-304",
+          "studied": false
+        },
+        {
+          "title": "ManvsMachine",
+          "kind": "Digital platform",
+          "url": "",
+          "id": "B-305",
+          "studied": false
+        },
+        {
+          "title": "Polaroid",
+          "kind": "Social media strategy",
+          "url": "",
+          "id": "B-306",
+          "studied": false
+        },
+        {
+          "title": "TravelTeq",
+          "kind": "",
+          "url": "https://www.analogueagency.com/case/travelteq",
+          "id": "B-307",
+          "studied": false
+        },
+        {
+          "title": "Tony's Chocolonely",
+          "kind": "Chocoshop",
+          "url": "https://www.analogueagency.com/case/tonyschocolonely",
+          "id": "B-308",
+          "studied": false
+        },
+        {
+          "title": "Fyron",
+          "kind": "",
+          "url": "https://www.analogueagency.com/case/fyron",
+          "id": "B-309",
+          "studied": false
+        },
+        {
+          "title": "THE1",
+          "kind": "Workspace",
+          "url": "https://www.analogueagency.com/case/the1",
+          "id": "B-310",
+          "studied": false
+        },
+        {
+          "title": "FC Hyena",
+          "kind": "Cinema",
+          "url": "",
+          "id": "B-311",
+          "studied": false
+        },
+        {
+          "title": "APF",
+          "kind": "Property investment",
+          "url": "https://www.analogueagency.com/case/apf",
+          "id": "B-312",
+          "studied": false
+        },
+        {
+          "title": "Ask Phill",
+          "kind": "Web",
+          "url": "https://www.analogueagency.com/case/askphill",
+          "id": "B-313",
+          "studied": false
+        },
+        {
+          "title": "Leica",
+          "kind": "",
+          "url": "",
+          "id": "B-314",
+          "studied": false
+        },
+        {
+          "title": "Atomic",
+          "kind": "Global rebrand 2025",
+          "url": "https://www.analogueagency.com/case/atomic",
+          "id": "B-315",
+          "studied": false
+        },
+        {
+          "title": "Boldking",
+          "kind": "",
+          "url": "https://www.analogueagency.com/case/boldking",
+          "id": "B-316",
+          "studied": false
+        },
+        {
+          "title": "Maven 11",
+          "kind": "Web3 investment firm",
+          "url": "https://www.analogueagency.com/case/maven",
+          "id": "B-317",
+          "studied": false
+        },
+        {
+          "title": "Rekorder",
+          "kind": "Audio co-working",
+          "url": "https://www.analogueagency.com/case/rekorder",
+          "id": "B-318",
+          "studied": false
+        },
+        {
+          "title": "Equip",
+          "kind": "",
+          "url": "https://www.analogueagency.com/case/equip",
+          "id": "B-319",
+          "studied": false
+        },
+        {
+          "title": "LOVA",
+          "kind": "Coffee shop",
+          "url": "https://www.analogueagency.com/case/lova",
+          "id": "B-320",
+          "studied": false
+        },
+        {
+          "title": "OFYR",
+          "kind": "Ecommerce platform",
+          "url": "",
+          "id": "B-321",
+          "studied": false
+        },
+        {
+          "title": "D2C Summit",
+          "kind": "Event",
+          "url": "https://www.analogueagency.com/case/d2csummit",
+          "id": "B-322",
+          "studied": false
+        },
+        {
+          "title": "Nucatus",
+          "kind": "",
+          "url": "https://www.analogueagency.com/case/nucatus",
+          "id": "B-323",
+          "studied": false
+        },
+        {
+          "title": "Oratio",
+          "kind": "",
+          "url": "https://www.analogueagency.com/case/oratio",
+          "id": "B-324",
+          "studied": false
+        },
+        {
+          "title": "The Youturn",
+          "kind": "",
+          "url": "https://www.analogueagency.com/case/theyouturn",
+          "id": "B-325",
+          "studied": false
+        },
+        {
+          "title": "Artis",
+          "kind": "Checkout flow",
+          "url": "https://www.analogueagency.com/case/artis",
+          "id": "B-326",
+          "studied": false
+        },
+        {
+          "title": "Conway & Co",
+          "kind": "",
+          "url": "https://www.analogueagency.com/case/conway",
+          "id": "B-327",
+          "studied": false
+        },
+        {
+          "title": "Stories",
+          "kind": "Co-working space",
+          "url": "https://www.analogueagency.com/case/stories",
+          "id": "B-328",
+          "studied": false
+        }
+      ]
+    },
+    {
+      "registry_id": "L-111",
+      "studio": "Ragged Edge",
+      "portfolio": "https://raggededge.com/partnerships/everything",
+      "complete": "Complete: 30.",
+      "works": [
+        {
+          "title": "Granola",
+          "kind": "Rebrand and campaign",
+          "url": "https://raggededge.com/partnerships/granola",
+          "id": "B-329",
+          "studied": true,
+          "studied_on": "2026-12-02"
+        },
+        {
+          "title": "Palmetto",
+          "kind": "Rebrand",
+          "url": "https://raggededge.com/partnerships/palmetto",
+          "id": "B-330",
+          "studied": false
+        },
+        {
+          "title": "Wise",
+          "kind": "Rebrand",
+          "url": "https://raggededge.com/partnerships/wise",
+          "id": "B-331",
+          "studied": true,
+          "studied_on": "2026-12-02"
+        },
+        {
+          "title": "Papier",
+          "kind": "Rebrand",
+          "url": "https://raggededge.com/partnerships/papier",
+          "id": "B-332",
+          "studied": false
+        },
+        {
+          "title": "Tilt",
+          "kind": "Rebrand",
+          "url": "https://raggededge.com/partnerships/tilt",
+          "id": "B-333",
+          "studied": false
+        },
+        {
+          "title": "Marshmallow",
+          "kind": "Rebrand",
+          "url": "https://raggededge.com/partnerships/marshmallow",
+          "id": "B-334",
+          "studied": false
+        },
+        {
+          "title": "ZOE",
+          "kind": "Rebrand",
+          "url": "https://raggededge.com/partnerships/zoe",
+          "id": "B-335",
+          "studied": false
+        },
+        {
+          "title": "Free Soul",
+          "kind": "Brand and packaging",
+          "url": "https://raggededge.com/partnerships/free-soul",
+          "id": "B-336",
+          "studied": false
+        },
+        {
+          "title": "Globe-Trotter",
+          "kind": "Rebrand",
+          "url": "https://raggededge.com/partnerships/globe-trotter",
+          "id": "B-337",
+          "studied": false
+        },
+        {
+          "title": "Eager",
+          "kind": "Rebrand",
+          "url": "https://raggededge.com/partnerships/eager",
+          "id": "B-338",
+          "studied": false
+        },
+        {
+          "title": "Omlet",
+          "kind": "Rebrand",
+          "url": "https://raggededge.com/partnerships/omlet",
+          "id": "B-339",
+          "studied": false
+        },
+        {
+          "title": "Solflare",
+          "kind": "Rebrand",
+          "url": "https://raggededge.com/partnerships/solflare",
+          "id": "B-340",
+          "studied": false
+        },
+        {
+          "title": "Monzo",
+          "kind": "Identity system",
+          "url": "https://raggededge.com/partnerships/monzo",
+          "id": "B-341",
+          "studied": false
+        },
+        {
+          "title": "Go.Compare",
+          "kind": "Rebrand",
+          "url": "https://raggededge.com/partnerships/gocompare",
+          "id": "B-342",
+          "studied": false
+        },
+        {
+          "title": "Mindful Chef",
+          "kind": "Brand",
+          "url": "https://raggededge.com/partnerships/mindful-chef-branding",
+          "id": "B-343",
+          "studied": false
+        },
+        {
+          "title": "East London Liquor Co.",
+          "kind": "Rebrand",
+          "url": "https://raggededge.com/partnerships/east-london-liquor-co",
+          "id": "B-344",
+          "studied": false
+        },
+        {
+          "title": "Gaia",
+          "kind": "Rebrand",
+          "url": "https://raggededge.com/partnerships/gaia",
+          "id": "B-345",
+          "studied": false
+        },
+        {
+          "title": "Northzone",
+          "kind": "Rebrand",
+          "url": "https://raggededge.com/partnerships/northzone-vc-branding",
+          "id": "B-346",
+          "studied": false
+        },
+        {
+          "title": "First Choice",
+          "kind": "Rebrand",
+          "url": "https://raggededge.com/partnerships/first-choice",
+          "id": "B-347",
+          "studied": false
+        },
+        {
+          "title": "Heights",
+          "kind": "New brand",
+          "url": "https://raggededge.com/partnerships/heights-d2c-branding",
+          "id": "B-348",
+          "studied": false
+        },
+        {
+          "title": "No Two Ways",
+          "kind": "Launch campaign",
+          "url": "https://raggededge.com/partnerships/notwoways",
+          "id": "B-349",
+          "studied": false
+        },
+        {
+          "title": "Homa",
+          "kind": "Rebrand",
+          "url": "https://raggededge.com/partnerships/homa",
+          "id": "B-350",
+          "studied": false
+        },
+        {
+          "title": "Wise Platform",
+          "kind": "Sub-brand",
+          "url": "https://raggededge.com/partnerships/wise-platform",
+          "id": "B-351",
+          "studied": false
+        },
+        {
+          "title": "Son of a Tailor",
+          "kind": "Rebrand",
+          "url": "https://raggededge.com/partnerships/son-of-a-tailor",
+          "id": "B-352",
+          "studied": false
+        },
+        {
+          "title": "Camden Market",
+          "kind": "Unbrand",
+          "url": "https://raggededge.com/partnerships/camden-market-branding",
+          "id": "B-353",
+          "studied": false
+        },
+        {
+          "title": "Unmind",
+          "kind": "Rebrand",
+          "url": "https://raggededge.com/partnerships/unmind",
+          "id": "B-354",
+          "studied": false
+        },
+        {
+          "title": "Checkmyfile",
+          "kind": "Rebrand and digital",
+          "url": "https://raggededge.com/partnerships/checkmyfile",
+          "id": "B-355",
+          "studied": false
+        },
+        {
+          "title": "Kili",
+          "kind": "Rebrand",
+          "url": "https://raggededge.com/partnerships/kili",
+          "id": "B-356",
+          "studied": false
+        },
+        {
+          "title": "Assembly",
+          "kind": "New brand",
+          "url": "https://raggededge.com/partnerships/assembly-hotel-branding",
+          "id": "B-357",
+          "studied": false
+        },
+        {
+          "title": "Laka",
+          "kind": "Rebrand",
+          "url": "https://raggededge.com/partnerships/laka",
+          "id": "B-358",
+          "studied": false
+        }
+      ]
+    },
+    {
+      "registry_id": "L-112",
+      "studio": "Studio Dumbar",
+      "portfolio": "https://studiodumbar.com/work",
+      "complete": "Complete: 79, including the archive under More projects.",
+      "works": [
+        {
+          "title": "Zellerfeld",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/zellerfeld",
+          "id": "B-359",
+          "studied": false
+        },
+        {
+          "title": "Tempo",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/tempo",
+          "id": "B-360",
+          "studied": false
+        },
+        {
+          "title": "Wabi",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/wabi",
+          "id": "B-361",
+          "studied": false
+        },
+        {
+          "title": "Apple Football",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/apple",
+          "id": "B-362",
+          "studied": false
+        },
+        {
+          "title": "Meta Connect",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/meta-connect",
+          "id": "B-363",
+          "studied": false
+        },
+        {
+          "title": "Utah Jazz 52nd season",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/utah-jazz-25-26",
+          "id": "B-364",
+          "studied": true,
+          "studied_on": "2026-12-02"
+        },
+        {
+          "title": "OpenAI DevDay 2025",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/openai-devday-2025",
+          "id": "B-365",
+          "studied": false
+        },
+        {
+          "title": "Transavia",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/transavia",
+          "id": "B-366",
+          "studied": false
+        },
+        {
+          "title": "Aithyra",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/aithyra",
+          "id": "B-367",
+          "studied": false
+        },
+        {
+          "title": "OpenAI brand film",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/openai-brand-film",
+          "id": "B-368",
+          "studied": false
+        },
+        {
+          "title": "Comedy Central",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/comedy-central",
+          "id": "B-369",
+          "studied": false
+        },
+        {
+          "title": "DEMO 2025",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/demo-2025",
+          "id": "B-370",
+          "studied": false
+        },
+        {
+          "title": "Ruhrtriennale",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/ruhrtriennale",
+          "id": "B-371",
+          "studied": false
+        },
+        {
+          "title": "Modyfi",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/modyfi",
+          "id": "B-372",
+          "studied": false
+        },
+        {
+          "title": "Feyenoord",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/feyenoord",
+          "id": "B-373",
+          "studied": false
+        },
+        {
+          "title": "OpenAI ongoing collaboration",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/openai",
+          "id": "B-374",
+          "studied": false
+        },
+        {
+          "title": "MSI 24, League of Legends",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/msi-24",
+          "id": "B-375",
+          "studied": false
+        },
+        {
+          "title": "Utah Jazz 50th season",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/utah-jazz-50",
+          "id": "B-376",
+          "studied": false
+        },
+        {
+          "title": "Instagram",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/instagram",
+          "id": "B-377",
+          "studied": false
+        },
+        {
+          "title": "Google Sans Flex",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/google-sans-flex",
+          "id": "B-378",
+          "studied": false
+        },
+        {
+          "title": "INTO",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/into",
+          "id": "B-379",
+          "studied": false
+        },
+        {
+          "title": "DEMO 2022",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/demo-2022",
+          "id": "B-380",
+          "studied": false
+        },
+        {
+          "title": "INBO",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/inbo",
+          "id": "B-381",
+          "studied": false
+        },
+        {
+          "title": "NN North Sea Jazz Festival",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/north-sea-jazz",
+          "id": "B-382",
+          "studied": false
+        },
+        {
+          "title": "PostNL",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/postnl",
+          "id": "B-383",
+          "studied": false
+        },
+        {
+          "title": "MTV VMAs 2022",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/mtv-vmas-2022",
+          "id": "B-384",
+          "studied": false
+        },
+        {
+          "title": "Utah Jazz 48th season",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/utah-jazz-brand-in-motion",
+          "id": "B-385",
+          "studied": false
+        },
+        {
+          "title": "Netherlands branding",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/nl-branding",
+          "id": "B-386",
+          "studied": false
+        },
+        {
+          "title": "Spotify Music + Talk",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/spotify-music-talk",
+          "id": "B-387",
+          "studied": false
+        },
+        {
+          "title": "OutSystems NextStep 22",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/outsystems",
+          "id": "B-388",
+          "studied": false
+        },
+        {
+          "title": "NS Dutch Railways",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/ns",
+          "id": "B-389",
+          "studied": false
+        },
+        {
+          "title": "Entropy",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/entropy",
+          "id": "B-390",
+          "studied": false
+        },
+        {
+          "title": "The Social Hub",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/the-social-hub",
+          "id": "B-391",
+          "studied": false
+        },
+        {
+          "title": "Utah Jazz play-offs",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/utah-jazz-playoffs",
+          "id": "B-392",
+          "studied": false
+        },
+        {
+          "title": "AVROTROS",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/avrotros",
+          "id": "B-393",
+          "studied": false
+        },
+        {
+          "title": "Adidas Futurenatural",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/adidas-futurenatural",
+          "id": "B-394",
+          "studied": false
+        },
+        {
+          "title": "D&AD Festival 2022",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/d-ad-2022",
+          "id": "B-395",
+          "studied": false
+        },
+        {
+          "title": "Cumulus Park",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/cumulus-park",
+          "id": "B-396",
+          "studied": false
+        },
+        {
+          "title": "D&AD Festival 2021",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/d-ad-2021",
+          "id": "B-397",
+          "studied": false
+        },
+        {
+          "title": "Club NXT",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/club-nxt",
+          "id": "B-398",
+          "studied": false
+        },
+        {
+          "title": "Club YLA",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/club-yla",
+          "id": "B-399",
+          "studied": false
+        },
+        {
+          "title": "D&AD Festival 2020",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/imagine-everything-d-ad",
+          "id": "B-400",
+          "studied": false
+        },
+        {
+          "title": "Museum Panorama Mesdag",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/museum-panorama-mesdag",
+          "id": "B-401",
+          "studied": false
+        },
+        {
+          "title": "DEMO 2019",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/demo",
+          "id": "B-402",
+          "studied": false
+        },
+        {
+          "title": "Request",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/request",
+          "id": "B-403",
+          "studied": false
+        },
+        {
+          "title": "Cities in Motion",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/cities-in-motion",
+          "id": "B-404",
+          "studied": false
+        },
+        {
+          "title": "Dutch National Police",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/dutch-police",
+          "id": "B-405",
+          "studied": false
+        },
+        {
+          "title": "Amsterdam Sinfonietta identity",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/amsterdam-sinfonietta-identity",
+          "id": "B-406",
+          "studied": false
+        },
+        {
+          "title": "Club Brugge",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/club-brugge",
+          "id": "B-407",
+          "studied": false
+        },
+        {
+          "title": "DVDW",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/dvdw",
+          "id": "B-408",
+          "studied": false
+        },
+        {
+          "title": "Rijksmuseum van Oudheden",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/rijksmuseum-van-oudheden",
+          "id": "B-409",
+          "studied": false
+        },
+        {
+          "title": "VBMS",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/vbms",
+          "id": "B-410",
+          "studied": false
+        },
+        {
+          "title": "Van Gogh Museum",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/24-vincent-van-gogh-museum",
+          "id": "B-411",
+          "studied": false
+        },
+        {
+          "title": "Alzheimer Nederland",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/28-alzheimer-nederland",
+          "id": "B-412",
+          "studied": false
+        },
+        {
+          "title": "NEMO Science Museum",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/nemo",
+          "id": "B-413",
+          "studied": false
+        },
+        {
+          "title": "Boskalis",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/boskalis",
+          "id": "B-414",
+          "studied": false
+        },
+        {
+          "title": "Amsterdam Sinfonietta posters",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/amsterdam-sinfonietta",
+          "id": "B-415",
+          "studied": false
+        },
+        {
+          "title": "Big Mile",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/big-mile",
+          "id": "B-416",
+          "studied": false
+        },
+        {
+          "title": "NPO",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/netherlands-public-broadcasting-npo",
+          "id": "B-417",
+          "studied": false
+        },
+        {
+          "title": "Mauritshuis",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/mauritshuis",
+          "id": "B-418",
+          "studied": false
+        },
+        {
+          "title": "Dutch Government",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/the-dutch-government",
+          "id": "B-419",
+          "studied": false
+        },
+        {
+          "title": "Transavia rebrand",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/transavia-rebranding",
+          "id": "B-420",
+          "studied": false
+        },
+        {
+          "title": "Avans+",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/avansplus",
+          "id": "B-421",
+          "studied": false
+        },
+        {
+          "title": "Jeugdfonds Sport & Cultuur",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/jeugdfonds-sport-cultuur",
+          "id": "B-422",
+          "studied": false
+        },
+        {
+          "title": "Chelsea Nike Megastore",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/chelsea-nike-megastore",
+          "id": "B-423",
+          "studied": false
+        },
+        {
+          "title": "EU Presidency",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/eunl",
+          "id": "B-424",
+          "studied": false
+        },
+        {
+          "title": "University of Twente",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/university-of-twente",
+          "id": "B-425",
+          "studied": false
+        },
+        {
+          "title": "Rotterdam Partners",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/rotterdam-partners",
+          "id": "B-426",
+          "studied": false
+        },
+        {
+          "title": "South Korean road signage",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/south-korean-road-signage",
+          "id": "B-427",
+          "studied": false
+        },
+        {
+          "title": "Hong Kong Polytechnic University",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/polytechnic-university-school-of-design",
+          "id": "B-428",
+          "studied": false
+        },
+        {
+          "title": "Creatie magazine",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/creatie-personality-brands-issue",
+          "id": "B-429",
+          "studied": false
+        },
+        {
+          "title": "Pulchri Studio",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/pulchri-studio",
+          "id": "B-430",
+          "studied": false
+        },
+        {
+          "title": "AG2R La Mondiale",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/ag2r-la-mondiale",
+          "id": "B-431",
+          "studied": false
+        },
+        {
+          "title": "ATypI",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/atypi",
+          "id": "B-432",
+          "studied": false
+        },
+        {
+          "title": "Randstad",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/randstad",
+          "id": "B-433",
+          "studied": false
+        },
+        {
+          "title": "European Design Festival",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/european-design-festival",
+          "id": "B-434",
+          "studied": false
+        },
+        {
+          "title": "a.s.r.",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/asr",
+          "id": "B-435",
+          "studied": false
+        },
+        {
+          "title": "TNT headquarters",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/tnt-green-office",
+          "id": "B-436",
+          "studied": false
+        },
+        {
+          "title": "Delft City Marketing",
+          "kind": "",
+          "url": "https://studiodumbar.com/work/delft-city-marketing",
+          "id": "B-437",
+          "studied": false
+        }
+      ]
+    },
+    {
+      "registry_id": "L-113",
+      "studio": "Bleed",
+      "portfolio": "https://bleed.com/work",
+      "complete": "Complete: 33.",
+      "works": [
+        {
+          "title": "Sanity",
+          "kind": "Identity, design system, motion, digital",
+          "url": "https://bleed.com/work/sanity",
+          "id": "B-438",
+          "studied": true,
+          "studied_on": "2026-12-02"
+        },
+        {
+          "title": "Edra",
+          "kind": "Identity, UX/UI (coming soon)",
+          "url": "",
+          "id": "B-439",
+          "studied": false
+        },
+        {
+          "title": "Solab Films",
+          "kind": "Identity, UX/UI, motion",
+          "url": "https://bleed.com/work/solab",
+          "id": "B-440",
+          "studied": false
+        },
+        {
+          "title": "Bazdarich",
+          "kind": "Identity, UX/UI, illustration, animation",
+          "url": "https://bleed.com/work/bazdarich",
+          "id": "B-441",
+          "studied": false
+        },
+        {
+          "title": "Delta",
+          "kind": "Identity, UX/UI, motion",
+          "url": "https://bleed.com/work/delta",
+          "id": "B-442",
+          "studied": false
+        },
+        {
+          "title": "Flat White",
+          "kind": "Identity, packaging (coming soon)",
+          "url": "",
+          "id": "B-443",
+          "studied": false
+        },
+        {
+          "title": "Morrow Batteries",
+          "kind": "Identity, UX/UI, illustration",
+          "url": "https://bleed.com/work/morrow",
+          "id": "B-444",
+          "studied": false
+        },
+        {
+          "title": "Skyfall",
+          "kind": "Identity, UX/UI, motion",
+          "url": "https://bleed.com/work/skyfall",
+          "id": "B-445",
+          "studied": false
+        },
+        {
+          "title": "Ambassaden",
+          "kind": "Place brand, UX/UI",
+          "url": "https://bleed.com/work/ambassaden",
+          "id": "B-446",
+          "studied": false
+        },
+        {
+          "title": "Tom Wood Orbit",
+          "kind": "Identity, exhibition",
+          "url": "https://bleed.com/work/tomwood-orbit",
+          "id": "B-447",
+          "studied": false
+        },
+        {
+          "title": "Avo Consulting",
+          "kind": "Identity, UX/UI",
+          "url": "https://bleed.com/work/avo",
+          "id": "B-448",
+          "studied": false
+        },
+        {
+          "title": "Plus58",
+          "kind": "Identity, UX/UI, motion",
+          "url": "https://bleed.com/work/plus58",
+          "id": "B-449",
+          "studied": false
+        },
+        {
+          "title": "TV2 Play",
+          "kind": "Identity, motion",
+          "url": "",
+          "id": "B-450",
+          "studied": false
+        },
+        {
+          "title": "The Historical Museum",
+          "kind": "Identity, UX/UI",
+          "url": "https://bleed.com/work/historisk-museum",
+          "id": "B-451",
+          "studied": false
+        },
+        {
+          "title": "Selective Music",
+          "kind": "Identity, UX/UI",
+          "url": "https://bleed.com/work/selective-music",
+          "id": "B-452",
+          "studied": false
+        },
+        {
+          "title": "Equatic",
+          "kind": "Naming, identity, UX/UI",
+          "url": "https://bleed.com/work/equatic",
+          "id": "B-453",
+          "studied": false
+        },
+        {
+          "title": "Son Venïn",
+          "kind": "Naming, identity, packaging",
+          "url": "https://bleed.com/work/sonvenin",
+          "id": "B-454",
+          "studied": false
+        },
+        {
+          "title": "Nice Mobile",
+          "kind": "Naming, identity, UX/UI",
+          "url": "https://bleed.com/work/nice",
+          "id": "B-455",
+          "studied": false
+        },
+        {
+          "title": "Mycela",
+          "kind": "Identity, UX/UI",
+          "url": "https://bleed.com/work/mycela",
+          "id": "B-456",
+          "studied": false
+        },
+        {
+          "title": "The Natural History Museum",
+          "kind": "Identity, UX/UI",
+          "url": "https://bleed.com/work/naturhistorisk-museum",
+          "id": "B-457",
+          "studied": false
+        },
+        {
+          "title": "KUL 50 Years",
+          "kind": "Identity, exhibition",
+          "url": "https://bleed.com/work/kul50",
+          "id": "B-458",
+          "studied": false
+        },
+        {
+          "title": "Sbanken",
+          "kind": "Naming, identity, UX/UI",
+          "url": "https://bleed.com/work/sbanken",
+          "id": "B-459",
+          "studied": true,
+          "studied_on": "2026-12-02"
+        },
+        {
+          "title": "The National Museum",
+          "kind": "UX/UI, digital",
+          "url": "https://bleed.com/work/the-national-museum",
+          "id": "B-460",
+          "studied": false
+        },
+        {
+          "title": "ORF 1",
+          "kind": "Identity, typeface, animation system",
+          "url": "https://bleed.com/work/orf1",
+          "id": "B-461",
+          "studied": false
+        },
+        {
+          "title": "Camilla Pihl",
+          "kind": "Digital identity, UX/UI",
+          "url": "https://bleed.com/work/camilla-pihl",
+          "id": "B-462",
+          "studied": false
+        },
+        {
+          "title": "CERN Future Circular Collider",
+          "kind": "Identity, illustration",
+          "url": "",
+          "id": "B-463",
+          "studied": false
+        },
+        {
+          "title": "World Expo Dubai, Austria",
+          "kind": "Identity, typeface, spatial",
+          "url": "https://bleed.com/work/world-expo-dubai",
+          "id": "B-464",
+          "studied": false
+        },
+        {
+          "title": "Tom Wood Nuit et Jour",
+          "kind": "Identity",
+          "url": "https://bleed.com/work/nuit-et-jour-tom-wood",
+          "id": "B-465",
+          "studied": false
+        },
+        {
+          "title": "Ambassaden Trening",
+          "kind": "Identity, motion, digital",
+          "url": "https://bleed.com/work/ambassaden-trening",
+          "id": "B-466",
+          "studied": false
+        },
+        {
+          "title": "University of Arts Linz",
+          "kind": "Identity, animation system",
+          "url": "",
+          "id": "B-467",
+          "studied": false
+        },
+        {
+          "title": "Mirage Film Festival",
+          "kind": "Identity, animation system",
+          "url": "",
+          "id": "B-468",
+          "studied": false
+        },
+        {
+          "title": "Tom Wood Tokyo Edition",
+          "kind": "Packaging",
+          "url": "https://bleed.com/work/tomwood-tokyo-edition",
+          "id": "B-469",
+          "studied": false
+        },
+        {
+          "title": "DES",
+          "kind": "Identity",
+          "url": "",
+          "id": "B-470",
+          "studied": false
+        }
+      ]
+    },
+    {
+      "registry_id": "L-114",
+      "studio": "Koto",
+      "portfolio": "https://koto.com/work",
+      "complete": "Complete: 37.",
+      "works": [
+        {
+          "title": "Amazon",
+          "kind": "",
+          "url": "https://koto.com/projects/amazon",
+          "id": "B-471",
+          "studied": true,
+          "studied_on": "2026-12-02"
+        },
+        {
+          "title": "Nubank",
+          "kind": "",
+          "url": "https://koto.com/projects/nubank",
+          "id": "B-472",
+          "studied": true,
+          "studied_on": "2026-12-02"
+        },
+        {
+          "title": "Oxford Street",
+          "kind": "",
+          "url": "https://koto.com/projects/oxford-street",
+          "id": "B-473",
+          "studied": false
+        },
+        {
+          "title": "Instagram",
+          "kind": "",
+          "url": "https://koto.com/projects/instagram",
+          "id": "B-474",
+          "studied": false
+        },
+        {
+          "title": "The Norton Museum of Art",
+          "kind": "",
+          "url": "https://koto.com/projects/the-norton-museum-of-art",
+          "id": "B-475",
+          "studied": false
+        },
+        {
+          "title": "Adobe",
+          "kind": "",
+          "url": "https://koto.com/projects/adobe",
+          "id": "B-476",
+          "studied": false
+        },
+        {
+          "title": "Microsoft 50th",
+          "kind": "",
+          "url": "https://koto.com/projects/microsoft-50th",
+          "id": "B-477",
+          "studied": false
+        },
+        {
+          "title": "Rakbank",
+          "kind": "",
+          "url": "https://koto.com/projects/rakbank",
+          "id": "B-478",
+          "studied": false
+        },
+        {
+          "title": "Microsoft Copilot",
+          "kind": "",
+          "url": "https://koto.com/projects/copilot-humanist-ai",
+          "id": "B-479",
+          "studied": false
+        },
+        {
+          "title": "Stack Overflow",
+          "kind": "",
+          "url": "https://koto.com/projects/stack-overflow",
+          "id": "B-480",
+          "studied": false
+        },
+        {
+          "title": "Mews",
+          "kind": "",
+          "url": "https://koto.com/projects/mews",
+          "id": "B-481",
+          "studied": false
+        },
+        {
+          "title": "Franki",
+          "kind": "",
+          "url": "https://koto.com/projects/franki",
+          "id": "B-482",
+          "studied": false
+        },
+        {
+          "title": "Coda",
+          "kind": "",
+          "url": "https://koto.com/projects/coda",
+          "id": "B-483",
+          "studied": false
+        },
+        {
+          "title": "MARBLEX",
+          "kind": "",
+          "url": "https://koto.com/projects/marblex",
+          "id": "B-484",
+          "studied": false
+        },
+        {
+          "title": "Yazio",
+          "kind": "",
+          "url": "https://koto.com/projects/yazio",
+          "id": "B-485",
+          "studied": false
+        },
+        {
+          "title": "Lyft",
+          "kind": "",
+          "url": "https://koto.com/projects/lyft",
+          "id": "B-486",
+          "studied": false
+        },
+        {
+          "title": "MachineX",
+          "kind": "",
+          "url": "https://koto.com/projects/machinex",
+          "id": "B-487",
+          "studied": false
+        },
+        {
+          "title": "Tripadvisor",
+          "kind": "",
+          "url": "https://koto.com/projects/tripadvisor",
+          "id": "B-488",
+          "studied": false
+        },
+        {
+          "title": "Huntington Bank",
+          "kind": "",
+          "url": "https://koto.com/projects/huntington-bank",
+          "id": "B-489",
+          "studied": false
+        },
+        {
+          "title": "Riot LCP",
+          "kind": "",
+          "url": "https://koto.com/projects/riot-lcp",
+          "id": "B-490",
+          "studied": false
+        },
+        {
+          "title": "MassiveMusic",
+          "kind": "",
+          "url": "https://koto.com/projects/massivemusic",
+          "id": "B-491",
+          "studied": false
+        },
+        {
+          "title": "GoFundMe",
+          "kind": "",
+          "url": "https://koto.com/projects/gofundme",
+          "id": "B-492",
+          "studied": false
+        },
+        {
+          "title": "Workday",
+          "kind": "",
+          "url": "https://koto.com/projects/workday",
+          "id": "B-493",
+          "studied": false
+        },
+        {
+          "title": "Call of Duty",
+          "kind": "",
+          "url": "https://koto.com/projects/call-of-duty",
+          "id": "B-494",
+          "studied": false
+        },
+        {
+          "title": "Deezer",
+          "kind": "",
+          "url": "https://koto.com/projects/deezer",
+          "id": "B-495",
+          "studied": false
+        },
+        {
+          "title": "Index press",
+          "kind": "",
+          "url": "https://koto.com/projects/index-press",
+          "id": "B-496",
+          "studied": false
+        },
+        {
+          "title": "Microsoft Security",
+          "kind": "",
+          "url": "https://koto.com/projects/microsoft-security",
+          "id": "B-497",
+          "studied": false
+        },
+        {
+          "title": "Fluz",
+          "kind": "",
+          "url": "https://koto.com/projects/fluz",
+          "id": "B-498",
+          "studied": false
+        },
+        {
+          "title": "Faculty",
+          "kind": "",
+          "url": "https://koto.com/projects/faculty",
+          "id": "B-499",
+          "studied": false
+        },
+        {
+          "title": "Bolt",
+          "kind": "",
+          "url": "https://koto.com/projects/bolt",
+          "id": "B-500",
+          "studied": false
+        },
+        {
+          "title": "Fitbit Ace LTE",
+          "kind": "",
+          "url": "https://koto.com/projects/fitbit-ace-lte",
+          "id": "B-501",
+          "studied": false
+        },
+        {
+          "title": "Uniqode",
+          "kind": "",
+          "url": "https://koto.com/projects/uniqode",
+          "id": "B-502",
+          "studied": false
+        },
+        {
+          "title": "Washington Post",
+          "kind": "",
+          "url": "https://koto.com/projects/washington-post",
+          "id": "B-503",
+          "studied": false
+        },
+        {
+          "title": "De-extinction",
+          "kind": "",
+          "url": "https://koto.com/projects/de-extinction",
+          "id": "B-504",
+          "studied": false
+        },
+        {
+          "title": "WhatsApp",
+          "kind": "",
+          "url": "https://koto.com/projects/whatsapp",
+          "id": "B-505",
+          "studied": false
+        },
+        {
+          "title": "Coinbase",
+          "kind": "",
+          "url": "https://koto.com/projects/coinbase",
+          "id": "B-506",
+          "studied": false
+        },
+        {
+          "title": "Pairpoint",
+          "kind": "",
+          "url": "https://koto.com/projects/pairpoint",
+          "id": "B-507",
+          "studied": false
+        }
+      ]
+    }
+  ]
+}

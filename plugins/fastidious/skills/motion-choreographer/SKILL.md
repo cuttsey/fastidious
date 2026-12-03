@@ -32,8 +32,16 @@ Composition rules:
 
 - **One signature part per page at most**, and only on the beat that carries the single defended idea. Every other part used must have the `supporting` role.
 - **No collage.** If the parts chosen for neighbouring beats come from visibly different design languages, restyle them until they share one, or swap one out.
+- **One outside library.** At most one outside animated component library per build, alongside shadcn/ui when used, and only from parts-librarian's "Component libraries" list. Stacking several gives a page several design languages at once.
 - **Motion budget.** Add up the cost bands of all parts on the page; if the total breaks the performance budget, cut the least necessary part first, never the signature.
 - When no part fits a beat, build it from the primitives below as usual, and if the result is good enough to reuse, flag it to `parts-librarian` as a candidate. When a reference shows a technique the library lacks, log it in `parts/WANTED.md` rather than copying it.
+
+## How the benchmark works move
+
+Before choosing curves or scroll mechanics, read `fastidious/references/execution-field-guide.md`: it records how the benchmark works are built, with measured settings. Take its defaults unless the brief gives a reason not to:
+- **One house curve** that suits the personality, recorded as a token; one UI duration (0.15 to 0.4s) and one reveal duration (0.8 to 1.2s).
+- **Structure and motion kept apart:** `position: sticky` for structure, ScrollTrigger only for the motion inside it.
+- **Scrub sparingly:** only what should track the scroll (`scrub: true` for sequences and progress, `0.3` to `0.8` for parallax); everything else plays once on arrival.
 
 ## Non-negotiables
 
