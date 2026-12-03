@@ -2,6 +2,25 @@
 
 All notable changes to this repository. Versions follow [Semantic Versioning](https://semver.org/).
 
+## Fastidious 1.8.0: 2026-12-03
+
+### Added
+
+- `default-detector`, a new skill: finds the tells that mark work as a model's default house style and gates them before anything is shown as finished. `references/tells.md` catalogues 30 tells with permanent T- numbers, each with its source, whether it is hard or soft, and what to do instead. It starts from Benjamin Williams' seven (the one-sided border, the pulsing dot, the dash eyebrow, emoji doing an icon's job, the one fancy word, "01 / 02" in the header or footer, and Bebas Neue with Instrument Serif) and adds cream grounds, framework purples, glows, glass, gradient text, soft serif display, mono for every number, pills, icons in tinted tiles, centred heroes, cards for everything, stock people, invented proof, hedged copy and Jakub Antalík's point that default agents stop at layout and leave states to snap. It also sets out when a tell is the right call, from two portfolios that use them on purpose. `scripts/tells.py` scans HTML and CSS for the 19 tells that can be found in source, runs the copy lint on the visible text and fails on hard tells. A fresh critic then looks at the rendered work, lists every mismatch and answers whether Claude made it, for at most four rounds.
+- `fastidious/references/character-portfolios.md`: six portfolios with real character, each studied in a browser, and what they teach (one idea carried everywhere; the interface taken from the person's own world; a concept can redeem a default; one hidden reward; personal life as evidence; a sober frame for the serious work; saying how it was made). Case-study rules from Lena Kul and Marija Đurđević: two or three case studies chosen for the role, one structure, trade-offs over iterations, the role exact, a prototype over ten screens, titles that say what changed, never an invented metric. Showing where AI helped, after Eugene Trofimov, and keeping a portfolio current, after Melissa Withorn.
+- The six portfolios in `source-registry.json` as `character_portfolio` entries, L-115 to L-120.
+
+### Changed
+
+- House rules: rule 9, never the default house style (`default-detector` before the studio test), and rule 10, portfolios carry one person's world.
+- `studio-conductor`: a new working rule to read the tells before the first option, and `default-detector` joins the Assure phase and its exit gate.
+- `build-sequencer`: marker 7, no AI defaults, now passes only when `default-detector` does.
+- `font-registry`: a seventh rule against the default type pairings; Bebas Neue is never a default display face.
+
+### Known gaps
+
+- Eugene Trofimov's 75-minute session on presenting AI work has not been watched; the AI attribution rules stand in until it is.
+
 ## Fastidious 1.7.0: 2026-12-02
 
 ### Added

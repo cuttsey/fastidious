@@ -15,6 +15,7 @@ Every typeface Fastidious uses comes from this registry, which is drawn from the
 4. **Inter and Geist read as defaults.** Allowed, but always paired with a distinctive display face; never the identity on their own.
 5. **Three tokens.** Every page sets `--fd-display`, `--fd-body` and `--fd-mono` and adds `html { font-synthesis: none; }`. Parts read the tokens and never bring a face of their own.
 6. **Choose for meaning.** Pick the face whose features carry the meaning set in `SIGN-SYSTEM.md` (`sign-system-architect` describes type by its features; this registry supplies the face). Vary faces between builds: the combination makes a site memorable.
+7. **Avoid the default pairings.** An oversized soft serif (Fraunces, Playfair, Instrument Serif, GT Sectra) at a tight line-height over a humanist sans on a cream ground, a single italic serif word inside a sans headline, mono for every number and label, and Bebas Neue bold with Instrument Serif, the pairing every AI deck has, are the type tells in `default-detector` (T-06, T-12, T-09, T-07). Bebas Neue stays in the registry, but never as a default display face. Use any of them only for a stated reason.
 
 ## Open fonts (load from jsDelivr)
 
