@@ -9,6 +9,10 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 - `assets/fastidious-intro.mp4`: an 87-second silent tour with captions, and its poster frame. It covers what Fastidious is, the problem it solves, why it starts from great taste, what it works with, examples of output, the prompt builder, sources, where to get it and how to start.
 - `examples/kiln-and-co`: an invented pottery school, as a one-page site and a fifteen-section brand book (version 2.0). Its people and pictures are AI-generated through the Higgsfield connector, and the example says so.
 
+### Removed
+
+- `assets/fastidious-film.mp4` and `assets/fastidious-teaser.gif`: the 56-second film is replaced by the tour as the README hero.
+
 ### Changed
 
 - README: a tour section, and an Examples section that gathers Kiln & Co., Hollow Lane and the two parts showcases.
