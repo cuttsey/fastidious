@@ -8,7 +8,7 @@
 
 <p align="center"><a href="assets/fastidious-film.mp4"><img src="assets/fastidious-teaser.gif" alt="A generic AI website, then an invented ferry site whose tide dial turns as the page scrolls, ending on One shot at greatness. Fastidious." width="100%"></a></p>
 
-<p align="center"><a href="assets/fastidious-film.mp4"><b>Watch the film: One shot at greatness (56 seconds)</b></a> &middot; <a href="PRFAQ.md"><b>Read the press release and FAQ</b></a></p>
+<p align="center"><a href="assets/fastidious-film.mp4"><b>Watch the film: One shot at greatness (56 seconds)</b></a> &middot; <a href="assets/fastidious-intro.mp4"><b>Take the 87-second tour</b></a> &middot; <a href="PRFAQ.md"><b>Read the press release and FAQ</b></a></p>
 
 # Fastidious
 
@@ -51,6 +51,14 @@ Every phase opens wide and then narrows, and you choose. Options are scored agai
 - **Every picture belongs to one world.** A bible fixes the medium, light, palette and cast before anything is generated, and a series critic judges the set as one story.
 - **Every decision gets written down.** A numbered log records what was chosen, what was given up and what would reopen it.
 - **Every piece of work gets presented.** Mock-ups in place, animated display ads and a film, so the work is judged as people will meet it.
+
+## See it in 87 seconds
+
+<p align="center"><a href="assets/fastidious-intro.mp4"><img src="assets/fastidious-intro-poster.jpg" alt="The Fastidious tour, on the scene that shows the Kiln and Co. brand book as an example of great output." width="100%"></a></p>
+
+A silent tour, with captions: what Fastidious is, the problem it solves, why it starts from great taste (the best work is the baseline, not the ceiling), what it works with, examples of its output, the prompt builder, the sources, where to get it and how to start. Kiln and Co. in the film is an invented business, and its people and images are AI-generated.
+
+Prefer to browse? The [Fastidious site](https://jamieacutt.com/fastidious/) carries the same tour with chapters, the style inventory (60 named styles, and growing, each with a live example and a phrase to paste into a brief) and a prompt builder that crosses your chosen styles with Coolors palettes.
 
 ## Install
 
@@ -185,9 +193,22 @@ Three more travel with the skills that use them:
 | `world-bible/scripts/series_check.py` | Measures a series of images and films against the world bible and each other, and draws a contact sheet | `ffmpeg` |
 | `render-engineer/scripts/make_sequence.py` and `assets/scroll-film.js` | Turn a film or rendered frames into WebP sequences, then play them on one WebGL canvas as the page scrolls, with an iris, grain dissolve, push, fade or cut between scenes. Native scrolling is never intercepted | `ffmpeg` with libwebp |
 
-## A worked example
+## Examples
 
-[Hollow Lane](examples/hollow-lane) is an invented cider maker, built end to end to prove the copy director, the world bible and the scroll film together in a trade unlike the exemplars. Its imagery is a miniature orchard rendered in code with Blender, its series review records what the critic caught, and its page plays the world as a film while keeping native scrolling, posters and copy in the HTML, and a still version for reduced motion.
+Every example is invented. None is a real business, and nothing in them is for sale.
+
+| Example | What it proves |
+| --- | --- |
+| [Kiln & Co.](examples/kiln-and-co) | One brief taken to a one-page site and a fifteen-section brand book for an invented pottery school. The second version put a teacher, Tamsin Hext, at the centre in place of a product showcase. Its people and pictures are AI-generated, through the Higgsfield connector |
+| [Hollow Lane](examples/hollow-lane) | An invented cider maker, built end to end to prove the copy director, the world bible and the scroll film together. Its imagery is a miniature orchard rendered in code with Blender, and its page plays the world as a film while keeping native scrolling, posters and copy in the HTML, and a still version for reduced motion |
+| [Tidewater](examples/parts-showcase-tidewater) and [Mallow Fenn](examples/parts-showcase-mallow-fenn) | Two whole sites built from the parts library as composition tests, each under its own sign system |
+
+<p>
+  <a href="examples/kiln-and-co"><img src="examples/kiln-and-co/preview-site.jpg" alt="The Kiln and Co. site, with Tamsin Hext at the wheel." width="49%"></a>
+  <a href="examples/kiln-and-co"><img src="examples/kiln-and-co/preview-brand-book.jpg" alt="The Kiln and Co. brand book 2.0." width="49%"></a>
+</p>
+
+The examples are plain HTML. Clone the repository and open an `index.html` in a browser, because GitHub shows the source of an HTML file, not the page.
 
 ## Fair questions
 

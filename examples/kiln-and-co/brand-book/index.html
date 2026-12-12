@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiln &amp; Co. brand book 2.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Spectral:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14161C;--cobalt:#1E2BB0;--oat:#E9E1D3;--butter:#E8C75A;--ivory:#F7F3EA;--display:'Archivo',sans-serif;--voice:'Spectral',serif;--ease:cubic-bezier(.22,1,.36,1)}
+[data-theme=dark]{--ground:#14161C;--panel:#1E212B;--text:#F7F3EA;--mute:#B6B0A3;--line:#323643;--action:#E8C75A;--action-ink:#14161C}
+[data-theme=light]{--ground:#F7F3EA;--panel:#E9E1D3;--text:#14161C;--mute:#57544C;--line:#CFC6B5;--action:#1E2BB0;--action-ink:#F7F3EA}
+*{box-sizing:border-box;margin:0}
+html{font-synthesis:none;scroll-behavior:smooth}
+body{background:var(--ground);color:var(--text);font:400 17px/1.65 var(--voice);display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+a{color:var(--action);text-underline-offset:3px}
+img{display:block;max-width:100%}
+nav.side{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 22px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px;background:var(--ground)}
+.brandmark{display:flex;align-items:center;gap:10px;font:560 17px/1 var(--display);font-stretch:118%;color:var(--text);text-decoration:none;margin-bottom:18px}
+.brandmark svg{width:34px;height:34px}
+nav.side a.ch{font:500 13px/1.2 var(--display);font-stretch:100%;color:var(--mute);text-decoration:none;padding:7px 8px;border-radius:6px;display:flex;gap:10px}
+nav.side a.ch b{font-weight:600;color:var(--text);min-width:18px}
+nav.side a.ch:hover,nav.side a.ch.on{color:var(--text);background:var(--panel)}
+.tools{margin-top:auto;display:flex;gap:8px;padding-top:18px}
+button.t{font:600 12px/1 var(--display);letter-spacing:.04em;text-transform:uppercase;background:transparent;color:var(--text);border:1px solid var(--line);border-radius:3px;padding:10px 12px;cursor:pointer}
+button.t:hover{border-color:var(--action);color:var(--action)}
+main{min-width:0}
+section.chap{padding:96px clamp(24px,6vw,96px);border-bottom:1px solid var(--line);max-width:1180px}
+.num{font:600 12px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:22px}
+h1,h2,h3{font-family:var(--display);font-weight:760;font-stretch:112%;letter-spacing:-.01em;line-height:1.04}
+h2{font-size:clamp(34px,4.6vw,60px);margin-bottom:26px;max-width:18ch}
+h3{font-size:20px;font-stretch:104%;font-weight:680;margin:36px 0 10px}
+p{max-width:66ch;margin-bottom:16px}
+p.lede{font-size:22px;line-height:1.5;color:var(--text);max-width:52ch;font-weight:300}
+.small{font:500 13px/1.5 var(--display);color:var(--mute)}
+ul.rules{list-style:none;padding:0;max-width:70ch}
+ul.rules li{padding:12px 0;border-top:1px solid var(--line)}
+ul.rules li b{font-family:var(--display);font-stretch:104%;font-weight:680}
+.cover{min-height:100vh;display:grid;align-content:end;padding:0;position:relative;overflow:hidden;border-bottom:1px solid var(--line);max-width:none}
+.cover img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,22,28,.35),rgba(20,22,28,0) 30%,rgba(20,22,28,.9))}
+.cover .in{position:relative;z-index:2;padding:clamp(24px,6vw,96px);color:var(--ivory)}
+.cover h1{font-size:clamp(40px,5.4vw,80px);max-width:15ch;margin-bottom:22px}
+.cover p{color:#E9E1D3;font-size:20px}
+.cover .tag{font:600 12px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--butter);margin-bottom:22px}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--panel);border-radius:10px;padding:22px;border:1px solid var(--line)}
+.card h4{font:680 16px/1.2 var(--display);font-stretch:104%;margin-bottom:8px}
+.card p{font-size:15px;margin:0}
+.fig{margin:28px 0}
+.fig img{border-radius:10px;width:100%;border:1px solid var(--line)}
+.fig figcaption{font:500 13px/1.5 var(--display);color:var(--mute);margin-top:10px;max-width:70ch}
+.sw{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.sw i{display:block;height:130px}
+.sw div{padding:14px 16px}
+.sw b{font:700 15px/1.2 var(--display);font-stretch:108%;display:block}
+.sw span{font:500 12.5px/1.6 var(--display);color:var(--mute);display:block}
+table{border-collapse:collapse;width:100%;max-width:880px;font:500 14px/1.4 var(--display);margin:18px 0}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:650;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.chip{display:inline-block;padding:3px 10px;border-radius:99px;font:650 12px/1.5 var(--display);background:var(--action);color:var(--action-ink)}
+.chip.no{background:transparent;border:1px solid var(--line);color:var(--mute)}
+.specimen{background:var(--panel);border-radius:10px;padding:34px;border:1px solid var(--line);margin:18px 0}
+.specimen .d{font:760 clamp(40px,6vw,84px)/1 var(--display);font-stretch:112%;letter-spacing:-.01em}
+.specimen .v{font:italic 300 26px/1.4 var(--voice);max-width:36ch;margin-top:14px}
+.btnrow{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+.btn{font:650 14px/1 var(--display);font-stretch:104%;padding:15px 22px;border-radius:3px;background:var(--action);color:var(--action-ink);text-decoration:none;display:inline-block;transition:transform .5s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--text)}
+.layers{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.layers figure img{border-radius:8px;border:1px solid var(--line);aspect-ratio:16/10;object-fit:cover;width:100%;background:#000}
+.layers figure.tall img{aspect-ratio:3/4;object-position:center top}
+.layers figcaption{font:600 12px/1.4 var(--display);margin-top:8px}
+.layers figcaption span{display:block;color:var(--mute);font-weight:500}
+.heads{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:16px}
+.heads figure{background:#1d2030;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.heads img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 12%}
+.heads figcaption{font:600 11px/1.3 var(--display);padding:7px 8px;color:#B6B0A3}
+.footerdemo{background:var(--cobalt);color:var(--ivory);border-radius:10px;padding:40px;margin:18px 0;overflow:hidden}
+.footerdemo .w{font:800 clamp(56px,10vw,140px)/.9 var(--display);font-stretch:118%;color:var(--butter);letter-spacing:-.03em}
+.footerdemo p{color:var(--ivory)}
+.phones{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
+.phones img{width:230px;border-radius:22px;border:1px solid var(--line)}
+code,.mono{font:500 13px/1.5 ui-monospace,Menlo,monospace}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;overflow:auto;font:500 13px/1.6 ui-monospace,Menlo,monospace;max-width:880px}
+.dl a{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-top:1px solid var(--line);font:600 15px/1.3 var(--display);text-decoration:none;color:var(--text)}
+.dl a:hover{color:var(--action)}
+.dl a span{color:var(--mute);font-weight:500;font-size:13px}
+.tamsin{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+@media(max-width:1000px){.g4,.g3{grid-template-columns:repeat(2,1fr)}.layers{grid-template-columns:repeat(2,1fr)}.heads{grid-template-columns:repeat(4,1fr)}.tamsin{grid-template-columns:1fr}}
+@media(max-width:820px){body{grid-template-columns:1fr}nav.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line);padding:16px}nav.side a.ch{display:none}.tools{margin:0 0 0 auto;padding:0}.brandmark{margin:0}.g2,.g3,.g4{grid-template-columns:1fr}section.chap{padding:64px 22px}.specimen{padding:22px}.phones img{width:44%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="side" aria-label="Chapters">
+<a class="brandmark" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1E2BB0"/><path d="M13.5 29.5c-1-5 .2-8.4 2.4-10.2-1.6-1.2-2.4-2.6-2.3-4.3h12.8c.1 1.7-.7 3.1-2.3 4.3 2.2 1.8 3.4 5.2 2.4 10.2z" fill="#E8C75A"/><path d="M13.6 31h12.8" stroke="#E8C75A" stroke-width="1.6" stroke-linecap="round"/></svg>Kiln &amp; Co.</a>
+<a class="ch" href="#c1"><b>1</b>Position</a><a class="ch" href="#c2"><b>2</b>Voice</a><a class="ch" href="#c3"><b>3</b>People</a><a class="ch" href="#c4"><b>4</b>Logo</a><a class="ch" href="#c5"><b>5</b>Colour</a><a class="ch" href="#c6"><b>6</b>Type</a><a class="ch" href="#c7"><b>7</b>Imagery</a><a class="ch" href="#c8"><b>8</b>The potter plates</a><a class="ch" href="#c9"><b>9</b>Layout and cards</a><a class="ch" href="#c10"><b>10</b>Motion</a><a class="ch" href="#c11"><b>11</b>Interaction</a><a class="ch" href="#c12"><b>12</b>Sound</a><a class="ch" href="#c13"><b>13</b>Applications</a><a class="ch" href="#c14"><b>14</b>Downloads</a><a class="ch" href="#c15"><b>15</b>Governance</a>
+<div class="tools"><button class="t" id="theme" type="button">Light</button></div>
+</nav>
+<main id="top">
+
+<section class="chap cover">
+<img class="bg" src="assets/img/studio.webp" alt="Tamsin Hext at her wheel in the Kiln and Co. studio, looking towards the viewer">
+<div class="in"><div class="tag">Brand book 2.0 &middot; 11 December 2026</div>
+<h1>Learn to throw with Tamsin Hext.</h1>
+<p>Kiln &amp; Co. is part school, part shop. This book replaces version 1.0 (3 December 2026) and records what changed when the studio moved from a product showcase to a teacher with a person in it, built with the Higgsfield connector.</p></div>
+</section>
+
+<section class="chap" id="c1">
+<div class="num">1 &middot; Position</div>
+<h2>A school you can learn from, and a shop you can take home from.</h2>
+<p class="lede">Version 1.0 said the pot comes first and no people appear. Version 2.0 reverses that. The brand now has one face, a teacher, and the pots are what her students and her own hands produce.</p>
+<div class="grid g2" style="margin-top:28px">
+<div class="card"><h4>What it was (1.0)</h4><p>A studio that sold four glazed pots. Jun blue as the only action colour. No photography of the studio, no people, no icons, three pixel radius, no cards.</p></div>
+<div class="card"><h4>What it is (2.0)</h4><p>A teaching studio led by Tamsin Hext, with a team, a class timetable and a small shop. Cobalt, butter and ivory. People are the point of the photography. Cards exist and carry real information.</p></div>
+</div>
+<h3>The defended idea</h3>
+<p>You can learn directly from the maker. Every surface answers one question: what will I be able to do after sitting at a wheel beside her?</p>
+<h3>The three jobs, in order</h3>
+<ul class="rules"><li><b>Teach.</b> Classes come before the shop in every layout, and the lead course carries Tamsin's name.</li><li><b>Show.</b> The portfolio is part of the proof. Pots appear as evidence of method, never as a catalogue of props.</li><li><b>Sell.</b> Four pots, each with a price, a glaze and a size. Nothing else is sold until it exists.</li></ul>
+<div class="fig"><img src="assets/shots/hero-desktop.jpg" alt="The Kiln and Co. homepage hero"><figcaption>The shipped hero: a full-bleed layered scene, the teacher looking at the visitor, one headline and two actions.</figcaption></div>
+</section>
+
+<section class="chap" id="c2">
+<div class="num">2 &middot; Voice</div>
+<h2>Plain, warm and exact, in the first person plural.</h2>
+<p class="lede">We write the way a good teacher speaks at the bench: short sentences, real numbers, and no claim that cannot be checked.</p>
+<div class="grid g2">
+<div class="card"><h4>Say</h4><p>Learn to throw with Tamsin Hext. Six weeks, Tuesday evenings, from 13 January. Fired to 1,280&nbsp;&deg;C. Take home what comes out of the kiln whole.</p></div>
+<div class="card"><h4>Do not say</h4><p>Elevate your creative journey. Artisanal, curated, bespoke. Unleash your inner potter. Anything that could sit on a competitor's page unchanged.</p></div>
+</div>
+<ul class="rules" style="margin-top:28px">
+<li><b>Numbers earn trust.</b> Prices, durations, temperatures and opening hours are always written out.</li>
+<li><b>Names the teacher.</b> Tamsin is named in headlines and course titles. Staff are named by role.</li>
+<li><b>British English.</b> Sentence-case headings. No em dashes. No exclamation marks.</li>
+<li><b>Translations.</b> Any translated correspondence carries the Claude AI translation disclaimer.</li>
+<li><b>Made-up facts are marked.</b> The studio, address and biography are fictional for this showcase and must be replaced before use (see chapter 15).</li></ul>
+<h3>Anchor lines</h3>
+<div class="specimen"><div class="d" style="font-size:clamp(30px,4vw,54px)">Every pot begins as a lump of clay.</div><div class="v">Scroll, and throw one the way Tamsin teaches it.</div></div>
+</section>
+
+<section class="chap" id="c3">
+<div class="num">3 &middot; People</div>
+<h2>Three people, introduced by what they do.</h2>
+<p class="lede">The team page shows real roles rather than titles. Each person is generated once, saved as a Higgsfield Element or crop, and never redrawn from scratch.</p>
+<div class="grid g3">
+<div class="card"><img src="assets/img/team_tamsin.webp" alt="Tamsin Hext" style="border-radius:8px;margin-bottom:14px;aspect-ratio:4/5;object-fit:cover;width:100%"><h4>Tamsin Hext</h4><p>Founder and teacher. Cobalt boilersuit, silver hair, round blue glasses. The face of the brand.</p></div>
+<div class="card"><img src="assets/img/team_joss.webp" alt="Joss Penhale" style="border-radius:8px;margin-bottom:14px;aspect-ratio:4/5;object-fit:cover;width:100%"><h4>Joss Penhale</h4><p>Kiln and glazes. Beige work coat. Appears where firing and glaze are discussed.</p></div>
+<div class="card"><img src="assets/img/team_hana.webp" alt="Hana Rowe" style="border-radius:8px;margin-bottom:14px;aspect-ratio:4/5;object-fit:cover;width:100%"><h4>Hana Rowe</h4><p>Classes and shop. Yellow coat, bob. Appears where booking and collection are discussed.</p></div>
+</div>
+<div class="fig"><img src="assets/img/group.webp" alt="Tamsin, Joss and Hana together in the studio"><figcaption>The group shot is used once, on the team page. It is never cropped to a single face for another job; use the individual crops.</figcaption></div>
+<h3>Tamsin's fixed design</h3>
+<ul class="rules"><li><b>Wardrobe.</b> Cobalt boilersuit, never a cardigan or dull trousers. A working potter dresses for the work and the brand.</li><li><b>Hair and glasses.</b> Silver hair, round blue glasses, always.</li><li><b>Expression set.</b> Attentive, reading, noticing, amused, laughing. No other expressions are generated.</li><li><b>Element.</b> Her Higgsfield Element is <span class="mono">d9355525-25dc-4759-bb53-a929be0efd7e</span>. Reference it in every prompt that includes her.</li></ul>
+</section>
+
+<section class="chap" id="c4">
+<div class="num">4 &middot; Logo</div>
+<h2>A pot on a cobalt disc, and a wordmark.</h2>
+<p class="lede">The mark is a thrown form seen side-on, drawn in butter on a cobalt circle. It replaces the 1.0 throw-mark, which described a process rather than a place.</p>
+<div class="grid g3">
+<div class="card" style="background:#14161C;color:#F7F3EA"><img src="assets/logo/kiln-lockup-ivory.svg" alt="Lockup on ink" style="width:100%;margin:10px 0 18px"><p class="small" style="color:#B6B0A3">On ink or photography</p></div>
+<div class="card" style="background:#F7F3EA;color:#14161C"><img src="assets/logo/kiln-lockup-ink.svg" alt="Lockup on ivory" style="width:100%;margin:10px 0 18px"><p class="small" style="color:#57544C">On ivory or oat</p></div>
+<div class="card" style="background:#1E2BB0;color:#F7F3EA"><img src="assets/logo/kiln-lockup-butter.svg" alt="Lockup on cobalt" style="width:100%;margin:10px 0 18px"><p class="small" style="color:#F7F3EA">On cobalt, as in the footer</p></div>
+</div>
+<ul class="rules" style="margin-top:28px">
+<li><b>The disc is always cobalt.</b> The pot is always butter. They never change with the theme.</li>
+<li><b>Only the wordmark changes.</b> Ivory over dark grounds and photography, ink over light grounds, butter over cobalt.</li>
+<li><b>Clear space.</b> Half the disc diameter on every side. Minimum disc size 24 px on screen.</li>
+<li><b>Over the hero.</b> The wordmark is ivory in both themes. A dark wordmark over the photograph was the 2.0 bug that lost the logo and must not return.</li>
+<li><b>Do not</b> outline, add shadow, rotate, place on a busy part of a photograph, or draw the mark in glaze colours.</li></ul>
+<h3>The giant wordmark</h3>
+<div class="footerdemo"><div class="w">Kiln &amp; Co.</div></div>
+<p class="small">The footer closes the page with the wordmark at display scale in butter on cobalt. It is the anchor of the whole design and is always present.</p>
+</section>
+
+<section class="chap" id="c5">
+<div class="num">5 &middot; Colour</div>
+<h2>Five colours, chosen as a set.</h2>
+<p class="lede">Ink and ivory carry the page, oat sits between them, cobalt gives weight and butter gives light. The palette is stored on <a href="https://coolors.co/14161c-1e2bb0-e9e1d3-e8c75a-f7f3ea">Coolors</a>. It replaces the Jun blue palette of 1.0.</p>
+<div class="grid g4" style="grid-template-columns:repeat(5,minmax(0,1fr))">
+<div class="sw"><i style="background:#14161C"></i><div><b>Ink</b><span>#14161C</span><span>Dark ground, text on light</span></div></div>
+<div class="sw"><i style="background:#1E2BB0"></i><div><b>Cobalt</b><span>#1E2BB0</span><span>Footer, lead card, light accent</span></div></div>
+<div class="sw"><i style="background:#E9E1D3"></i><div><b>Oat</b><span>#E9E1D3</span><span>Light panels</span></div></div>
+<div class="sw"><i style="background:#E8C75A"></i><div><b>Butter</b><span>#E8C75A</span><span>Dark accent, wordmark on cobalt</span></div></div>
+<div class="sw"><i style="background:#F7F3EA"></i><div><b>Ivory</b><span>#F7F3EA</span><span>Light ground, text on dark</span></div></div>
+</div>
+<h3>One accent per theme</h3>
+<table><tr><th>Role</th><th>Dark theme</th><th>Light theme</th></tr>
+<tr><td>Ground</td><td>Ink #14161C</td><td>Ivory #F7F3EA</td></tr>
+<tr><td>Panel</td><td>#1E212B</td><td>Oat #E9E1D3</td></tr>
+<tr><td>Text</td><td>Ivory</td><td>Ink</td></tr>
+<tr><td>Muted text</td><td>#B6B0A3</td><td>#57544C</td></tr>
+<tr><td>Line</td><td>#323643</td><td>#CFC6B5</td></tr>
+<tr><td>Action</td><td>Butter</td><td>Cobalt</td></tr></table>
+<h3>Contrast, measured</h3>
+<table><tr><th>Pair</th><th>Ratio</th><th>Use</th></tr>
+<tr><td>Ivory on ink</td><td>16.3 : 1</td><td>Body text, dark</td></tr>
+<tr><td>Muted on ink</td><td>8.4 : 1</td><td>Captions, dark</td></tr>
+<tr><td>Butter on ink</td><td>11.0 : 1</td><td>Action, dark</td></tr>
+<tr><td>Ink on butter</td><td>11.0 : 1</td><td>Button label, dark</td></tr>
+<tr><td>Ivory on cobalt</td><td>9.4 : 1</td><td>Footer text, lead card</td></tr>
+<tr><td>Butter on cobalt</td><td>6.3 : 1</td><td>Wordmark, footer CTAs</td></tr>
+<tr><td>Ink on ivory</td><td>16.3 : 1</td><td>Body text, light</td></tr>
+<tr><td>Muted on ivory</td><td>6.8 : 1</td><td>Captions, light</td></tr>
+<tr><td>Muted on oat</td><td>5.8 : 1</td><td>Captions on panels, light</td></tr>
+<tr><td>Cobalt on ivory</td><td>9.4 : 1</td><td>Action, light</td></tr></table>
+<p class="small">Every text pair clears 4.5 : 1. Cobalt and butter never swap roles inside one theme.</p>
+<h3>Glaze colours</h3>
+<p>The four glazes (Jun blue, tenmoku, celadon, shino) appear only inside photographs of pots and in their own captions. They are never interface colours. This keeps the page to five.</p>
+<div class="grid g4"><div class="card" style="padding:0;overflow:hidden"><img src="assets/img/pot_jun.webp" alt="Serving bowl in Jun blue" style="aspect-ratio:4/5;object-fit:cover;width:100%"><p style="padding:12px 14px" class="small">Jun blue</p></div><div class="card" style="padding:0;overflow:hidden"><img src="assets/img/pot_tenmoku.webp" alt="Tea bowl in tenmoku" style="aspect-ratio:4/5;object-fit:cover;width:100%"><p style="padding:12px 14px" class="small">Tenmoku</p></div><div class="card" style="padding:0;overflow:hidden"><img src="assets/img/pot_celadon.webp" alt="Bottle vase in celadon" style="aspect-ratio:4/5;object-fit:cover;width:100%"><p style="padding:12px 14px" class="small">Celadon</p></div><div class="card" style="padding:0;overflow:hidden"><img src="assets/img/pot_shino.webp" alt="Cup in shino" style="aspect-ratio:4/5;object-fit:cover;width:100%"><p style="padding:12px 14px" class="small">Shino</p></div></div>
+</section>
+
+<section class="chap" id="c6">
+<div class="num">6 &middot; Type</div>
+<h2>One wide grotesque, one reading serif.</h2>
+<p class="lede">Archivo for names, prices and structure. Spectral for sentences. Both are open and loaded by reference from <a href="https://fonts.google.com/specimen/Archivo">Google Fonts</a> and <a href="https://fonts.google.com/specimen/Spectral">Google Fonts</a>.</p>
+<div class="specimen"><div class="d">Tamsin Hext</div><div class="v">Sit at a wheel beside her, then take home what comes out of the kiln whole.</div></div>
+<table><tr><th>Role</th><th>Face</th><th>Setting</th></tr>
+<tr><td>Display and names</td><td>Archivo</td><td>Weight 760, width 112, tracking -0.01em</td></tr>
+<tr><td>Prices and labels</td><td>Archivo</td><td>Weight 650, width 104</td></tr>
+<tr><td>Small caps labels</td><td>Archivo</td><td>12 px, weight 600, tracking 0.14em, uppercase</td></tr>
+<tr><td>Body and voice</td><td>Spectral</td><td>Weight 400, 17 px, line height 1.65</td></tr>
+<tr><td>Lede</td><td>Spectral</td><td>Weight 300, 22 px</td></tr></table>
+<ul class="rules"><li><b>Why these.</b> The wide Archivo carries the weight of a studio nameplate, and Spectral reads like a handwritten note on a class sheet. The pairing is unchanged from 1.0 and carries over deliberately.</li><li><b>Never</b> use a system face as the identity, and never add a third family.</li><li><b>Sentence case</b> for every heading.</li></ul>
+</section>
+
+<section class="chap" id="c7">
+<div class="num">7 &middot; Imagery</div>
+<h2>Made with the Higgsfield connector, from one scene bible.</h2>
+<p class="lede">Version 1.0 said no photographs of the studio existed. They now do, and every one is generated through the Higgsfield connector so the room, the light and the people stay the same from frame to frame.</p>
+<h3>The scene bible</h3>
+<table><tr><th>Item</th><th>Fixed value</th></tr>
+<tr><td>World</td><td>A working pottery school, morning light from tall windows on the left, plaster walls, a long oak bench</td></tr>
+<tr><td>Camera</td><td>Wide to medium, eye level, soft grain, shallow depth of field on foreground only</td></tr>
+<tr><td>Palette</td><td>Cobalt, butter, oat and clay grey, matched to chapter 5</td></tr>
+<tr><td>Subjects</td><td>Tamsin, Joss, Hana, the wheel, the jug on the bench, four finished pots</td></tr>
+<tr><td>Excluded</td><td>Stock poses, cliched hands-in-clay close-ups, cardigans, rustic cliches, text inside images</td></tr></table>
+<h3>The workflow</h3>
+<ul class="rules">
+<li><b>1. Character first.</b> Generate Tamsin as a portrait set, choose one, and save her as a Higgsfield Element so every later prompt uses the same face.</li>
+<li><b>2. Plates, not one picture.</b> Generate an empty studio, a bench with objects, a foreground, a body plate and separate head frames. Layered plates let the page move them at different speeds.</li>
+<li><b>3. Same model throughout.</b> All images use gpt_image_2_6, at about 1.25 credits an image. Changing model mid-set breaks the match.</li>
+<li><b>4. Check by eye.</b> Contact sheets before use: light direction, grain, scale and neck width must agree. Anything that reads as stock is regenerated, not patched.</li>
+<li><b>5. Compress.</b> WebP, hero plates at 1600 by 900, pots at 640 by 800.</li>
+<li><b>6. No credit, no new art.</b> When credit runs out, the book and site reuse what exists. Nothing is substituted with stock.</li></ul>
+<div class="fig"><img src="assets/img/studio.webp" alt="Tamsin at the bench with her work behind her"><figcaption>Studio portfolio plate, used on the Tamsin section.</figcaption></div>
+<h3>Media hierarchy</h3>
+<p>Interaction and video first, then a picture, then one word, then sentences. Fewest words wins. Photography is never banned, but only at Death to Stock or Unsplash quality.</p>
+</section>
+
+<section class="chap" id="c8">
+<div class="num">8 &middot; The potter plates</div>
+<h2>A static body, fourteen heads, three scene layers.</h2>
+<p class="lede">Tamsin's shoulders never move. Only her head changes, composited over one body plate, so every expression change happens without a jump in the shoulders.</p>
+<div class="layers">
+<figure><img src="assets/img/scene.webp" alt="Empty studio plate"><figcaption>Scene<span>Empty studio</span></figcaption></figure>
+<figure><img src="assets/img/bench.webp" alt="Bench plate"><figcaption>Bench<span>Table, wheel, objects</span></figcaption></figure>
+<figure><img src="assets/img/near.webp" alt="Foreground plate"><figcaption>Near<span>Foreground occluders</span></figcaption></figure>
+<figure class="tall"><img src="assets/img/body.webp" alt="Body plate"><figcaption>Body<span>Static, widened shoulders</span></figcaption></figure>
+<figure class="tall"><img src="assets/img/o000.webp" alt="Jug"><figcaption>Jug<span>Rotatable, spring physics</span></figcaption></figure>
+</div>
+<h3>The head set</h3>
+<div class="heads">
+<figure><img src="assets/img/h_a_c.webp" alt="Attentive, centre"><figcaption>Attentive centre</figcaption></figure>
+<figure><img src="assets/img/h_a_l.webp" alt="Attentive, left"><figcaption>Attentive left</figcaption></figure>
+<figure><img src="assets/img/h_a_r.webp" alt="Attentive, right"><figcaption>Attentive right</figcaption></figure>
+<figure><img src="assets/img/h_a_u.webp" alt="Attentive, up"><figcaption>Attentive up</figcaption></figure>
+<figure><img src="assets/img/h_a_d.webp" alt="Attentive, down"><figcaption>Attentive down</figcaption></figure>
+<figure><img src="assets/img/h_m_c.webp" alt="Calm, centre"><figcaption>Calm centre</figcaption></figure>
+<figure><img src="assets/img/h_m_l.webp" alt="Calm, left"><figcaption>Calm left</figcaption></figure>
+<figure><img src="assets/img/h_m_r.webp" alt="Calm, right"><figcaption>Calm right</figcaption></figure>
+<figure><img src="assets/img/h_m_u.webp" alt="Calm, up"><figcaption>Calm up</figcaption></figure>
+<figure><img src="assets/img/h_m_d.webp" alt="Calm, down"><figcaption>Calm down</figcaption></figure>
+<figure><img src="assets/img/h_p1.webp" alt="Reading"><figcaption>Reading</figcaption></figure>
+<figure><img src="assets/img/h_p2.webp" alt="Noticing"><figcaption>Noticing</figcaption></figure>
+<figure><img src="assets/img/h_p3.webp" alt="Amused"><figcaption>Amused</figcaption></figure>
+<figure><img src="assets/img/h_p4.webp" alt="Laughing"><figcaption>Laughing</figcaption></figure>
+</div>
+<ul class="rules" style="margin-top:28px">
+<li><b>Head and body are rebuilt, not regenerated.</b> Each head is aligned by chin height, the neck is warped to the body's neck width, and blue collar fragments are masked out.</li>
+<li><b>Fade, never cut.</b> The head fades into the neck starting below the chin so the chin stays crisp.</li>
+<li><b>Laughing is smaller.</b> The laughing head is scaled to 94 per cent and lowered to sit on the same neck.</li>
+<li><b>Shoulders are wide and rounded.</b> The first body plate ended square at 768 px and read as cropped. Do not return to it.</li></ul>
+</section>
+
+<section class="chap" id="c9">
+<div class="num">9 &middot; Layout and cards</div>
+<h2>Rounded panels, a cobalt anchor, and a footer that is always the enhanced one.</h2>
+<p class="lede">1.0 forbade cards and pills. 2.0 uses both, but only to carry facts: a class, a person, a pot.</p>
+<table><tr><th>Element</th><th>Rule</th></tr>
+<tr><td>Panels and cards</td><td>10 px radius, one hairline border, oat in light and #1E212B in dark</td></tr>
+<tr><td>Buttons</td><td>3 px radius, butter on dark, cobalt on light</td></tr>
+<tr><td>Price and tag pills</td><td>Fully round, 12 px Archivo 650</td></tr>
+<tr><td>Lead card</td><td>One per set, filled cobalt, tagged "Tamsin's own course"</td></tr>
+<tr><td>Footer</td><td>Cobalt ground, ivory text, butter actions, giant butter wordmark. Always. Both themes. It is the visual anchor of the page.</td></tr>
+<tr><td>Header</td><td>Transparent over the hero with ivory type, solid elsewhere</td></tr>
+<tr><td>Section order</td><td>Hero, throw, Tamsin, classes, team, shop, visit</td></tr></table>
+<div class="fig"><img src="assets/shots/classes.jpg" alt="Classes section in the dark theme"><figcaption>Classes, dark theme. The cobalt lead card carries Tamsin's own six-week course.</figcaption></div>
+<div class="fig"><img src="assets/shots/classes-light.jpg" alt="Classes section in the light theme"><figcaption>Classes, light theme. The action colour turns from butter to cobalt.</figcaption></div>
+<div class="grid g2"><div class="fig"><img src="assets/shots/team.jpg" alt="Team section"><figcaption>Team. Names, roles, crops from the group shot.</figcaption></div><div class="fig"><img src="assets/shots/tamsin.jpg" alt="Tamsin section"><figcaption>Tamsin. A portfolio plate, a short bio and a short list of work.</figcaption></div></div>
+<div class="fig"><img src="assets/shots/footer.jpg" alt="Cobalt footer with giant wordmark"><figcaption>The footer anchor.</figcaption></div>
+<h3>Icons</h3>
+<p>None. Labels and numbers do the job. Emoji and emoji-like symbols are never used in any interface for this brand.</p>
+</section>
+
+<section class="chap" id="c10">
+<div class="num">10 &middot; Motion</div>
+<h2>Motion is the studio's weather.</h2>
+<p class="lede">Every movement stands for something real: light moving across a room, a person turning their head, clay yielding under a hand.</p>
+<table><tr><th>Moment</th><th>What happens</th><th>Means</th></tr>
+<tr><td>Load</td><td>Scene fades up, camera settles</td><td>Walking into a room</td></tr>
+<tr><td>Scroll</td><td>Camera pushes slowly into the scene</td><td>Moving closer to the bench</td></tr>
+<tr><td>Pointer</td><td>Layers shift by depth, never together</td><td>Parallax of a real room</td></tr>
+<tr><td>Throw</td><td>A clay lump is raised and shaped as you scroll</td><td>The class in one gesture</td></tr>
+<tr><td>Reveal</td><td>Cards rise 24 px and fade, once</td><td>Things set down on a bench</td></tr></table>
+<h3>Timing</h3>
+<p>Entrances use <span class="mono">cubic-bezier(.22,1,.36,1)</span> over 700 ms. Physical pulls use <span class="mono">cubic-bezier(.19,.9,.22,1)</span>. Never bounce, never loop decorative motion.</p>
+<h3>Performance and safety</h3>
+<ul class="rules"><li><b>Static pots.</b> Pots are plain images. The live 3D render runs only while the throw section is on screen. This fixed the page crash seen in the artifact viewer.</li><li><b>Smaller layers.</b> Scene plates are 1600 by 900.</li><li><b>Reduced motion.</b> The camera push, parallax and reveals stop, and the hero shows the attentive centre frame.</li></ul>
+</section>
+
+<section class="chap" id="c11">
+<div class="num">11 &middot; Interaction</div>
+<h2>She notices you.</h2>
+<p class="lede">The hero is the only place the brand talks back. What you do changes how Tamsin responds.</p>
+<table><tr><th>You do</th><th>She does</th><th>Label</th></tr>
+<tr><td>Move the pointer</td><td>Her head follows, five directions, never her shoulders</td><td>Watching you</td></tr>
+<tr><td>Pick up the jug</td><td>She looks at it, reads it, and notices</td><td>Reading, Noticing</td></tr>
+<tr><td>Click on her</td><td>Amused</td><td>Amused</td></tr>
+<tr><td>Click on her again within 4.5 s</td><td>Laughing</td><td>Laughing</td></tr>
+<tr><td>Leave the pointer still</td><td>She returns to the calm centre frame</td><td>Watching you</td></tr></table>
+<ul class="rules"><li><b>Reactions are brief.</b> Amused holds about 1.1 s, laughing about 1.9 s, then the head settles.</li><li><b>One hint.</b> The hero shows a single line: Pick up the jug, or say hello.</li><li><b>Touch.</b> Tap works as click. Drag on the jug works with a finger. There is no hover on phones.</li><li><b>Keyboard.</b> The class and shop actions remain ordinary links and buttons.</li></ul>
+<div class="phones"><img src="assets/shots/hero-phone.jpg" alt="Hero on a phone"><img src="assets/shots/classes-phone.jpg" alt="Classes on a phone"></div>
+<p class="small" style="margin-top:12px">On phones the hero is full bleed, the headline sits at the top and the actions sit at the bottom, clear of her face.</p>
+</section>
+
+<section class="chap" id="c12">
+<div class="num">12 &middot; Sound</div>
+<h2>Off until asked.</h2>
+<p>A sound button sits in the header. Nothing plays until it is pressed. When on, it plays quiet wheel and room tone only. No music, no clicks, no voice. The button label is hidden below 560 px to save room.</p>
+</section>
+
+<section class="chap" id="c13">
+<div class="num">13 &middot; Applications</div>
+<h2>Where the brand appears.</h2>
+<div class="grid g3">
+<div class="card"><h4>Website</h4><p>The reference application. Everything in this book is a rule drawn from it.</p></div>
+<div class="card"><h4>Class timetable</h4><p>Ivory ground, ink text, cobalt for the lead course only. One class per row, with price and day.</p></div>
+<div class="card"><h4>Social</h4><p>Lead with Tamsin's face or a finished pot. One headline, the wordmark small in a corner. Cobalt ground for announcements.</p></div>
+<div class="card"><h4>Packaging</h4><p>Oat tissue, a cobalt disc seal, ink type. No pattern.</p></div>
+<div class="card"><h4>Signage</h4><p>Cobalt panel, butter wordmark, opening hours in ivory.</p></div>
+<div class="card"><h4>Email</h4><p>Ivory ground, Spectral body, one butter-on-ink button. Translated mail carries the disclaimer.</p></div>
+</div>
+</section>
+
+<section class="chap" id="c14">
+<div class="num">14 &middot; Downloads</div>
+<h2>Files in this book.</h2>
+<div class="dl">
+<a href="assets/logo/kiln-mark.svg" download>Mark, cobalt disc and butter pot<span>SVG</span></a>
+<a href="assets/logo/kiln-lockup-ivory.svg" download>Lockup, ivory wordmark<span>SVG</span></a>
+<a href="assets/logo/kiln-lockup-ink.svg" download>Lockup, ink wordmark<span>SVG</span></a>
+<a href="assets/logo/kiln-lockup-butter.svg" download>Lockup, butter wordmark<span>SVG</span></a>
+<a href="assets/tokens/tokens.css" download>Design tokens<span>CSS</span></a>
+<a href="assets/tokens/tokens.json" download>Design tokens<span>JSON</span></a>
+</div>
+<p class="small" style="margin-top:14px">The lockup SVGs set the wordmark in Archivo. Install or load Archivo before using them outside a browser.</p>
+<h3>Token excerpt</h3>
+<pre>--kiln-ink:#14161C; --kiln-cobalt:#1E2BB0; --kiln-oat:#E9E1D3;
+--kiln-butter:#E8C75A; --kiln-ivory:#F7F3EA;
+--kiln-radius:10px; --kiln-radius-button:3px;</pre>
+</section>
+
+<section class="chap" id="c15">
+<div class="num">15 &middot; Governance</div>
+<h2>What is decided, what is made up, what is still open.</h2>
+<table><tr><th>Item</th><th>Status</th></tr>
+<tr><td>Palette, type, logo, card and footer rules</td><td><span class="chip">Decided</span></td></tr>
+<tr><td>Tamsin's design and Higgsfield Element</td><td><span class="chip">Decided</span></td></tr>
+<tr><td>Names Tamsin Hext, Joss Penhale, Hana Rowe</td><td><span class="chip no">Invented</span></td></tr>
+<tr><td>Biography, thirty years of experience, portfolio claims</td><td><span class="chip no">Invented</span></td></tr>
+<tr><td>Prices, class dates, address, email, opening hours</td><td><span class="chip no">Invented</span></td></tr>
+<tr><td>Sound design</td><td><span class="chip no">Open</span></td></tr>
+<tr><td>Further image generation</td><td><span class="chip no">Paused, credit exhausted</span></td></tr></table>
+<h3>Before any real use</h3>
+<ul class="rules"><li>Replace every invented name, price, date and contact with real ones, and never publish a rating, testimonial or phone number that is not real.</li><li>Confirm the people shown are fictional and say so, or replace them with photography of real staff.</li><li>Regenerate or reshoot the studio to match the real building.</li></ul>
+<h3>Version history</h3>
+<table><tr><th>Version</th><th>Date</th><th>Change</th></tr><tr><td>2.0</td><td>11 December 2026</td><td>New position around Tamsin Hext, new palette, new logo, people and imagery through Higgsfield, cards and cobalt footer, interaction rules</td></tr><tr><td>1.0</td><td>3 December 2026</td><td>Pot-first showcase with Jun blue, no people</td></tr></table>
+</section>
+</main>
+<script>
+(function(){var r=document.documentElement,b=document.getElementById('theme');
+try{var s=localStorage.getItem('kiln-book-theme');if(s)r.dataset.theme=s}catch(e){}
+function l(){b.textContent=r.dataset.theme==='dark'?'Light':'Dark'}l();
+b.onclick=function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('kiln-book-theme',r.dataset.theme)}catch(e){}l()};
+var links=[].slice.call(document.querySelectorAll('a.ch')),secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+if('IntersectionObserver'in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-40% 0px -55% 0px'});secs.forEach(function(s){io.observe(s)})}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+:root{
+  /* Kiln & Co. brand tokens, v2.0. Palette: https://coolors.co/14161c-1e2bb0-e9e1d3-e8c75a-f7f3ea */
+  --kiln-ink:#14161C; --kiln-cobalt:#1E2BB0; --kiln-oat:#E9E1D3; --kiln-butter:#E8C75A; --kiln-ivory:#F7F3EA;
+  --kiln-panel-dark:#1E212B; --kiln-line-dark:#323643; --kiln-mute-dark:#B6B0A3;
+  --kiln-mute-light:#57544C; --kiln-line-light:#CFC6B5;
+  --kiln-display:'Archivo',sans-serif; --kiln-voice:'Spectral',serif;
+  --kiln-radius:10px; --kiln-radius-button:3px;
+  --kiln-centre:cubic-bezier(.22,1,.36,1); --kiln-pull:cubic-bezier(.19,.9,.22,1);
+}
+[data-theme="dark"]{--ground:var(--kiln-ink);--panel:var(--kiln-panel-dark);--text:var(--kiln-ivory);--mute:var(--kiln-mute-dark);--line:var(--kiln-line-dark);--action:var(--kiln-butter);--action-ink:var(--kiln-ink)}
+[data-theme="light"]{--ground:var(--kiln-ivory);--panel:var(--kiln-oat);--text:var(--kiln-ink);--mute:var(--kiln-mute-light);--line:var(--kiln-line-light);--action:var(--kiln-cobalt);--action-ink:var(--kiln-ivory)}
