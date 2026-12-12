@@ -6,9 +6,9 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-171717?style=flat-square" alt="MIT licence"></a>
 </p>
 
-<p align="center"><a href="assets/fastidious-film.mp4"><img src="assets/fastidious-teaser.gif" alt="A generic AI website, then an invented ferry site whose tide dial turns as the page scrolls, ending on One shot at greatness. Fastidious." width="100%"></a></p>
+<p align="center"><a href="assets/fastidious-intro.mp4"><img src="assets/fastidious-intro-poster.jpg" alt="The Fastidious tour, on the scene that shows the Kiln and Co. brand book as an example of great output." width="100%"></a></p>
 
-<p align="center"><a href="assets/fastidious-film.mp4"><b>Watch the film: One shot at greatness (56 seconds)</b></a> &middot; <a href="assets/fastidious-intro.mp4"><b>Take the 87-second tour</b></a> &middot; <a href="PRFAQ.md"><b>Read the press release and FAQ</b></a></p>
+<p align="center"><a href="assets/fastidious-intro.mp4"><b>Take the 87-second tour</b></a> &middot; <a href="PRFAQ.md"><b>Read the press release and FAQ</b></a></p>
 
 # Fastidious
 
@@ -54,9 +54,7 @@ Every phase opens wide and then narrows, and you choose. Options are scored agai
 
 ## See it in 87 seconds
 
-<p align="center"><a href="assets/fastidious-intro.mp4"><img src="assets/fastidious-intro-poster.jpg" alt="The Fastidious tour, on the scene that shows the Kiln and Co. brand book as an example of great output." width="100%"></a></p>
-
-A silent tour, with captions: what Fastidious is, the problem it solves, why it starts from great taste (the best work is the baseline, not the ceiling), what it works with, examples of its output, the prompt builder, the sources, where to get it and how to start. Kiln and Co. in the film is an invented business, and its people and images are AI-generated.
+The film at the top of this page is a silent tour, with captions: what Fastidious is, the problem it solves, why it starts from great taste (the best work is the baseline, not the ceiling), what it works with, examples of its output, the prompt builder, the sources, where to get it and how to start. Kiln and Co. in the film is an invented business, and its people and images are AI-generated.
 
 Prefer to browse? The [Fastidious site](https://jamieacutt.com/fastidious/) carries the same tour with chapters, the style inventory (60 named styles, and growing, each with a live example and a phrase to paste into a brief) and a prompt builder that crosses your chosen styles with Coolors palettes.
 
