@@ -29,7 +29,7 @@ Most AI design tools are strong at one thing, usually the build. Fastidious cove
 | Discipline | What it settles | Skills | Grounded in |
 | --- | --- | --- | --- |
 | **Purpose** | Why the work exists, who it is for, and the one idea it defends | `frame-shifter`, `positioning-strategist`, `analogy-scout`, `narrative-architect` | Problem framing (Rittel and Webber, 1973; Schön, 1983; Dorst, 2015) and analogical transfer (Gentner, 1983) |
-| **Identity** | What the work signifies, its mark and personality, the world its pictures live in, the words it speaks, and the tokens that hold it | `sign-system-architect`, `identity-director`, `brand-system-architect`, `world-bible`, `copy-director`, `type-director`, `font-registry`, `colour-director`, `brand-book`, `iconography`, `taste-library`, `reference-curator` | Semiotics (Barthes, 1977; Chandler, 2017; Kress and van Leeuwen, 2021), iconology (Panofsky, 1939), distinctive brand assets (Romaniuk, 2018) and rhetoric, with fourteen startup identities studied for fit, 235 production design systems and 97 ranked sources on file |
+| **Identity** | What the work signifies, its mark and personality, its character or hero object, the world its pictures live in, the words it speaks, and the tokens that hold it | `sign-system-architect`, `identity-director`, `brand-system-architect`, `cast-director`, `world-bible`, `copy-director`, `type-director`, `font-registry`, `colour-director`, `brand-book`, `iconography`, `taste-library`, `reference-curator` | Semiotics (Barthes, 1977; Chandler, 2017; Kress and van Leeuwen, 2021), iconology (Panofsky, 1939), distinctive brand assets (Romaniuk, 2018) and rhetoric, with fourteen startup identities studied for fit, 235 production design systems and 97 ranked sources on file |
 | **Craft** | The dozens of small loops that move a product from good to great | `detail-craft`, `interaction-minimum-designer`, `component-librarian`, `parts-librarian`, `motion-choreographer`, `render-engineer`, `asset-director`, `blender-build`, then `default-detector`, `mobile-auditor`, `scroll-verifier` and `accessibility-performance-auditor` | Exemplar sites taken apart in a real browser, and [WCAG 2.2](https://www.w3.org/TR/WCAG22/) measured against rendered pixels |
 | **Presentation** | Showing the work as it will live: in place, in motion, in public | `supermock`, `showreel-director`, and the separate `fastidious-motion` plugin | Frame-exact capture, an independent critic for every film, and a [WCAG 2.3.1](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html) flash screen |
 
@@ -144,13 +144,13 @@ Alongside the work, a full run leaves the reasoning in the project:
 
 This repository is a Claude Code plugin marketplace with two plugins.
 
-**`plugins/fastidious`**: 36 skills.
+**`plugins/fastidious`**: 37 skills.
 
 | Group | Skills |
 | --- | --- |
 | Spine | `fastidious`, `studio-conductor`, `build-sequencer`, `option-ledger`, `model-switcher` |
 | Purpose | `frame-shifter`, `positioning-strategist`, `analogy-scout`, `narrative-architect` |
-| Identity | `sign-system-architect`, `identity-director`, `brand-system-architect`, `world-bible`, `copy-director`, `type-director`, `font-registry`, `colour-director`, `brand-book`, `iconography`, `taste-library`, `reference-curator` |
+| Identity | `sign-system-architect`, `identity-director`, `brand-system-architect`, `cast-director`, `world-bible`, `copy-director`, `type-director`, `font-registry`, `colour-director`, `brand-book`, `iconography`, `taste-library`, `reference-curator` |
 | Craft | `detail-craft`, `interaction-minimum-designer`, `component-librarian`, `parts-librarian`, `motion-choreographer`, `render-engineer`, `asset-director`, `blender-build` |
 | Checks | `default-detector`, `mobile-auditor`, `scroll-verifier`, `accessibility-performance-auditor`, `recipe-compiler` |
 | Presentation | `supermock`, `showreel-director` |
@@ -159,7 +159,7 @@ This repository is a Claude Code plugin marketplace with two plugins.
 
 **`plugins/fastidious-motion`**: generated stills and film through image and video model APIs (gpt-image-2 for frames, Seedance 2.0 or Kling for motion), driven by the Fastidious artefacts. It adds `motion-director`, `shot-writer` and `frame-critic`, a standard-library command line and a `/film` command. API keys are read from the environment only. See its [README](plugins/fastidious-motion/README.md).
 
-**The crew**: 19 skills by other people, installed at pinned commits and never edited. See [CREW.md](plugins/fastidious/skills/fastidious/CREW.md).
+**The crew**: 22 skills by other people, installed at pinned commits and never edited. See [CREW.md](plugins/fastidious/skills/fastidious/CREW.md).
 
 | Package | Skills |
 | --- | --- |
@@ -168,6 +168,9 @@ This repository is a Claude Code plugin marketplace with two plugins.
 | [Emil Kowalski's skills](https://github.com/emilkowalski/skills) | `emil-design-eng`, `animate`, `animate-expo`, `animation-performance`, `animation-vocabulary`, `apple-design`, `ask-sonner`, `break-ui`, `find-animation-opportunities`, `improve-animations`, `mobile-native`, `pick-ui-library`, `prototype`, `review-animations` |
 | [GSAP skills](https://github.com/greensock/gsap-skills) by GreenSock | `gsap-core`, `gsap-scrolltrigger` |
 | [Anatomy](https://github.com/wheresryan22/anatomy) by Ryan | `anatomy` |
+| [Antialgorithm](https://github.com/mankidev/antialgorithm) by mankidev | `antialgorithm` |
+| [Visualize](https://github.com/Aaryan1524/Visualize) by Aaryan | `visualize` |
+| [see-through](https://github.com/Mariaareadne1/see-through) by Maria Showalter | `see-through` |
 
 **The promotional film stack** (optional): HyperFrames, motionmaxxing, business-motion-film and ElevenLabs' skills, pinned the same way and directed by `showreel-director`. See [PROMO-STACK.md](plugins/fastidious/skills/fastidious/PROMO-STACK.md).
 

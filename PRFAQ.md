@@ -52,7 +52,7 @@ Behind its judgement sit 235 production design systems, 110 ranked design source
 ## Frequently asked questions
 
 **What exactly do I install?**
-Two plugins from one marketplace. `fastidious` holds 36 skills; on first run it offers to install 19 skills by other authors (Impeccable, Taste, Emil Kowalski's skills, GreenSock's GSAP skills and Anatomy) at fixed versions, without ever overwriting a skill you already have. `fastidious-motion` is optional and adds generated stills and film through image and video model APIs.
+Two plugins from one marketplace. `fastidious` holds 37 skills; on first run it offers to install 22 skills by other authors (Impeccable, Taste, Emil Kowalski's skills, GreenSock's GSAP skills, Anatomy, Antialgorithm, Visualize and see-through) at fixed versions, without ever overwriting a skill you already have. `fastidious-motion` is optional and adds generated stills and film through image and video model APIs.
 
 **What do I need?**
 Claude Code, git, Python 3, Node 22 and Chrome. Blender for 3D objects and ffmpeg for film are optional.

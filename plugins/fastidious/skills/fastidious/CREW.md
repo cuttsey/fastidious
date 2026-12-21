@@ -1,6 +1,6 @@
 # The crew
 
-Fastidious is 36 skills of its own working alongside 19 skills by other people. The 19 are installed by `scripts/crew_stack.py`, each at an exact commit recorded in `crew.lock.json`, and copied unchanged. They are not bundled in this repository, so each stays under its author's licence, is fetched from its author's repository, and moves only when the lock is deliberately edited.
+Fastidious is 37 skills of its own working alongside 22 skills by other people. The 22 are installed by `scripts/crew_stack.py`, each at an exact commit recorded in `crew.lock.json`, and copied unchanged. They are not bundled in this repository, so each stays under its author's licence, is fetched from its author's repository, and moves only when the lock is deliberately edited.
 
 ## What is installed
 
@@ -11,8 +11,11 @@ Fastidious is 36 skills of its own working alongside 19 skills by other people. 
 | [Emil Kowalski's skills](https://github.com/emilkowalski/skills) | `emil-design-eng`, `animate`, `animate-expo`, `animation-performance`, `animation-vocabulary`, `apple-design`, `ask-sonner`, `break-ui`, `find-animation-opportunities`, `improve-animations`, `mobile-native`, `pick-ui-library`, `prototype`, `review-animations` | Interface and animation craft | `2d228630` | MIT |
 | [GSAP skills](https://github.com/greensock/gsap-skills) by GreenSock | `gsap-core`, `gsap-scrolltrigger` | Animation and scroll-linked animation | `aed9cfd3` | MIT |
 | [Anatomy](https://github.com/wheresryan22/anatomy) by Ryan | `anatomy` | Explanatory isometric figures | `1482e846` | MIT |
+| [Antialgorithm](https://github.com/mankidev/antialgorithm) by mankidev | `antialgorithm` | Names the default pick at the moment of choosing and moves away from it; keeps a ledger of past escapes | `v1.1.0` (`8e00a8ef`) | MIT |
+| [Visualize](https://github.com/Aaryan1524/Visualize) by Aaryan | `visualize` | Interactive explainers of how a mechanism works, checked against a running model; route E in `cast-director` | `v4.0.0` (`3f2a18f5`) | MIT |
+| [see-through](https://github.com/Mariaareadne1/see-through) by Maria Showalter | `see-through` | A small gadget as a live 3D object in a clear plastic case that comes apart; route D in `cast-director` | `912f5ca5` | MIT |
 
-Impeccable is installed as its Claude Code skill folder only, without the upstream plugin's hooks and agents. None of these projects is affiliated with Fastidious or has endorsed it.
+Impeccable is installed as its Claude Code skill folder only, without the upstream plugin's hooks and agents. Antialgorithm works at the moment of choosing and `default-detector` checks the finished work; where the two differ, the house rules win, as Antialgorithm itself requires. Visualize is about 120 MB with its gallery, and needs Node.js 24 and `npm install` inside its folder on first use. see-through has one look by design, so `cast-director` chooses it only when a clear case means something for the brand. None of these projects is affiliated with Fastidious or has endorsed it.
 
 ## Install and check
 

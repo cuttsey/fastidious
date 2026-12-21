@@ -1,6 +1,6 @@
 {
   "_about": "The third-party skills Fastidious builds on. Each is pinned to an exact commit and copied, unchanged, into the skills directory by scripts/crew_stack.py. Nothing here updates itself: to move a pin, follow 'Moving a pin' in CREW.md.",
-  "locked": "2026-11-04",
+  "locked": "2026-12-21",
   "policy": "Pin to a release tag or to a commit at least a week old. Only permissive licences (MIT, Apache-2.0) are installed. Skills are installed as their upstream authors wrote them; Fastidious never edits a crew skill.",
   "packages": [
     {
@@ -71,6 +71,39 @@
       "commit": "1482e8469b0a9e0d8cc18ea2740a01423d29ae80",
       "licence": "MIT",
       "skills": [{"src": ".", "as": "anatomy"}]
+    },
+    {
+      "id": "antialgorithm",
+      "group": "core",
+      "role": "Names the default pick before a creative choice and moves away from it for a reason from the project; keeps a ledger of past escapes so they do not become the next default",
+      "repo": "mankidev/antialgorithm",
+      "ref": "v1.1.0",
+      "commit": "8e00a8ef02820454e02553e4af3f2ab597122455",
+      "licence": "MIT",
+      "note": "Works at the moment of choosing; default-detector checks the finished work. Fastidious's house rules win where they differ, as the skill itself requires.",
+      "skills": [{"src": ".", "as": "antialgorithm"}]
+    },
+    {
+      "id": "visualize",
+      "group": "core",
+      "role": "Interactive, step-through 3D or 2D explainers of how a mechanism works, checked against a running model, with optional offline voice; route E in cast-director",
+      "repo": "Aaryan1524/Visualize",
+      "ref": "v4.0.0",
+      "commit": "3f2a18f54fc928a9a3f51983cf61a6bbefd2f9da",
+      "licence": "MIT",
+      "note": "About 120 MB with its gallery and examples. Needs Node.js 24 and npm install inside the skill folder on first use. Its interface can crowd a phone screen, so mobile-auditor checks every embed.",
+      "skills": [{"src": ".", "as": "visualize"}]
+    },
+    {
+      "id": "see-through",
+      "group": "core",
+      "role": "A small gadget as a live 3D object in one HTML file, in a clear late-1990s plastic case that comes apart; route D in cast-director",
+      "repo": "Mariaareadne1/see-through",
+      "ref": "main",
+      "commit": "912f5ca549932dc909fa59197e5dfa152e473d4e",
+      "licence": "MIT",
+      "note": "One look by design. Choose it only when the clear case signifies something in SIGN-SYSTEM.md, and keep real brands off the object, as its author asks.",
+      "skills": [{"src": ".", "as": "see-through"}]
     }
   ]
 }

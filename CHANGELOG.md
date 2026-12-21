@@ -6,6 +6,9 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ### Added
 
+- `cast-director`, a new skill: decides whether a site or brand needs a character or a hero object at all, which kind, and in what style. A need test comes first, and "no cast" is a valid answer. Styles are derived from the sign system and brand tokens (abstraction from the register, shape from the shape tokens, line weight from the type's stems, palette, material and motion), never picked by taste, and shown as three options that differ in kind. The chosen one is fixed on a model sheet and checked for silhouette, small sizes, consistency, swap, motion, accessibility and rights. `references/routes.md` sets out seven production routes and what each needs, and `scripts/cast_check.py` makes silhouette and small-size sheets and fails views that drift off the palette.
+- Three crew packages, pinned: [Antialgorithm](https://github.com/mankidev/antialgorithm) by mankidev (`v1.1.0`), which names the default at the moment of choosing; [Visualize](https://github.com/Aaryan1524/Visualize) by Aaryan (`v4.0.0`), interactive explainers of how a mechanism works; and [see-through](https://github.com/Mariaareadne1/see-through) by Maria Showalter, clear-case 3D gadgets. All MIT.
+
 - `assets/fastidious-intro.mp4`: an 87-second silent tour with captions, and its poster frame. It covers what Fastidious is, the problem it solves, why it starts from great taste, what it works with, examples of output, the prompt builder, sources, where to get it and how to start.
 - `examples/kiln-and-co`: an invented pottery school, as a one-page site and a fifteen-section brand book (version 2.0). Its people and pictures are AI-generated through the Higgsfield connector, and the example says so.
 
@@ -15,6 +18,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ### Changed
 
+- `studio-conductor`, `identity-director` and `world-bible` route to `cast-director`; `world-bible` copies a locked cast into its cast section word for word.
 - README: a tour section, and an Examples section that gathers Kiln & Co., Hollow Lane and the two parts showcases.
 
 ## Fastidious 1.8.0: 2026-12-03
