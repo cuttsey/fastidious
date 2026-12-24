@@ -17,6 +17,10 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 - README: a tour section, and an Examples section that gathers Kiln & Co., Hollow Lane and the two parts showcases.
 
+### Fixed
+
+- `examples/kiln-and-co`: text over pictures now meets WCAG 2.2 AA contrast. The hero's shade belongs to the copy and follows it at every size, the header is solid behind its own links as the page scrolls, photo captions sit on a deeper shade, and the throwing steps keep their words off the wheel. The preview and brand book hero shots are retaken.
+
 ## Fastidious 1.8.0: 2026-12-03
 
 ### Added
