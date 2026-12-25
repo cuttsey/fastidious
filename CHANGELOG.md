@@ -25,6 +25,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 - The number of reference sources was given as 85, 97 and 110 in different places. It is 116, and `validate.py` now checks it.
 - `examples/kiln-and-co`: text over pictures now meets WCAG 2.2 AA contrast. The hero's shade belongs to the copy and follows it at every size, the header is solid behind its own links as the page scrolls, photo captions sit on a deeper shade, and the throwing steps keep their words off the wheel. The preview and brand book hero shots are retaken.
+- `examples/kiln-and-co`: with reduced motion, the 3D scene was redrawn on every frame though nothing moved. It is now drawn only when the scroll, window or theme changes, which looks the same and frees slower devices.
 - `examples/kiln-and-co`: in upright windows, such as a portrait tablet, the hero uses the phone layout, so the copy and buttons no longer cover the teacher's face. The sound button keeps its name for screen readers when its label is hidden.
 - `examples/parts-showcase-mallow-fenn` and `examples/parts-showcase-tidewater`: small numbers, hero copy, the header, Tidewater's conditions board and its focused menu links now meet WCAG 2.2 AA contrast. Mallow Fenn's header no longer uses a difference blend, which hid its Menu button over mid-tones.
 - `legibility-check.js` measures a failing screen a second time once it has settled, so a fade in progress is not reported, and skips text clipped away for screen readers only.

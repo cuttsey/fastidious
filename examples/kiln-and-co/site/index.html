@@ -640,7 +640,7 @@ steps.forEach(s=>io.observe(s));document.querySelectorAll('.pot').forEach(p=>io.
 // the type's width follows the pot's proportions
 function setWidth(S){const ratio=(Math.max(...S.o)*2*S.s)/(S.H*S.s);document.documentElement.style.setProperty('--w',Math.round(clamp(lerp(62,125,(ratio-0.6)/1.4),62,125)))}
 
-let t0=performance.now(), spin=0;
+let t0=performance.now(), spin=0, drawn='';
 function frame(now){
   const dt=Math.min(0.05,(now-t0)/1000);t0=now;
   x=reduce?target:lerp(x,target,1-Math.pow(0.0015,dt));
@@ -660,7 +660,8 @@ function frame(now){
     kilnLight.intensity=fire*28;
     document.body.style.backgroundColor=fire>0.05?(light()?`rgb(${242-fire*8|0},${243-fire*22|0},${241-fire*40|0})`:`rgb(${31+fire*30|0},${28+fire*10|0},${26})`):'';
     const h=S.H*S.s;const fit=1.45/(Math.tan(14*Math.PI/180)*(mobile?camera.aspect:Math.min(camera.aspect,1)));const d=Math.max(6.6,fit);camera.position.set(0,h*0.55+d*0.14,d);camera.lookAt(0,h*0.42,0);
-    const rr=throwEl.getBoundingClientRect();if(rr.bottom>-80&&rr.top<H+80)renderer.render(scene,camera);   /* idle when the lump is off screen */
+    const rr=throwEl.getBoundingClientRect();const view=reduce?[key,W,H,light()].join():now;   /* with reduced motion the scene is still, so draw it only when the scroll, window or theme changes */
+    if(rr.bottom>-80&&rr.top<H+80&&view!==drawn){renderer.render(scene,camera);drawn=view}   /* idle when the lump is off screen */
   }else if(key!==lastS){document.getElementById('fallback').innerHTML=svgSilhouette(S);lastS=key;setWidth(S)}
   audioTick(speed,clamp(1-Math.abs(x-5)/0.9,0,1));
   requestAnimationFrame(frame);
