@@ -2,6 +2,8 @@
 """bench: runs the blind parts of the Fastidious benchmark. The rules are in README.md.
 
     python3 benchmark/bench.py blind <run>     # photograph every entry under a letter, seal the key, list the pairs
+    python3 benchmark/bench.py ballot <run>    # a voting page made from the blind folder, in runs/<run>/ballot
+    python3 benchmark/bench.py read <run> <judge> <votes.txt>   # enter the votes copied from that page
     python3 benchmark/bench.py measure <run>   # count accessibility faults with axe-core
     python3 benchmark/bench.py score <run>     # unseal the key and count the votes
 
@@ -16,6 +18,8 @@ import json
 import math
 import pathlib
 import random
+import re
+import shutil
 import string
 import subprocess
 import sys
@@ -31,7 +35,7 @@ def final_briefs():
 def outputs(run):
     found = {}
     for page in sorted(run.glob("*/*/index.html")):
-        if page.parts[-3] != "blind":
+        if page.parts[-3] not in ("blind", "ballot"):
             found.setdefault(page.parts[-3], {})[page.parts[-2]] = page
     if not found:
         sys.exit(f"Nothing to do: no <brief>/<entry>/index.html in {run}")
@@ -111,6 +115,52 @@ def blind(run):
     print(f"{len(rows)} pairs to judge in {shots / 'votes.csv'}. Show judges the blind folder only.")
 
 
+def ballot(run):
+    key, out = json.loads((run / "key.json").read_text(encoding="utf-8")), run / "ballot"
+    with open(run / "blind" / "votes.csv", newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    briefs, pages = {}, outputs(run)
+    for n, brief in enumerate(key, 1):
+        text = (HERE / "briefs" / f"{brief}.md").read_text(encoding="utf-8")
+        title, body = text.split("\n", 1)[0].split(": ", 1)[-1], text.split("\nSet: ", 1)[1].split("\n", 1)[1].strip()
+        briefs[brief] = (f"brief-{n}", {"name": title, "text": body})
+        for letter, entry in key[brief].items():
+            shutil.copytree(pages[brief][entry].parent, out / f"brief-{n}" / letter, ignore=shutil.ignore_patterns("cost.json"))
+            for size in ("phone", "desktop"):
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(run / "blind" / brief / f"{letter}-{size}.png"), "-vf", "scale='min(1100,iw)':-1",
+                                "-q:v", "3", str(out / f"brief-{n}" / f"{letter}-{size}.jpg")], check=True)
+    data = {"run": run.name, "briefs": dict(briefs.values()), "pairs": [{"brief": briefs[r["brief"]][0], "left": r["left"], "right": r["right"]} for r in rows]}
+    page = (HERE / "ballot.html").read_text(encoding="utf-8").replace("{{DATA}}", json.dumps(data).replace("<", "\\u003c"))
+    (out / "index.html").write_text(page, encoding="utf-8")
+    print(f"Voting page: {out / 'index.html'}")
+
+
+def enter(rows, judge, text):
+    """Adds one judge's copied votes to the first judge's rows, or as new rows after them. Every pair must have a vote."""
+    pairs = [r for i, r in enumerate(rows) if (r["brief"], r["left"], r["right"]) not in {(q["brief"], q["left"], q["right"]) for q in rows[:i]}]
+    if any(r["judge"] == judge for r in rows):
+        raise ValueError(f"{judge} has already voted")
+    votes = {int(m[1]): (m[2], (m[3] or "").strip()) for m in re.finditer(r"^(\d+) (left|right|tie)(?: \| (.*))?$", text, re.M)}
+    if sorted(votes) != list(range(1, len(pairs) + 1)):
+        raise ValueError(f"expected votes 1 to {len(pairs)}, found {len(votes)}")
+    new = [{**p, "judge": judge, "winner": votes[i][0], "reason": votes[i][1]} for i, p in enumerate(pairs, 1)]
+    return new if not any(r["winner"] for r in rows) else rows + new
+
+
+def read(run, judge, votes):
+    path = run / "blind" / "votes.csv"
+    with open(path, newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    try:
+        rows = enter(rows, judge, pathlib.Path(votes).read_text(encoding="utf-8"))
+    except ValueError as e:
+        sys.exit(f"Cannot read the votes: {e}")
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, FIELDS)
+        w.writeheader()
+        w.writerows(rows)
+
+
 def measure(run):
     result = {}
     for brief, entries in outputs(run).items():
@@ -140,6 +190,7 @@ def score(run):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3 or sys.argv[1] not in ("blind", "measure", "score"):
+    steps = {"blind": blind, "ballot": ballot, "read": read, "measure": measure, "score": score}
+    if len(sys.argv) < 3 or sys.argv[1] not in steps or len(sys.argv) != (5 if sys.argv[1] == "read" else 3):
         sys.exit(__doc__)
-    {"blind": blind, "measure": measure, "score": score}[sys.argv[1]](HERE / "runs" / sys.argv[2])
+    steps[sys.argv[1]](HERE / "runs" / sys.argv[2], *sys.argv[3:])

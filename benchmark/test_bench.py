@@ -33,6 +33,16 @@ class Bench(unittest.TestCase):
         self.assertEqual(got[("plain", "fastidious")], [0, 2, 1])
         self.assertEqual(judges[("fastidious", "plain")], {"1", "2"})
 
+    def test_copied_votes_are_entered_for_each_judge(self):
+        rows = [dict(vote(""), judge="", reason=""), dict(vote("", "B", "A"), judge="", reason="")]
+        rows = bench.enter(rows, "J1", "Votes for x\n1 left | calmer | clearer\n2 tie")
+        self.assertEqual([(r["winner"], r["reason"]) for r in rows], [("left", "calmer | clearer"), ("tie", "")])
+        rows = bench.enter(rows, "J2", "1 right\n2 right")
+        self.assertEqual([r["judge"] for r in rows], ["J1", "J1", "J2", "J2"])
+        for judge, text in (("J2", "1 left\n2 left"), ("J3", "1 left")):
+            with self.assertRaises(ValueError):
+                bench.enter(rows, judge, text)
+
     def test_unclear_votes_are_refused(self):
         for bad in (vote("A"), vote("left", judge="")):
             with self.assertRaises(ValueError):
