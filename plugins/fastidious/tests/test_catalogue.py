@@ -61,6 +61,14 @@ class Catalogue(unittest.TestCase):
         for (colours, dark), got in zip(sets, seen):
             self.assertEqual(got, [picture.roles(colours, dark), list(picture.partners(have, colours))], colours)
 
+    def test_every_subject_has_a_picture(self):
+        shown = {t for _, tags, _ in catalogue.PHOTOS.values() for t in tags.split()}
+        self.assertEqual(shown - set(catalogue.DATA["tags"]), set())
+        self.assertEqual([t for t, v in catalogue.DATA["tags"].items() if v["kind"] == "subject" and t not in shown], [])
+        for i in catalogue.PHOTOS:
+            for f in (f"{i}.webp", f"small/{i}.webp"):
+                self.assertTrue((catalogue.ASSETS / "photo" / f).is_file(), f)
+
     def test_every_style_has_its_own_look(self):
         page = (catalogue.ASSETS / "catalogue.js").read_text(encoding="utf-8")
         looks = page[page.index("const LOOKS"):page.index("/* where the picture sits")]

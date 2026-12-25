@@ -11,11 +11,11 @@
 
   /* How each style remakes the picture (stage.js holds the looks) and how it sets the words: look, layout, size, two switches */
   const LOOKS = { swiss: [24, 'mass', 1, 0, 0], bauhaus: [17, 'side', 1, 1, 0], bento: [15, 'side', 1, 0, 0], modernist: [4, 'side', 1, 0, 0], metro: [15, 'mass', 1, 1, 0], editorial: [0, 'mast', 1, 0, 0], scandi: [0, 'side', 1, 0, 1], ma: [0, 'ma', 1, 0, 1],
-    bigtype: [24, 'mass', 1, 0, 0], mono1: [24, 'full', 1, 1, 0], brutalist: [12, 'mast', 1, 0, 0], neobrutalism: [2, 'slab', .8, 1, 0], antidesign: [16, 'slab', 1.6, 0, 0], grunge: [12, 'slab', 1, 1, 0], zine: [12, 'frame', 1, 1, 0], acid: [10, 'mass', 1, 0, 0], newwave: [16, 'mass', .8, 1, 0],
+    bigtype: [24, 'mass', 1, 0, 0], mono1: [24, 'full', 1, 1, 0], brutalist: [12, 'mast', 1, 0, 0], neobrutalism: [2, 'slab', .8, 1, 0], antidesign: [16, 'slab', 1.6, 0, 0], grunge: [12, 'slab', 1, 1, 0], zine: [12, 'frame', 1, 1, 0], acid: [10, 'side', 1, 0, 0], newwave: [16, 'mass', .8, 1, 0],
     glass: [7, 'full', 1, 0, 0], neumorphism: [22, 'side', 1, 1, 0], clay: [22, 'side', 1, 1, 0], skeuo: [19, 'frame', 1, 1, 0], flat: [4, 'mass', 1.4, 0, 0], aurora: [6, 'frame', 1, 1, 0], papercut: [4, 'mass', 1, 1, 0], isometric: [25, 'side', 1, 0, 0], pastelsoft: [13, 'side', 1.5, 1, 0], holo: [10, 'frame', 1, 1, 0],
-    kawaii: [22, 'frame', 1, 1, 0], memphis: [17, 'mass', 1, 1, 0], y2k: [10, 'side', 1, 1, 0], pixel: [5, 'mass', 1, 0, 0], dopamine: [2, 'mass', 1.2, 0, 0], glitch: [21, 'full', 1, 0, 0], vaporwave: [21, 'frame', 1, 0, 0], synthwave: [18, 'mass', 1, 0, 0], psychedelic: [6, 'frame', 1, 0, 0], seventies: [6, 'side', .6, 0, 0], popart: [2, 'slab', 1, 1, 0], doodle: [11, 'side', 1, 1, 1],
+    kawaii: [22, 'frame', 1, 1, 0], memphis: [17, 'mass', 1, 1, 0], y2k: [10, 'mass', 1, 1, 0], pixel: [5, 'mass', 1, 0, 0], dopamine: [2, 'mass', 1.2, 0, 0], glitch: [21, 'full', 1, 0, 0], vaporwave: [21, 'frame', 1, 0, 0], synthwave: [18, 'mass', 1, 0, 0], psychedelic: [6, 'frame', 1, 0, 0], seventies: [6, 'side', .6, 0, 0], popart: [2, 'slab', 1, 1, 0], doodle: [11, 'side', 1, 1, 1],
     deco: [26, 'frame', 1, 0, 0], riso: [1, 'mass', 1, 0, 0], organic: [13, 'side', 1, 1, 0], fieldguide: [3, 'side', 1, 1, 0], constructivist: [16, 'slab', 1, 1, 0], isotype: [4, 'mast', .4, 0, 0], luxury: [9, 'full', 1, 0, 0], nouveau: [14, 'frame', 1, 0, 0], victorian: [3, 'frame', 1.15, 0, 0], arts: [26, 'side', .8, 0, 0], woodcut: [3, 'mass', .62, 0, 0],
-    blueprint: [11, 'mass', 1, 0, 0], travel: [4, 'mass', .2, 1, 0], letterpress: [24, 'mast', 1, 0, 1], cyber: [21, 'slab', 1, 0, 0], darktech: [23, 'mass', 1.2, 0, 0], liquid: [7, 'full', 1, 1, 0], terminal: [8, 'full', 1, 0, 0], spatial: [7, 'side', 1, 1, 0], generative: [20, 'mass', 1, 0, 0], wireframe: [18, 'side', .8, 0, 0], spaceage: [17, 'side', 1, 0, 0], dataviz: [23, 'side', .7, 0, 0] };
+    blueprint: [11, 'mass', 1, 0, 0], travel: [4, 'side', .2, 1, 0], letterpress: [24, 'mast', 1, 0, 1], cyber: [21, 'slab', 1, 0, 0], darktech: [23, 'mass', 1.2, 0, 0], liquid: [7, 'full', 1, 1, 0], terminal: [8, 'full', 1, 0, 0], spatial: [7, 'side', 1, 1, 0], generative: [20, 'mass', 1, 0, 0], wireframe: [18, 'side', .8, 0, 0], spaceage: [17, 'side', 1, 0, 0], dataviz: [23, 'side', .7, 0, 0] };
   /* where the picture sits: left, top, width, height; and how much ground is laid behind the words */
   const small = matchMedia('(max-width: 640px)');
   const FRAME = { full: [[0, 0, 1, 1], 1], side: [[.45, 0, .55, 1], 0], mass: [[0, 0, 1, .6], 0], mast: [[0, .36, 1, .64], 0], ma: [[.5, .14, .42, .72], 0], slab: [[0, 0, 1, 1], 0], frame: [[0, 0, 1, 1], 0] };
@@ -24,7 +24,7 @@
   /* on its shelf each style wears a palette that suits it, and the palettes are shared out */
   const suits = {}, worn = {}; for (const s of D.styles) { const p = D.palettes.filter(p => p.styles.includes(s.id)).reduce((a, b) => (worn[b.id] || 0) < (worn[a.id] || 0) ? b : a); suits[s.id] = p; worn[p.id] = (worn[p.id] || 0) + 1; }
 
-  const PICTURES = Object.entries(window.FD_PHOTOS).map(([id, [name, tags, src]]) => ({ id, name, tags: tags.split(' '), src }));
+  const PICTURES = Object.entries(window.FD_PHOTOS).map(([id, p]) => Object.assign(p, { id }));
   const mix = { lead: 'palette' }; let stage, stills;
 
   /* Type: a face is fetched the first time something needs it */
@@ -106,7 +106,7 @@
   /* Pins stand where each colour was found */
   function pins(flash) {
     const r = show.rect, W = box.clientWidth, H = box.clientHeight, ar = W * r[2] / (H * r[3]), ratio = mix.picture.image.width / mix.picture.image.height, k = ar > ratio ? [1, ratio / ar] : [ar / ratio, 1];
-    $('#pins').replaceChildren(...(mix.lead !== 'picture' ? [] : mix.picture.five.map((f, i) => { const p = el('i', 'pin'), x = (f.x - .5) / k[0] / .93 + .5, y = (f.y - .5) / k[1] / .93 + .5; if (x < .02 || x > .98 || y < .03 || y > .97) p.hidden = true; p.style.cssText = `--c:${f.hex};--n:${i};left:${(r[0] + x * r[2]) * 100}%;top:${(r[1] + y * r[3]) * 100}%`; return p; })));
+    $('#pins').replaceChildren(...(mix.lead !== 'picture' ? [] : mix.picture.five.map((f, i) => { const p = el('i', 'pin'), half = k[0] * .4585 + .007, mid = Math.min(1 - half, Math.max(half, (mix.picture.at || [.5])[0])), x = (f.x - mid) / k[0] / .93 + .5, halfY = k[1] * .4585 + .007, midY = Math.min(1 - halfY, Math.max(halfY, (mix.picture.at || [.5, .5])[1])), y = (f.y - midY) / k[1] / .93 + .5; if (x < .02 || x > .98 || y < .03 || y > .97) p.hidden = true; p.style.cssText = `--c:${f.hex};--n:${i};left:${(r[0] + x * r[2]) * 100}%;top:${(r[1] + y * r[3]) * 100}%`; return p; })));
     clearTimeout(pins.timer); if (flash) { requestAnimationFrame(() => requestAnimationFrame(() => $('#pins').classList.add('all'))); pins.timer = setTimeout(() => $('#pins').classList.remove('all'), 3200); }
   }
   function chips(home, set, live) {
@@ -127,10 +127,12 @@
   function refresh() { for (const c of document.querySelectorAll('canvas:not(#view)')) { c.stale = true; if (c.near) push(c); } }
 
   /* The pictures */
-  const load = async p => { p.image = new Image(); p.image.src = p.src; await p.image.decode(); p.five = C.five(p.image); return p; };
+  const load = async p => {
+    if (!p.src) await new Promise((done, fail) => { const s = el('script'); s.src = `photo/${p.id}.js`; s.onload = done; s.onerror = () => { s.remove(); fail(); }; document.head.append(s); });
+    p.image = new Image(); p.image.src = p.src; await p.image.decode(); p.five = C.five(p.image); return p; };
   function pictures() {
     const input = el('input', 'off'), label = add(el('label'), 'Use your own', input); input.type = 'file'; input.accept = 'image/*'; input.onchange = () => input.files[0] && own(input.files[0], label);
-    $('#pics').replaceChildren(...PICTURES.map(p => { const b = button(''), i = el('img'); i.src = p.src; i.alt = p.name; b.dataset.id = 'picture:' + p.id; b.onclick = async () => { if (!p.five) await load(p); wear({ picture: p }, b); }; return add(b, i); }), label); if (mix.style) pressed();
+    $('#pics').replaceChildren(...PICTURES.map(p => { const b = button(''), i = el('img'); i.src = p.small || p.src; i.style.objectPosition = `${(p.at || [.5])[0] * 100}% 50%`; i.alt = p.name; b.dataset.id = 'picture:' + p.id; b.onclick = async () => { try { if (!p.five) await load(p); } catch { $('#why').textContent = 'That picture did not arrive. Check your connection, then choose it again.'; return; } wear({ picture: p }, b); }; return add(b, i); }), label); if (mix.style) pressed();
   }
   async function own(file, from) {
     if (!file.type.startsWith('image/')) return; const url = URL.createObjectURL(file), raw = new Image(); raw.src = url;
@@ -145,9 +147,10 @@
   const brief = $('#brief'); let ownPicture = false;
   async function answer(from) {
     const text = brief.value.trim(), { tags } = search.read(text), three = search.directions(text);
-    const subject = [...tags].filter(([t, w]) => w > 1 && D.tags[t].kind === 'subject').map(([t]) => t)[0] || 'any';
-    let picture = PICTURES.find(p => p.id === 'own'); if (!picture) { const score = p => p.tags.reduce((s, t) => s + Math.max(0, tags.get(t) || 0), 0); picture = PICTURES.reduce((a, b) => score(b) > score(a) ? b : a); }
+    let picture = PICTURES.find(p => p.id === 'own'); if (!picture) { const score = p => p.tags.reduce((s, t, i) => s + Math.max(0, tags.get(t) || 0) * (D.tags[t].kind === 'subject' ? 3 : 1) * (1 - i * .06), 0); picture = PICTURES.reduce((a, b) => score(b) > score(a) ? b : a); }
     if (!picture.five) await load(picture);
+    /* the words follow the picture: of the subjects named, the one this picture suits best */
+    const near = t => (picture.tags.indexOf(t) + 1) || 99, subject = [...tags].filter(([t, w]) => w > 1 && D.tags[t].kind === 'subject').sort((a, b) => near(a[0]) - near(b[0]) || b[1] - a[1])[0]?.[0] || 'any';
     mix.words = D.samples[subject]; mix.picture = picture;
     $('#three').replaceChildren(...three.map((m, i) => {
       const b = button(''); b.dataset.id = 'mix:' + [m.style.id, m.palette.id, m.pairing.id].join('/'); b.onclick = () => wear({ ...m, lead: 'palette' }, b);

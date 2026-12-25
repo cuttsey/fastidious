@@ -22,14 +22,30 @@ HERE = pathlib.Path(__file__).resolve().parent
 DATA = json.loads((HERE.parent / "references" / "catalogue.json").read_text(encoding="utf-8"))
 ASSETS = HERE.parent / "assets" / "catalogue"
 SHELVES = ("styles", "palettes", "pairings")
-PHOTOS = {   # the pictures the page shows styles and palettes on, with the subjects each suits
-    "cliff": ("Sea thrift on a cliff above a lighthouse", "sea quiet hotel outdoors natural romantic travel beauty wellness soft charity heritage sport civic kids retail"),
-    "harbour": ("A yellow car on a wet harbour wall at dusk", "motor luxury dark precise"),
-    "sea": ("A still sea at first light", "quiet sea hotel wellness calm music legal property health"),
-    "lane": ("A yellow car on a moorland lane", "motor energetic loud travel"),
-    "cabin": ("Hands on the wheel, seen from the driver's seat", "motor fashion games dark heritage"),
-    "workshop": ("A potter's empty workshop", "craft home architecture food drink culture education art warm publishing events"),
-    "machine": ("A sports car with its body taken off", "technical industry science data software precise civic games"),
+PHOTOS = {   # the pictures the page shows styles and palettes on: name, the subjects each suits (nearest first), and where its subject stands, from the left and from the top
+    "cliff": ("Sea thrift on a cliff above a lighthouse", "hotel sea outdoors travel charity romantic quiet cool heritage", (.62, .55)),
+    "bread": ("A sourdough loaf in a baker's hands", "food craft warm natural", (.5, .5)),
+    "whisky": ("Whisky in cut crystal on a marble bar", "drink dark luxury heritage events", (.64, .52)),
+    "stage": ("A guitarist mid-leap in the stage lights", "music events loud energetic raw games", (.62, .42)),
+    "dojo": ("A hip throw in a granite training hall", "sport education raw energetic heritage", (.64, .4)),
+    "library": ("A spiral stair in a round library", "publishing culture education legal heritage serious mysterious", (.62, .5)),
+    "petals": ("Tulips and a poppy in low sun", "beauty romantic natural soft light", (.68, .45)),
+    "garden": ("A walled kitchen garden after rain", "outdoors natural food charity home", (.6, .5)),
+    "house": ("A house of rammed earth under a deep sky", "architecture property loud precise", (.55, .45)),
+    "coat": ("A red coat in the wind at a chalk quarry", "fashion loud energetic retail light", (.7, .4)),
+    "prism": ("White light split by a prism", "science data software technical precise dark", (.45, .45)),
+    "ring": ("A green tourmaline ring on slate", "jewellery luxury precise romantic retail", (.6, .58)),
+    "gallery": ("A folded steel sculpture in a white gallery", "art culture events playful light civic", (.65, .42)),
+    "blocks": ("A tower of painted blocks about to fall", "kids playful games retail education charity", (.53, .4)),
+    "chair": ("An oak chair in farmhouse light", "home property craft warm quiet nostalgic retail", (.5, .6)),
+    "baths": ("A thermal bath under pink vaults", "wellness hotel health quiet soft luxury beauty", (.66, .42)),
+    "city": ("A city and its river at blue hour", "finance property civic travel software legal data technical", (.64, .42)),
+    "sea": ("A still sea at first light", "health sea quiet wellness soft legal serious", (.5, .5)),
+    "harbour": ("A yellow car on a wet harbour wall at dusk", "motor luxury dark", (.4, .5)),
+    "lane": ("A yellow car on a moorland lane", "motor energetic travel loud", (.6, .5)),
+    "cabin": ("Hands on the wheel, seen from the driver's seat", "motor nostalgic dark", (.72, .5)),
+    "workshop": ("A potter's empty workshop", "craft art home warm natural", (.5, .5)),
+    "machine": ("A sports car with its body taken off", "industry technical motor precise science", (.5, .5)),
 }
 LABELS = ("The close fit", "The other road", "The surprise")
 NOISE = set("a an and the of for with in on to that this it is by from our we my your at as or be who want need make making made "
@@ -225,7 +241,11 @@ def page(folder):
         if f.is_file():
             shutil.copy(f, out / f.name)
     # Pictures travel inside a script, because a page opened from a folder may not read image files into WebGL.
-    pictures = {i: [name, tags, "data:image/webp;base64," + base64.b64encode((ASSETS / "photo" / f"{i}.webp").read_bytes()).decode()] for i, (name, tags) in PHOTOS.items()}
+    data = lambda f: "data:image/webp;base64," + base64.b64encode(f.read_bytes()).decode()
+    (out / "photo").mkdir(exist_ok=True)   # as scripts, so that WebGL may read them when the page is opened from a folder
+    for i in PHOTOS:
+        (out / "photo" / f"{i}.js").write_text(f'FD_PHOTOS["{i}"].src="{data(ASSETS / "photo" / f"{i}.webp")}";\n', encoding="utf-8")
+    pictures = {i: {"name": n, "tags": t.split(), "at": x, "small": data(ASSETS / "photo" / "small" / f"{i}.webp")} for i, (n, t, x) in PHOTOS.items()}
     (out / "photos.js").write_text("window.FD_PHOTOS=" + json.dumps(pictures, separators=(",", ":")) + ";\n", encoding="utf-8")
     (out / "catalogue-data.js").write_text("window.FD_CATALOGUE=" + json.dumps(DATA, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     print(f"Open {out / 'index.html'}")
