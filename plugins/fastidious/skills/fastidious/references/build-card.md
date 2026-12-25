@@ -6,7 +6,7 @@ Reading has a price. Every file opened stays in the session and is paid for agai
 
 ## How to read
 
-- This card, `enhance-loop.md` and the brief, then design. Open at most **three** more skill files in the whole build, each for a named trigger.
+- This card, `enhance-loop.md` and the brief, then design. Open at most **four** more skill files in the whole build, each for a named trigger.
 - One file per command, and only the section you need (`grep -n '^#' file`, then that range). Several files at once overflow the reading limit, and you pay twice.
 - Never list or read the whole skills folder.
 
@@ -14,6 +14,9 @@ Reading has a price. Every file opened stays in the session and is paid for agai
 | --- | --- |
 | `interface-director/SKILL.md`, sections 2 to 5 | People enter, compare or decide something on the screen |
 | `detail-craft/references/recipes.md`, one recipe | You have chosen a moment and want its tested code |
+| `render-engineer/SKILL.md`, its first two sections | The page has a showpiece scene, which it usually should |
+| `fastidious/references/stacks.md`, one section | The project uses React, Vue, Svelte, a site builder or a native app |
+| `fastidious/references/formats.md`, one section | The job is a deck, a banner, a social post or an app screen |
 | `detail-craft/references/immersive-tier.md`, one section | The idea needs sound, film or real 3D |
 | `identity-director/SKILL.md` | The job includes a logo or identity |
 | `iconography/SKILL.md` | The page needs four or more icons or drawn motifs |
@@ -65,6 +68,7 @@ The version goes after the package name: `.../npm/@fontsource/bagnard@5.3.0/400.
 ## 4. Choose the details
 
 - **One showpiece, and the moments around it,** all in one world. Pace them so each lands. Each has a finished still state for reduced motion and no JavaScript, and its own phone composition.
+- **Start it moving on day one.** `python3 fastidious/scripts/direct.py "<the job in a sentence>"` gives three scene combinations, and `--start site` writes a page that runs them with stand-in scenery. Choose for the subject, rename everything in its terms, and mix parallax, film, 3D and shaders freely within one world.
 - **The showpiece** is an object or scene from the subject, large, on the first screen, finished to poster standard and there to be handled. Several small moments do not add up to it. Cut the words around it until nothing competes. In a tool used daily it is the working picture itself, responding as the real thing would.
 - **Always, from the first version:** one hover gesture from the subject's world, mirrored on focus; a scrollbar in the brand's colours; and on brand pages with a fine pointer, a cursor from the subject's world that says what a click does. A working tool keeps the native cursor over fields, tables, charts and controls.
 - One easing and one set of durations. Animate only transform, opacity, clip-path and mask. Nothing pops: selecting, opening, failing and succeeding all move.

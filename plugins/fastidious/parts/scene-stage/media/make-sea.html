@@ -1,0 +1,48 @@
+<!doctype html><meta charset="utf-8"><title>Renders sea.mp4's frames</title><canvas id="c"></canvas>
+<!-- Source of media/sea.mp4: a night sea, marched ray by ray. Open with ?w=1280&h=720 and call shot(t), t from 0 to 1. -->
+<script>
+const q=new URLSearchParams(location.search),c=document.getElementById('c');c.width=q.get('w')||1280;c.height=q.get('h')||720;
+const g=c.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false});
+const FS=`#version 300 es
+precision highp float;uniform vec2 R;uniform float T;out vec4 O;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=mat2(.8,.6,-.6,.8)*p*2.03+3.;a*=.5;}return v;}
+float oct(vec2 u,float k){u+=n(u);vec2 w=1.-abs(sin(u)),s=abs(cos(u));w=mix(w,s,w);return pow(1.-pow(w.x*w.y,.65),k);}
+float sea(vec2 p,int N,float t){float f=.13,a=.95,k=4.,H=0.;p.x*=.72;for(int i=0;i<N;i++){float d=oct((p+t)*f,k)+oct((p-t)*f,k);H+=d*a;p*=mat2(1.6,1.2,-1.2,1.6);f*=1.92;a*=.235;k=mix(k,1.,.2);}return H;}
+const vec3 L=vec3(-9.,13.5,95.);
+float beam(vec3 o,vec3 d,float m,float a){ // light scattered from the turning beam along the ray
+ float s=0.;vec3 b=normalize(vec3(sin(a),-.045,-cos(a)));for(int i=0;i<40;i++){float t=(float(i)+h(gl_FragCoord.xy))/40.;t=t*t*min(m,150.);vec3 p=o+d*t-L;float z=dot(p,b);if(z>0.){float r=length(p-b*z)/(1.+z*.05);s+=exp(-r*r*1.1)/(1.+z*.016)*min(m,150.)*(2.*t/min(m,150.)+.1)/40.*.011*(.55+.9*fbm(p.xz*.06+p.y*.1));}}return s;}
+vec3 sky(vec3 d){float y=max(d.y,0.);vec3 c=mix(vec3(.035,.085,.12),vec3(.004,.012,.03),pow(y,.42));c+=vec3(.20,.085,.045)*exp(-y*13.)*smoothstep(-.9,.7,-d.x)*.7;
+ vec2 q=d.xz/(y+.12);float k=smoothstep(.42,.85,fbm(q*.55+vec2(T*.3,0)));c=mix(c,vec3(.022,.04,.055)+vec3(.05,.03,.02)*exp(-y*5.),k*.8);
+ vec2 st=d.xy/d.z*170.;float s=h(floor(st));c+=vec3(.7,.8,.9)*step(.9985,s)*smoothstep(.45,.0,length(fract(st)-.5))*(1.-k)*smoothstep(.03,.3,y)*s;return c;}
+void main(){vec2 u=(gl_FragCoord.xy*2.-R)/R.y;float t=T*3.6+4.;float zz=T*T*24.+T*38.;
+ float roll=sin(T*7.)*.045;vec3 o=vec3(sin(T*4.)*1.4,0.,zz);o.y=sea(o.xz,3,t)*1.+1.15+.8*(1.-T)+sin(T*9.)*.12;
+ u*=mat2(cos(roll),-sin(roll),sin(roll),cos(roll));vec3 d=normalize(vec3(u.x-.10-T*.05,u.y+.10+.05*sin(T*6.),1.75));
+ float A=-.55+T*6.6;vec3 c;float m=400.;bool hit=false;float x=.2,px=0.;
+ for(int i=0;i<150;i++){vec3 p=o+d*x;float H=p.y-sea(p.xz,3,t);if(H<.004*x){hit=true;break;}px=x;x+=max(.02*x,H*.42);if(x>400.||p.y>6.&&d.y>0.)break;}
+ vec3 S=sky(d);vec3 toL=normalize(L-o);
+ // the tower on its rock
+ vec3 col=S;float tz=(L.z-o.z)/d.z;vec3 tp=o+d*tz;float rock=.9+5.2*exp(-pow((tp.x-L.x)*.085,2.))+fbm(tp.xy*.5)*2.3-1.8;float solid=smoothstep(.0,.12,rock-tp.y);
+ float wT=.95+.030*(13.-tp.y);float tow=step(abs(tp.x-L.x),wT)*step(tp.y,12.4)+step(abs(tp.x-L.x),1.45)*step(12.3,tp.y)*step(tp.y,12.7)+step(abs(tp.x-L.x),.85)*step(12.6,tp.y)*step(tp.y,14.4)+step(abs(tp.x-L.x),.85*(1.-(tp.y-14.4)/1.2))*step(14.4,tp.y)*step(tp.y,15.6);
+ float side=(tp.x-L.x)/wT;vec3 tc=vec3(.05,.07,.085)*(1.1-side*.75);if(tp.y>5.5&&tp.y<8.5)tc*=vec3(1.1,.28,.22);tc+=vec3(1.,.72,.36)*step(12.7,tp.y)*step(tp.y,14.3)*1.6;
+ col=mix(col,tc,clamp(tow,0.,1.));col=mix(col,vec3(.010,.016,.02)+vec3(.02,.03,.035)*fbm(tp.xy*2.2)*smoothstep(-2.,1.2,rock-tp.y),solid);m=min(m,tz);
+ if(hit&&(x<tz||d.y<-.002)){m=x;vec3 p=o+d*x;vec2 e=vec2(.0016*x+.003,0.);float H=sea(p.xz,6,t);vec3 N=normalize(vec3(H-sea(p.xz+e.xy,6,t),e.x,H-sea(p.xz+e.yx,6,t)));
+  float F=pow(1.-max(dot(N,-d),0.),4.)*.75+.03;vec3 r=reflect(d,N);r.y=abs(r.y);vec3 deep=vec3(.002,.014,.02);col=deep+sky(r)*F*1.5;
+  float crest=max(0.,p.y-1.55);col+=vec3(.006,.05,.055)*crest*(1.+2.*max(0.,dot(N,toL)));
+  vec3 l=normalize(L-p);float lamp=pow(max(dot(r,l),0.),70.)*1.6;vec3 b=normalize(vec3(sin(A),-.045,-cos(A)));float lit=pow(max(dot(-l,b),0.),180.);
+  col+=vec3(1.,.74,.42)*(lamp*(.10+lit*7.)+lit*(.16*max(dot(N,l),0.)+F*.4));
+  float fo=smoothstep(1.62,2.5,p.y+fbm(p.xz*2.6+t*.2)*.9-.35)*smoothstep(.35,.75,fbm(p.xz*vec2(5.,3.)));col=mix(col,vec3(.16,.21,.23)+vec3(.9,.65,.35)*lit,fo*.75);
+  col=mix(col,sky(normalize(vec3(d.x,.012,d.z))),1.-exp(-pow(x*.0085,2.)));}
+ float bm=beam(o,d,m,A)+beam(o,d,m,A+3.14159);col+=vec3(1.,.78,.48)*bm*1.5;
+ // the lamp itself, and the flash as the beam crosses us
+ vec3 bb=normalize(vec3(sin(A),-.045,-cos(A)));float face=max(pow(max(dot(-toL,bb),0.),60.),pow(max(dot(-toL,-bb*vec3(1.,-1.,1.)),0.),60.));float a=acos(clamp(dot(d,toL),-1.,1.));
+ col+=vec3(1.,.8,.5)*(exp(-a*160.)*.9+exp(-a*26.)*(.12+face*1.5)+face*(exp(-a*5.)*.55+.0025/(abs(u.y-dot(toL,vec3(0,1.75,0))+.10+.05*sin(T*6.))+.02)*exp(-a*3.)));
+ // spray and rain, near the glass
+ vec2 ru=u*vec2(46.,4.5)+vec2(u.y*7.+T*30.,T*90.);float ra=step(.975,h(floor(ru)))*smoothstep(.5,.1,abs(fract(ru.x)-.5))*smoothstep(0.,.5,fract(ru.y))*smoothstep(1.,.5,fract(ru.y));col+=vec3(.55,.7,.8)*ra*(.014+face*.3);
+ col=1.-exp(-col*1.25);col=pow(col,vec3(.4545));col=mix(col,col*col*(3.-2.*col),.75);O=vec4(col,1.);}`;
+const mk=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw g.getShaderInfoLog(o);return o};
+const P=g.createProgram();g.attachShader(P,mk(g.VERTEX_SHADER,'#version 300 es\nvoid main(){gl_Position=vec4(vec2(gl_VertexID==1?3:-1,gl_VertexID==2?3:-1),0,1);}'));g.attachShader(P,mk(g.FRAGMENT_SHADER,FS));g.linkProgram(P);g.useProgram(P);
+g.viewport(0,0,c.width,c.height);g.uniform2f(g.getUniformLocation(P,'R'),c.width,c.height);
+window.shot=t=>{g.uniform1f(g.getUniformLocation(P,'T'),t);g.drawArrays(g.TRIANGLES,0,3);g.finish();return c.toDataURL('image/jpeg',.95)};
+</script>

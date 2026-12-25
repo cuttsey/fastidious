@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draft: stand-in scenery</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.3.0/standard.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/hanken-grotesk@5.3.0/wght.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/" } }</script>
+<style>
+:root{--ground:#10181d;--text:#f2efe8;scrollbar-color:var(--text) var(--ground)}
+*{box-sizing:border-box}html{background:var(--ground)}body{margin:0;color:var(--text);font:500 clamp(1.05rem,1rem + .4vw,1.3rem)/1.5 'Hanken Grotesk Variable',sans-serif;font-synthesis:none}
+#stage{position:fixed;inset:0;width:100%;height:100lvh;cursor:grab;opacity:0}.stage-live #stage{opacity:1}.stage-held{cursor:grabbing;user-select:none}
+main{position:relative;pointer-events:none}section{height:400svh}
+.pin{position:sticky;top:0;height:100svh;display:grid;align-content:end;padding:clamp(1.25rem,4vw,4rem);opacity:0;transition:opacity .4s}.is-active .pin,html:not(.stage-live) .pin{opacity:1}
+h1,h2{font:800 clamp(2.6rem,7vw,7rem)/.88 'Archivo Variable',sans-serif;font-stretch:62%;letter-spacing:-.015em;margin:0;max-width:10ch}p{max-width:34ch;margin:.8em 0 0;text-shadow:0 0 12px var(--ground),0 0 3px var(--ground)}
+.stage-static section{height:100svh}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<main>
+<!-- sections -->
+</main>
+<script type="module">
+import { mountStage } from './scene-stage.js';
+import { standIns } from './stand-ins.js';
+window.stage = mountStage({
+  canvas: document.getElementById('stage'), track: document.querySelector('main'), tone: 'neutral',
+  chapters: [
+    /* chapters */
+  ],
+});
+</script>
+</body>
+</html>

@@ -4,6 +4,7 @@ One line per part; variants listed under their concept. Read the part's `PART.md
 
 | Part | Job | Intents | Rung | Role | Cost | Licence |
 |---|---|---|---|---|---|---|
+| [`scene-stage`](scene-stage/PART.md) | Combines parallax worlds, scrubbed film, 3D objects and shaders on one canvas, with shader changes between scenes | depth, manipulate, reveal, hold | 3–4 | signature | high | MIT (Fastidious) |
 | [`travelling-object`](travelling-object/PART.md) | Carries one object through the page as the visitor scrolls | manipulate, hold | 2 | signature | low | MIT (Codrops) |
 | [`inline-image-expand`](inline-image-expand/PART.md) | Opens a window of imagery inside a headline, pushing the last words aside | reveal, manipulate | 2 | supporting | low | MIT (Codrops) |
 | **[`text-emphasis`](text-emphasis/CONCEPT.md)** (concept) | Makes the words that matter land as they are read | | | | | |
