@@ -65,10 +65,11 @@ The version goes after the package name: `.../npm/@fontsource/bagnard@5.3.0/400.
 ## 4. Choose the details
 
 - **One to three signature moments** that perform the idea, separated by calm. Each has a finished still state for reduced motion and no JavaScript, and its own phone composition.
+- **When the page must win someone over, make one thing worth coming to see.** Take one object from the subject, large, on the first screen, drawn, modelled or lit to a finish you would put on a poster, and let people handle it if that explains it. Spend more of the work here than on any other part. Several small moments do not add up to one fine one. Then cut the words around it until nothing competes. A tool people use daily needs clear pictures instead, not a showpiece.
 - **Always, from the first version:** one hover gesture from the subject's world, mirrored on focus; a scrollbar in the brand's colours; and on brand pages with a fine pointer, a cursor from the subject's world that says what a click does. A working tool keeps the native cursor over fields, tables, charts and controls.
 - One easing and one set of durations. Animate only transform, opacity, clip-path and mask. Nothing pops: selecting, opening, failing and succeeding all move.
 - Sound starts only from a gesture, with a visible switch. Stop drawing loops when nothing changes or the scene is off screen.
-- Weight: about 300 KB of media above the fold. Use 3D only if handling the object is the point.
+- Weight: about 300 KB of media above the fold. Real 3D earns its cost when the chosen object is one people would want to turn, pull or see moving; otherwise render or draw it.
 
 ## 5. Build it whole, once
 

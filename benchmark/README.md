@@ -2,7 +2,7 @@
 
 Fastidious aims to be the best design harness there is. That is a claim about other people's work as much as its own, so it has to be tested where it can lose. This folder holds the test. The rules were written before any result existed.
 
-**Status: one practice run is complete ([results](results/practice-1.md)). No final run is, so nobody should say yet that Fastidious beats anything here.**
+**Status: two practice runs are complete ([first](results/practice-1.md), [second](results/practice-2.md)). No final run is, so nobody should say yet that Fastidious beats anything here.**
 
 ## What is compared
 

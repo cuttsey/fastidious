@@ -44,4 +44,4 @@ All are one rule, WCAG 2.5.3, Label in Name: the spoken name leaves out the word
 ## What changed because of it
 
 - `interface-check.js` fails the fault above and finds the same nine controls. `interface-director` teaches how to avoid it.
-- Still open: Fastidious took 1.7 times the build time and new tokens of plain Claude.
+- Fastidious took 1.7 times the build time and new tokens of plain Claude. `practice-2.md` records the work on that.

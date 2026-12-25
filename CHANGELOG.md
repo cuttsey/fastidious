@@ -13,7 +13,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 - `benchmark`: a blind test of Fastidious against other design skills and against plain Claude, with six briefs, pinned entries and rules for what may be claimed. It has a voting page for judges. One practice run is complete, which supports no claims.
 - `examples/tide-boat`: a booking screen for an invented ferry, with the tide curve as its timetable.
 - `scripts/check_examples.sh`, and a CI job that runs it: every example's text contrast is measured on every screen, in both Kiln & Co. themes and with the showcases' menus open.
-- `fastidious/references/build-card.md`: the full route for one page or one screen on one card, with named triggers for opening a specialist skill. The first practice run showed each build reading 270,000 to 370,000 characters of instructions before designing.
+- `fastidious/references/build-card.md`: the full route for one page or one screen on one card, with named triggers for opening a specialist skill. The first practice run showed each build reading 270,000 to 370,000 characters of instructions before designing. With the card, three builds used 44% fewer new tokens (`benchmark/results/practice-2.md`).
 - `fastidious/scripts/gates.py`: serves a site, runs every automatic gate at once, saves pictures and prints only what needs a decision.
 
 ### Removed
