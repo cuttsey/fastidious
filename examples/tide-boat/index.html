@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Oda boat: Saturday's crossings</title>
+<meta name="description" content="Book a seat on the Oda boat. It crosses only when there is water over the bar.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.3.0/standard.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/libertinus-serif@5.3.0/400-italic.css">
+<style>
+  /* Sign system: a sea chart. Land is buff, ground that dries is green, shallow water is blue and deep water is white.
+     Notes to mariners are magenta, and the names of water are set in italics, as chart makers have long done. */
+  :root {
+    --fd-display: 'Archivo Variable', sans-serif; --fd-body: 'Archivo Variable', sans-serif; --fd-water: 'Libertinus Serif', serif;
+    --land: #f0d58c; --dry: #b4cc9c; --shoal: #b5dbea; --deep: #ffffff; --ink: #14262e; --quiet: #40545d; --note: #a3005f;
+    --edge: 4.5vw;
+  }
+  html { font-synthesis: none; scrollbar-color: var(--note) var(--shoal); }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--deep); color: var(--ink); font: 400 1.0625rem/1.5 var(--fd-body); font-variant-numeric: tabular-nums; }
+  h1, h2 { font-family: var(--fd-display); font-stretch: 78%; font-weight: 640; letter-spacing: -.012em; line-height: .98; text-wrap: balance; }
+  .water { font-family: var(--fd-water); font-style: italic; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--note); outline-offset: 3px; }
+
+  .shore { background: var(--land); padding: 1.1rem var(--edge) 2.6rem; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .top strong { font-stretch: 78%; font-size: 1.3rem; font-weight: 700; }
+  .lead { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.4rem 4vw; align-items: end; margin-top: 3.4rem; }
+  h1 { font-size: clamp(2.7rem, 6.6vw, 6rem); }
+  .lead p { max-width: 34ch; }
+
+  .tide { position: relative; background: var(--deep); border-block: 2px solid var(--ink); }
+  .plot { position: relative; height: clamp(250px, 42vh, 400px); }
+  .plot svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .dry { fill: var(--dry); }
+  .sea { fill: var(--shoal); }
+  .line { fill: none; stroke: var(--ink); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+  .bar { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 2 5; vector-effect: non-scaling-stroke; }
+  .plot > p { position: absolute; line-height: 1.15; }
+  .p-dry { top: 1.3rem; left: calc(64.85% - 32.94% / 2); width: 32.94%; text-align: center; padding: 0 .4rem; }
+  .p-dry b { display: block; font-stretch: 78%; font-size: 1.35rem; font-weight: 640; }
+  .p-bar { left: var(--edge); top: calc(59.09% + .45rem); font-size: .9rem; }
+  .p-sound { left: 27%; bottom: 13%; transform: translateX(-50%); font-size: clamp(1.3rem, 2.6vw, 2.3rem); white-space: nowrap; }
+  .mark { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; display: grid; place-items: center; cursor: pointer; font-style: normal; }
+  .mark::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: var(--note); border: 2px solid var(--deep); box-shadow: 0 0 0 2px var(--note); transition: transform .18s; }
+  .mark b { position: absolute; bottom: 30px; font-size: .95rem; font-weight: 640; padding: .05rem .35rem; }
+  .mark.up b { right: 14px; bottom: 26px; } .mark.down b { left: 14px; bottom: 26px; }   /* clear of the line they sit on */
+  .mark.is-full { cursor: default; }
+  .mark.is-full::before { background: var(--deep); }
+  .mark.is-full b { text-decoration: line-through; }
+  .mark.on::before, .mark:not(.is-full):hover::before { transform: scale(1.45); }
+  .mark.on b { background: var(--note); color: #fff; }
+  .hours { position: relative; height: 2.1rem; border-top: 2px solid var(--ink); font-size: .9rem; }
+  .hours span { position: absolute; top: .4rem; transform: translateX(-50%); }
+
+  main { padding: 4rem var(--edge) 5rem; }
+  form { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 3rem 6vw; align-items: start; }
+  fieldset { border: 0; padding: 0; min-width: 0; }
+  legend { padding: 0; }
+  h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+  table { width: 100%; border-collapse: collapse; margin-top: 1.3rem; }
+  caption { text-align: left; color: var(--quiet); padding-bottom: .9rem; }
+  th, td { text-align: right; font-weight: 400; padding: 0 .4rem; border-bottom: 1px solid #a9b8be; }
+  thead th { color: var(--quiet); font-size: .95rem; line-height: 1.2; vertical-align: bottom; padding-bottom: .5rem; border-bottom: 2px solid var(--ink); }
+  th:first-child { text-align: left; padding-left: 0; }
+  td { height: 3.1rem; }
+  tbody label { display: flex; align-items: center; gap: .8rem; min-height: 3.1rem; font-size: 1.35rem; font-weight: 640; font-stretch: 88%; cursor: pointer; }
+  input[type=radio] { accent-color: var(--note); width: 1.3rem; height: 1.3rem; flex: none; margin: 0 0 0 .4rem; }
+  tbody tr:not(.full):hover { background: #e7f3f8; }
+  tbody tr:has(input:checked), tbody tr:has(input:checked):hover { background: var(--shoal); }
+  .full, .full label { color: var(--quiet); cursor: default; }
+  .full span { text-decoration: line-through; }
+
+  .who { display: grid; gap: 1.25rem; }
+  .field { display: grid; gap: .3rem; }
+  .field label { font-weight: 640; }
+  .hint { color: var(--quiet); font-size: .95rem; }
+  .field input { font: inherit; color: inherit; width: 100%; min-height: 3rem; padding: .5rem .75rem; background: #fff; border: 1.5px solid var(--ink); border-radius: 0; }
+  .field input.short { width: 6rem; }
+  .err { color: var(--note); font-weight: 600; }
+  .err:empty { display: none; }
+  [aria-invalid=true] { border-color: var(--note) !important; box-shadow: inset 5px 0 0 var(--note); }
+  .sum { border: 3px solid var(--note); padding: 1rem 1.2rem; grid-column: 1 / -1; }
+  .sum ul { padding-left: 1.1rem; margin-top: .3rem; }
+  .sum a { display: inline-block; padding: .15rem 0; }
+  .pick { border-top: 2px solid var(--ink); padding-top: 1rem; font-size: 1.15rem; }
+  button { font: 640 1.15rem/1 var(--fd-body); font-stretch: 88%; color: #fff; background: var(--ink); border: 0; min-height: 3.4rem; padding: 0 1.6rem; cursor: pointer; justify-self: start; box-shadow: inset 0 0 0 0 var(--note); transition: box-shadow .25s; }
+  button:hover, button:focus-visible { box-shadow: inset 0 -.55rem 0 0 var(--note); }
+  button[aria-disabled=true] { background: var(--quiet); cursor: progress; }
+  .held { max-width: 40rem; }
+  .held p { margin-top: 1rem; }
+  footer { background: var(--dry); padding: 1.6rem var(--edge); }
+  footer p { max-width: 62ch; }
+  [hidden] { display: none !important; }
+
+  @media (max-width: 760px) {
+    .lead, form { grid-template-columns: minmax(0, 1fr); }
+    .lead { margin-top: 2.2rem; }
+    .mark b { display: none; }
+    .mark.on b { display: block; }
+    .p-dry b { font-size: 1.05rem; } .p-dry span { font-size: .85rem; }
+    .hours span:nth-child(even) { display: none; }
+    .hours span:first-child { transform: none; }
+    main { padding-top: 2.8rem; }
+    th, td { padding-inline: .2rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  @media (forced-colors: active) { .mark::before { background: CanvasText; } }
+</style>
+</head>
+<body>
+<header class="shore">
+  <div class="top"><strong>The Oda boat</strong><span>Saturday 5 June</span></div>
+  <div class="lead">
+    <h1>The tide writes our timetable.</h1>
+    <p>The boat from Brannay to Oda needs 1.8 metres of water to clear the bar. Today that gives us seven crossings.</p>
+  </div>
+</header>
+
+<figure class="tide" data-chart aria-labelledby="t-name" aria-describedby="t-text">
+  <div class="plot">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <polygon class="sea" points="0,100 0.00,69.77 1.04,66.90 2.08,63.92 3.12,60.83 4.17,57.67 5.21,54.45 6.25,51.21 7.29,47.95 8.33,44.71 9.38,41.50 10.42,38.36 11.46,35.30 12.50,32.34 13.54,29.51 14.58,26.82 15.62,24.30 16.67,21.96 17.71,19.82 18.75,17.90 19.79,16.20 20.83,14.75 21.88,13.54 22.92,12.59 23.96,11.91 25.00,11.50 26.04,11.36 27.08,11.50 28.12,11.91 29.17,12.59 30.21,13.54 31.25,14.75 32.29,16.20 33.33,17.90 34.38,19.82 35.42,21.96 36.46,24.30 37.50,26.82 38.54,29.51 39.58,32.34 40.62,35.30 41.67,38.36 42.71,41.50 43.75,44.71 44.79,47.95 45.83,51.21 46.88,54.45 47.92,57.67 48.96,60.83 50.00,63.92 51.04,66.90 52.08,69.77 53.12,72.49 54.17,75.06 55.21,77.45 56.25,79.64 57.29,81.62 58.33,83.38 59.38,84.90 60.42,86.17 61.46,87.19 62.50,87.94 63.54,88.42 64.58,88.63 65.62,88.56 66.67,88.22 67.71,87.61 68.75,86.73 69.79,85.59 70.83,84.20 71.88,82.56 72.92,80.70 73.96,78.61 75.00,76.32 76.04,73.85 77.08,71.20 78.12,68.41 79.17,65.48 80.21,62.45 81.25,59.32 82.29,56.13 83.33,52.90 84.38,49.64 85.42,46.39 86.46,43.16 87.50,39.98 88.54,36.88 89.58,33.86 90.62,30.96 91.67,28.20 92.71,25.59 93.75,23.16 94.79,20.91 95.83,18.87 96.88,17.06 97.92,15.47 98.96,14.14 100.00,13.05 100,100"/>
+      <rect class="dry" x="0.00" y="0" width="3.70" height="100"/><rect class="dry" x="48.38" y="0" width="32.94" height="100"/>
+      <line class="bar" x1="0" x2="100" y1="59.09" y2="59.09"/>
+      <polyline class="line" points="0.00,69.77 1.04,66.90 2.08,63.92 3.12,60.83 4.17,57.67 5.21,54.45 6.25,51.21 7.29,47.95 8.33,44.71 9.38,41.50 10.42,38.36 11.46,35.30 12.50,32.34 13.54,29.51 14.58,26.82 15.62,24.30 16.67,21.96 17.71,19.82 18.75,17.90 19.79,16.20 20.83,14.75 21.88,13.54 22.92,12.59 23.96,11.91 25.00,11.50 26.04,11.36 27.08,11.50 28.12,11.91 29.17,12.59 30.21,13.54 31.25,14.75 32.29,16.20 33.33,17.90 34.38,19.82 35.42,21.96 36.46,24.30 37.50,26.82 38.54,29.51 39.58,32.34 40.62,35.30 41.67,38.36 42.71,41.50 43.75,44.71 44.79,47.95 45.83,51.21 46.88,54.45 47.92,57.67 48.96,60.83 50.00,63.92 51.04,66.90 52.08,69.77 53.12,72.49 54.17,75.06 55.21,77.45 56.25,79.64 57.29,81.62 58.33,83.38 59.38,84.90 60.42,86.17 61.46,87.19 62.50,87.94 63.54,88.42 64.58,88.63 65.62,88.56 66.67,88.22 67.71,87.61 68.75,86.73 69.79,85.59 70.83,84.20 71.88,82.56 72.92,80.70 73.96,78.61 75.00,76.32 76.04,73.85 77.08,71.20 78.12,68.41 79.17,65.48 80.21,62.45 81.25,59.32 82.29,56.13 83.33,52.90 84.38,49.64 85.42,46.39 86.46,43.16 87.50,39.98 88.54,36.88 89.58,33.86 90.62,30.96 91.67,28.20 92.71,25.59 93.75,23.16 94.79,20.91 95.83,18.87 96.88,17.06 97.92,15.47 98.96,14.14 100.00,13.05"/>
+    </svg>
+    <p class="p-dry"><b>No boat</b><span>13:14 to 18:31</span></p>
+    <p class="p-bar">1.8 m, the bar</p>
+    <p class="p-sound water">Sound of Oda</p>
+    <div aria-hidden="true">
+      <i class="mark up" data-boat="b0700" style="left:9.38%;top:41.50%"><b>07:00</b></i>
+      <i class="mark up" data-boat="b0830" style="left:18.75%;top:17.90%"><b>08:30</b></i>
+      <i class="mark top is-full" data-boat="b1000" style="left:28.12%;top:11.91%"><b>10:00</b></i>
+      <i class="mark down" data-boat="b1130" style="left:37.50%;top:26.82%"><b>11:30</b></i>
+      <i class="mark down" data-boat="b1230" style="left:43.75%;top:44.71%"><b>12:30</b></i>
+      <i class="mark up" data-boat="b1900" style="left:84.38%;top:49.64%"><b>19:00</b></i>
+      <i class="mark up" data-boat="b2015" style="left:92.19%;top:26.88%"><b>20:15</b></i>
+    </div>
+  </div>
+  <div class="hours" aria-hidden="true"><span style="left:3.12%">06:00</span><span style="left:21.88%">09:00</span><span style="left:40.62%">12:00</span><span style="left:59.38%">15:00</span><span style="left:78.12%">18:00</span><span style="left:96.88%">21:00</span></div>
+  <figcaption hidden id="t-name">Water over the bar today, with the time of each crossing</figcaption>
+  <p hidden id="t-text">High water is 3.9 metres at 09:40. The bar is too shallow for the boat from 13:14 to 18:31. The table below gives the depth at each crossing.</p>
+</figure>
+
+<main>
+  <form id="book" novalidate>
+    <div class="sum" id="sum" tabindex="-1" role="group" aria-labelledby="sum-h" hidden><b id="sum-h">Before we can hold your seats</b><ul></ul></div>
+    <fieldset id="boats" aria-describedby="boat-e">
+      <legend><h2>Choose a crossing</h2></legend>
+      <p class="err" id="boat-e"></p>
+      <table>
+        <caption>Twenty minutes each way. Every boat waits ten minutes at Oda.</caption>
+        <thead><tr><th scope="col">Leaves Brannay</th><th scope="col">Leaves Oda</th><th scope="col">Water over the bar</th><th scope="col">Seats left</th></tr></thead>
+        <tbody>
+            <tr>
+              <th scope="row"><label for="b0700"><input type="radio" name="boat" id="b0700" value="07:00" data-back="07:30" data-seats="4" required><span>07:00</span></label></th>
+              <td>07:30</td>
+              <td>2.6 m</td>
+              <td>4</td>
+            </tr>
+            <tr>
+              <th scope="row"><label for="b0830"><input type="radio" name="boat" id="b0830" value="08:30" data-back="09:00" data-seats="11" required><span>08:30</span></label></th>
+              <td>09:00</td>
+              <td>3.6 m</td>
+              <td>11</td>
+            </tr>
+            <tr class="full">
+              <th scope="row"><label for="b1000"><input type="radio" name="boat" id="b1000" value="10:00" data-back="10:30" data-seats="0" required disabled><span>10:00</span></label></th>
+              <td>10:30</td>
+              <td>3.9 m</td>
+              <td>Full</td>
+            </tr>
+            <tr>
+              <th scope="row"><label for="b1130"><input type="radio" name="boat" id="b1130" value="11:30" data-back="12:00" data-seats="2" required><span>11:30</span></label></th>
+              <td>12:00</td>
+              <td>3.2 m</td>
+              <td>2</td>
+            </tr>
+            <tr>
+              <th scope="row"><label for="b1230"><input type="radio" name="boat" id="b1230" value="12:30" data-back="13:00" data-seats="9" required><span>12:30</span></label></th>
+              <td>13:00</td>
+              <td>2.4 m</td>
+              <td>9</td>
+            </tr>
+            <tr>
+              <th scope="row"><label for="b1900"><input type="radio" name="boat" id="b1900" value="19:00" data-back="19:30" data-seats="12" required><span>19:00</span></label></th>
+              <td>19:30</td>
+              <td>2.2 m</td>
+              <td>12</td>
+            </tr>
+            <tr>
+              <th scope="row"><label for="b2015"><input type="radio" name="boat" id="b2015" value="20:15" data-back="20:45" data-seats="12" required><span>20:15</span></label></th>
+              <td>20:45</td>
+              <td>3.2 m</td>
+              <td>12</td>
+            </tr>
+        </tbody>
+      </table>
+    </fieldset>
+    <div class="who">
+      <h2>Who is coming?</h2>
+      <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required><p class="err" id="name-e"></p></div>
+      <div class="field"><label for="email">Email</label><p class="hint" id="email-h">For your ticket, and for word if the weather stops us.</p><input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-h" required><p class="err" id="email-e"></p></div>
+      <div class="field"><label for="people">Seats</label><p class="hint" id="people-h">Babies on laps need no seat.</p><input class="short" id="people" name="people" inputmode="numeric" autocomplete="off" value="1" aria-describedby="people-h" required><p class="err" id="people-e"></p></div>
+      <p class="pick" id="pick" role="status">No crossing chosen yet.</p>
+      <button type="submit">Hold my seats</button>
+    </div>
+  </form>
+  <section class="held" id="held" tabindex="-1" hidden><h2>Your seats are held.</h2><p id="held-t"></p><p>Pay on board, by card or cash. Be at the slip ten minutes before.</p></section>
+</main>
+
+<footer><p>The Oda boat, Brannay and Oda are invented for this example, and so are the tides. No booking is sent anywhere.</p></footer>
+
+<script>
+  const $ = id => document.getElementById(id), form = $('book'), pick = $('pick');
+  const boat = () => form.querySelector('[name=boat]:checked');
+  const seats = () => /^\d+$/.test($('people').value.trim()) ? +$('people').value : 0;
+  const crossing = b => `${b.value} from Brannay, back from Oda at ${b.dataset.back}`;
+
+  const say = (field, box, words) => {
+    $(box).textContent = words;
+    for (const f of field) {
+      const ids = (f.getAttribute('aria-describedby') || '').split(' ').filter(i => i && i !== box);
+      if (words) { f.setAttribute('aria-invalid', 'true'); ids.push(box); } else f.removeAttribute('aria-invalid');
+      ids.length ? f.setAttribute('aria-describedby', ids.join(' ')) : f.removeAttribute('aria-describedby');
+    }
+    return words;
+  };
+  const checks = {
+    boat: () => say([...form.querySelectorAll('[name=boat]:not(:disabled)')], 'boat-e', boat() ? '' : 'Choose the crossing you want.'),
+    name: () => say([$('name')], 'name-e', $('name').value.trim() ? '' : 'Tell us your name, so we know who to look for.'),
+    email: () => say([$('email')], 'email-e', !$('email').value.trim() ? 'Add an email address for your ticket.' : $('email').validity.typeMismatch ? 'That email address looks incomplete. Check the part after the @.' : ''),
+    people: () => { const b = boat(), left = b ? +b.dataset.seats : 12;
+      return say([$('people')], 'people-e', seats() < 1 ? 'Say how many seats, as a number.' : seats() > left ? `The ${b ? b.value + ' boat has' : 'boat holds'} ${left} seats${b ? ' left' : ''}. Choose fewer${b ? ', or another crossing' : ''}.` : ''); }
+  };
+  const target = k => k === 'boat' ? form.querySelector('[name=boat]:not(:disabled)') : $(k);
+  const refresh = () => {
+    const b = boat(); document.querySelectorAll('.mark').forEach(m => m.classList.toggle('on', !!b && m.dataset.boat === b.id));
+    pick.textContent = b ? `${crossing(b)}. ${seats() || 'No'} seat${seats() === 1 ? '' : 's'}.` : 'No crossing chosen yet.';
+  };
+
+  // A field is checked when the person leaves it, and only once they have typed in it. Then it is checked as they mend it.
+  // While a mouse button or finger is down the check waits, or the new message would push the button out from under the click.
+  let down = false;
+  addEventListener('pointerdown', () => { down = true; }, true);
+  for (const up of ['pointerup', 'pointercancel']) addEventListener(up, () => { down = false; }, true);
+  const later = f => { if (!down) return f(); const go = () => setTimeout(f); addEventListener('pointerup', go, { once: true }); };
+  for (const k of ['name', 'email', 'people']) {
+    $(k).addEventListener('change', () => later(checks[k]));
+    $(k).addEventListener('input', () => { if ($(k).getAttribute('aria-invalid')) checks[k](); refresh(); });
+  }
+  form.addEventListener('change', e => { if (e.target.name === 'boat') { checks.boat(); if (seats()) checks.people(); refresh(); } });
+  document.querySelectorAll('.mark:not(.is-full)').forEach(m => m.addEventListener('click', () => { $(m.dataset.boat).click(); }));
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const send = form.querySelector('button'); if (send.getAttribute('aria-disabled') === 'true') return;
+    const wrong = Object.keys(checks).map(k => [k, checks[k]()]).filter(w => w[1]);
+    $('sum').hidden = !wrong.length;
+    if (wrong.length) {
+      $('sum').querySelector('ul').replaceChildren(...wrong.map(([k, words]) => { const li = document.createElement('li'), a = document.createElement('a'); a.href = '#' + target(k).id; a.textContent = words; a.onclick = ev => { ev.preventDefault(); target(k).focus(); }; li.append(a); return li; }));
+      $('sum').focus(); return;
+    }
+    send.setAttribute('aria-disabled', 'true'); send.textContent = 'Holding your seats…';
+    setTimeout(() => { $('held-t').textContent = `${seats()} on the ${crossing(boat())}. The ticket goes to ${$('email').value.trim()}.`; form.hidden = true; $('held').hidden = false; $('held').focus(); }, 700);
+  });
+  refresh();
+</script>
+</body>
+</html>

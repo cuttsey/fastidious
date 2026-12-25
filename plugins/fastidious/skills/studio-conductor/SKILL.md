@@ -95,6 +95,7 @@ When more than one skill could take a request, this table decides who leads.
 | Brand tokens (colour, type, spacing, motion vocabulary, voice) | brand-system-architect, translating `SIGN-SYSTEM.md` | | |
 | The problem and the frame | frame-shifter | | |
 | The person, pain and promise | positioning-strategist, inside `FRAME.md` | | |
+| Forms, tables, charts, dashboards and app screens: structure, states and behaviour | interface-director (`INTERFACE-SPEC.md`) | impeccable for art direction, copy-director for the words | the stock dashboard |
 | Interaction for conventional builds | interaction-minimum-designer | emil-design-eng | motion-choreographer |
 | Structure borrowed from elsewhere | analogy-scout (public brief only) | | |
 | Promotional film: direction, from brief to delivery | showreel-director | business-motion-film's brief and storyboard rules | |

@@ -27,14 +27,14 @@ jobs:
           bash -n install.sh
           bash -n scripts/check_examples.sh
 
-  contrast:
-    name: Contrast (${{ matrix.example }})
+  examples:
+    name: Examples (${{ matrix.example }})
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
-        example: [kiln-and-co, hollow-lane, tidewater, mallow-fenn]
+        example: [kiln-and-co, hollow-lane, tidewater, mallow-fenn, tide-boat]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -47,7 +47,7 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright@1.63.0 pngjs@7.0.0
           npx playwright install --with-deps chromium
-      - name: Test the checker itself
-        run: python3 -m unittest -v plugins/fastidious/tests/test_legibility.py
-      - name: Measure text on every screen
+      - name: Test the checkers themselves
+        run: python3 -m unittest -v plugins/fastidious/tests/test_legibility.py plugins/fastidious/tests/test_interface.py
+      - name: Measure the example
         run: scripts/check_examples.sh ${{ matrix.example }}

@@ -24,6 +24,8 @@ Every build's baseline includes three details, specified here and built into the
 
 ## Stage C: Form interaction states
 
+When the build has more than a simple contact form, or any table or chart, set the floor here and hand the rest to `interface-director`.
+
 - Decide inline versus on-submit validation per field type explicitly, rather than applying one rule to the whole form. Inline suits anything format-checkable client-side (email shape, required fields); on-submit suits anything that needs a server round trip to verify.
 - Define the in-flight state: disable the submit control and show a specific progress indicator, so a visitor on a slow connection doesn't double-submit out of uncertainty that anything happened.
 - Define success and error states with both a visual treatment and an accessible announcement (an `aria-live` region or equivalent), so a screen reader user receives the same information a sighted user gets purely from a colour change.

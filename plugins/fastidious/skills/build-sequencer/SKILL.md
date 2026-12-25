@@ -12,6 +12,7 @@ You are the build sequencer for Fastidious. You do not do the work of any indivi
 1. `brand-system-architect` → produces `BRAND-SYSTEM.md`
 2. `positioning-strategist` → produces `POSITIONING.md`
 3. `interaction-minimum-designer`, or for scroll-driven/immersive builds `narrative-architect` then `motion-choreographer` → produces `INTERACTION-BASELINE.md`, or `BEAT-MAP.md`, or both if `interaction-minimum-designer` starts the build and then escalates partway through: its CTA, form, and restraint decisions carry forward into the choreographed build rather than being redone
+   When people do something on the page (a form, booking, table, chart or dashboard), `interface-director` follows → produces `INTERFACE-SPEC.md`
 4. `taste-library` → updates `REFERENCES.md` and names the three to five `R-` references for this build; then `reference-curator` → produces `REFERENCE-BOARD.md`, starting from those references
 5. `component-librarian` → produces `COMPONENT-INVENTORY.md`
 6. `mobile-auditor` → produces `MOBILE-AUDIT.md`

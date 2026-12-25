@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Measures text contrast on every screen of the built examples with legibility-check.js.
+# Measures text contrast on every screen of the built examples with legibility-check.js, and uses the product
+# interface example as a person would with interface-check.js. JOBS sets how many checks run at once (2).
 #
 #   npm install --no-save playwright pngjs && npx playwright install chromium
 #   scripts/check_examples.sh                 all examples
@@ -10,9 +11,11 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 CHECK=plugins/fastidious/skills/fastidious/scripts/legibility-check.js
+INTERFACE=plugins/fastidious/skills/interface-director/scripts/interface-check.js
 PORT=${PORT:-8765}
+JOBS=${JOBS:-2}
 names=("$@")
-[ ${#names[@]} -gt 0 ] || names=(kiln-and-co hollow-lane tidewater mallow-fenn)
+[ ${#names[@]} -gt 0 ] || names=(kiln-and-co hollow-lane tidewater mallow-fenn tide-boat)
 
 python3 -m http.server "$PORT" --bind 127.0.0.1 --directory examples >/dev/null 2>&1 &
 server=$!
@@ -23,9 +26,10 @@ kill -0 "$server" 2>/dev/null || { echo "Could not serve the examples on port $P
 
 failed=0
 pids=()
-check() { # path, then options for legibility-check.js; runs in the background until finish
+check() { # path, then options; runs in the background until finish
   local url="http://127.0.0.1:$PORT/$1" log="$logs/${#pids[@]}"; shift
-  { echo "$url $*"; curl -fsS -o /dev/null "$url" && node "$CHECK" "$url" "$@"; } >"$log" 2>&1 &
+  while [ "$(jobs -rp | wc -l)" -gt "$JOBS" ]; do sleep 0.5; done # the server is one of the jobs
+  { echo "$url $*"; curl -fsS -o /dev/null "$url" && node "${TOOL:-$CHECK}" "$url" "$@"; } >"$log" 2>&1 &
   pids+=($!)
 }
 finish() { # waits for this example's checks, prints them in order and records any failure
@@ -52,6 +56,11 @@ for name in "${names[@]}"; do
       check "$page" --widths 390,820 --full
       check "$page" --widths 1110,1440 --full
       check "$page" --widths 390,1440 --heights 900 --setup "$open_menu" ;;
+    tide-boat)
+      sent="document.querySelector('#book button').click()"
+      check tide-boat/index.html --widths 390,820,1110,1440 --full
+      check tide-boat/index.html --widths 390,1440 --heights 900 --full --setup "$sent"
+      TOOL=$INTERFACE check tide-boat/index.html ;;
     *) echo "Unknown example: $name"; exit 2 ;;
   esac
   finish
