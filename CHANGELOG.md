@@ -17,6 +17,8 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 - `parts/scene-stage`: parallax worlds, scroll-scrubbed film, 3D objects and shaders on one canvas and one scroll clock, in any combination, with five shader changes between scenes.
 - `fastidious/scripts/direct.py`: one sentence in, three scene directions out, and a page that already moves with `--start`.
 - `render-engineer/scripts/make_scrub.sh`: encodes film that follows the scroll without stutter, with a sharp upright crop for phones.
+- `examples/kestle-tern`: a sports car website with film, a photographic view of its parts, a colour chooser and a booking form.
+- `render-engineer/scripts/loop_film.py`, `part_masks.py` and `repaint.py`: endless tracking shots, parts of a photograph people can point at, and new paint under the same light.
 - `render-engineer/references/photographed-worlds.md` and `scripts/cut_layers.sh`: turn one generated or real photograph into a world with depth, living water, a film and a 3D object that reflects it.
 - `fastidious/references/stacks.md` and `formats.md`: fitting a build to React, Vue, Svelte, Astro, Angular, site builders and native apps; and decks, banners, social posts, app screens and charts.
 - `fastidious/references/enhance-loop.md`: the loop at the heart of Fastidious. It goes over every hover, click, edge and wait until the page passes a stop test, never for a set number of rounds.

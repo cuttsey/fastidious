@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kestle Tern: a V8, two seats and a gear lever</title>
+<meta name="claude:search" content="A showcase website for an invented sports car, the Kestle Tern. Visitors hold a dial to accelerate a yellow mid-engined coupe along a moorland road, scroll to lift the bodywork away, point at eight parts to see inside, choose from five paint colours and fill in a pretend test-drive form. Photographic, wide italic type, gorse yellow and slate. Car configurator, product landing page, anatomy of a car.">
+<meta name="description" content="The Kestle Tern is a light, mid-engined two-seater with a manual gearbox. Drive it along the coast, look inside it, choose a colour and book a drive.">
+<meta name="theme-color" content="#dfe5e7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b2422'/%3E%3Cpath d='M5 19 27 13' stroke='%23f0b51c' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.3.0/standard-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.3.0/wght.css">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#tern">Skip to the car</a>
+
+<header class="top" id="top">
+  <a class="mark" href="#top" aria-label="Kestle, top of the page">Kestle</a>
+  <nav aria-label="Main">
+    <a href="#tern">The Tern</a><a href="#inside">Inside</a><a href="#colours">Colours</a><a href="#figures">Figures</a>
+  </nav>
+  <a class="btn small" href="#book">Book a drive</a>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="road"><video id="road" muted loop playsinline autoplay preload="auto" poster="media/road.webp" aria-label="A yellow Kestle Tern driving fast along a wet moorland road above the sea"></video></div>
+  <div class="hero-words">
+    <h1 id="h1">Take the road<br>with the bends.</h1>
+    <p>The Kestle Tern. A V8, two seats and a gear lever.</p>
+    <p class="go"><a class="btn" href="#book">Book a drive</a><a class="btn plain" href="#inside">Look inside it</a></p>
+  </div>
+  <div class="throttle">
+    <button type="button" id="throttle" aria-describedby="throttleHelp">
+      <svg viewBox="0 0 160 160" aria-hidden="true"><circle class="rim" cx="80" cy="80" r="78"/><circle class="face" cx="80" cy="80" r="70"/><g id="ticks"></g><g id="needle"><path d="M80 90 78.3 26h3.4z"/><circle cx="80" cy="80" r="7"/></g></svg>
+      <span>Hold to accelerate</span>
+    </button>
+    <button type="button" class="sound" id="sound" aria-pressed="false">Sound <b>off</b></button>
+    <span class="vh" id="throttleHelp">Press and hold, or hold the space bar. The car speeds up until you let go.</span>
+  </div>
+</section>
+
+<section class="intro" id="tern">
+  <h2>Light enough to feel the road. Quick enough to mind your licence.</h2>
+  <p>We started with the drive and worked back to the car. That gave us an engine behind your shoulders, a carbon tub around you and six gears you change yourself. It weighs less than most small hatchbacks, so everything it does happens sooner.</p>
+  <dl class="facts">
+    <div><dt>Weight</dt><dd>1,190<small>kg</small></dd></div>
+    <div><dt>Power</dt><dd>485<small>hp</small></dd></div>
+    <div><dt>0 to 62 mph</dt><dd>3.5<small>seconds</small></dd></div>
+    <div><dt>Gears, all yours</dt><dd>6<small>manual</small></dd></div>
+  </dl>
+</section>
+
+<section class="cabin" aria-labelledby="cabinH">
+  <div class="pin">
+    <video id="cabin" muted playsinline preload="none" poster="media/cabin.jpg" aria-label="The view from inside the car as the driver steers through two bends"></video>
+    <div class="cabin-words">
+      <h2 id="cabinH">Nothing to swipe.</h2>
+      <p class="on">Scroll, and you are driving. One big dial shows the engine speed. The rest of the view is road.</p>
+      <p>The lever moves through an open metal gate. You feel each gear go in, and you hear it.</p>
+      <p>There is no touchscreen. Your phone can stay in your pocket.</p>
+    </div>
+  </div>
+</section>
+
+<section class="inside" id="inside" aria-labelledby="insideH">
+  <div class="pin">
+    <div class="rig" id="rig">
+      <video id="open" muted playsinline preload="none" poster="media/open.jpg" aria-hidden="true"></video>
+      <img id="whole" alt="The Tern with its bodywork removed: carbon tub, tan seats, V8 engine, bronze exhaust, suspension, radiators and wheels" srcset="media/inside-small.webp 2000w, media/inside.webp 3840w" sizes="(max-width:800px) 160vw, 140vw" src="media/inside.webp" loading="lazy">
+      <div class="mist"></div>
+      <div class="lit"><img alt="" srcset="media/inside-small.webp 2000w, media/inside.webp 3840w" sizes="(max-width:800px) 160vw, 140vw" src="media/inside.webp" loading="lazy"></div>
+    </div>
+    <div class="inside-words">
+      <h2 id="insideH">Now see what does the work.</h2>
+      <p id="hint">Keep scrolling and the body lifts away.</p>
+    </div>
+    <article class="part" id="part" aria-live="polite" hidden></article>
+    <div class="parts" id="parts" role="group" aria-label="Parts of the car"></div>
+  </div>
+</section>
+
+<section class="colours" id="colours" aria-labelledby="coloursH">
+  <div class="booth" id="booth"><img class="under" alt="" src="media/car-gorse.webp"><img class="over" id="car" alt="The Tern in Gorse yellow" src="media/car-gorse.webp"></div>
+  <div class="colour-words">
+    <h2 id="coloursH">Five colours from the coast path.</h2>
+    <p class="paint" id="paintName" aria-hidden="true">Gorse</p>
+  </div>
+  <fieldset class="swatches" id="swatches"><legend class="vh">Paint colour</legend></fieldset>
+  <p class="paint-note" id="paintNote" aria-live="polite"></p>
+</section>
+
+<section class="figures" id="figures" aria-labelledby="figuresH">
+  <h2 id="figuresH">The figures, all in one place.</h2>
+  <div class="tables">
+    <table><caption>Engine and gearbox</caption><tbody>
+      <tr><th scope="row">Engine</th><td>4.0-litre V8, no turbos</td></tr>
+      <tr><th scope="row">Power</th><td>485 hp at 8,200 rpm</td></tr>
+      <tr><th scope="row">Engine speed limit</th><td>8,600 rpm</td></tr>
+      <tr><th scope="row">Gearbox</th><td>Six-speed manual</td></tr>
+      <tr><th scope="row">Top speed</th><td>189 mph</td></tr>
+    </tbody></table>
+    <table><caption>Body and size</caption><tbody>
+      <tr><th scope="row">Weight, ready to drive</th><td>1,190 kg</td></tr>
+      <tr><th scope="row">Structure</th><td>Carbon tub, aluminium frames</td></tr>
+      <tr><th scope="row">Length</th><td>4,310 mm</td></tr>
+      <tr><th scope="row">Height</th><td>1,140 mm</td></tr>
+      <tr><th scope="row">Luggage</th><td>Two soft bags, up front</td></tr>
+    </tbody></table>
+    <table><caption>Living with it</caption><tbody>
+      <tr><th scope="row">Price</th><td>From £148,000</td></tr>
+      <tr><th scope="row">Fuel use</th><td>24 mpg, driven gently</td></tr>
+      <tr><th scope="row">Service</th><td>Once a year or 9,000 miles</td></tr>
+      <tr><th scope="row">Warranty</th><td>Four years</td></tr>
+      <tr><th scope="row">Built</th><td>Four cars a week</td></tr>
+    </tbody></table>
+  </div>
+</section>
+
+<section class="harbour" aria-labelledby="harbourH">
+  <picture><source media="(max-width:800px)" srcset="media/harbour-small.webp"><img src="media/harbour.webp" alt="A yellow Tern parked on a wet granite quay at dusk, its red light line reflected in the stones" loading="lazy"></picture>
+  <div>
+    <h2 id="harbourH">Leave from the quay.<br>Come back late.</h2>
+    <p>Every drive starts at Polwidden Quay, with a Kestle driver beside you for the first ten minutes. After that, they are happy to say nothing.</p>
+    <a class="btn" href="#book">Choose a day</a>
+  </div>
+</section>
+
+<section class="book" id="book" aria-labelledby="bookH">
+  <div class="yours">
+    <h2 id="bookH">Book a drive.</h2>
+    <p>It is free, and nobody will ring you the next morning.</p>
+    <figure><img id="yours" src="media/car-gorse-small.webp" alt="" loading="lazy"><figcaption>We will bring the one in <b id="yoursName">Gorse</b>. <a href="#colours">Change colour</a></figcaption></figure>
+  </div>
+  <form id="form" novalidate>
+    <fieldset class="routes"><legend>Which road?</legend>
+      <label><input type="radio" name="route" value="coast road" checked><span><b>The coast road</b>40 minutes. Cliffs, sheep, second and third gear.</span></label>
+      <label><input type="radio" name="route" value="moor loop"><span><b>The moor loop</b>90 minutes. Long views, long bends, all six gears.</span></label>
+    </fieldset>
+    <fieldset class="days"><legend>Which day?</legend><div id="days"></div></fieldset>
+    <p class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required aria-describedby="nameE"><span class="err" id="nameE"></span></p>
+    <p class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="emailE"><span class="err" id="emailE"></span></p>
+    <p class="field check"><label><input type="checkbox" id="licence" required aria-describedby="licenceE"><span>I have held a full driving licence for at least two years</span></label><span class="err" id="licenceE"></span></p>
+    <button class="btn" type="submit">Ask for this drive</button>
+  </form>
+  <div class="done" id="done" tabindex="-1" hidden></div>
+</section>
+</main>
+
+<footer>
+  <p class="bigmark" aria-hidden="true">Kestle</p>
+  <div><p>Kestle, the Tern and Polwidden Quay are invented. The site was made with <a href="https://github.com/cuttsey/fastidious">Fastidious</a> to show what it can build. The pictures and films were generated, and nothing here is for sale.</p>
+  <nav aria-label="Footer"><a href="#tern">The Tern</a><a href="#inside">Inside</a><a href="#colours">Colours</a><a href="#figures">Figures</a><a href="#book">Book a drive</a></nav></div>
+</footer>
+<script src="site.js" defer></script>
+</body>
+</html>

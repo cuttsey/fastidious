@@ -209,6 +209,7 @@ Every example is invented. None is a real business, and nothing in them is for s
 | [Hollow Lane](examples/hollow-lane) | An invented cider maker, built end to end to prove the copy director, the world bible and the scroll film together. Its imagery is a miniature orchard rendered in code with Blender, and its page plays the world as a film while keeping native scrolling, posters and copy in the HTML, and a still version for reduced motion |
 | [Tidewater](examples/parts-showcase-tidewater) and [Mallow Fenn](examples/parts-showcase-mallow-fenn) | Two whole sites built from the parts library as composition tests, each under its own sign system |
 | [The Oda boat](examples/tide-boat) | A working product screen: a form, a table and a chart for a ferry that crosses only when the tide allows, with the tide curve as the timetable |
+| [Kestle Tern](examples/kestle-tern) | A website for an invented sports car. It drives while you hold the throttle, its bodywork lifts away as you scroll, eight parts open up when you point at them, and one photograph gives five paint colours. Its pictures and films are AI-generated |
 | [Somewhere, a light](plugins/fastidious/parts/scene-stage/example.html) | One generated photograph turned into a world: a cliff cut into parallax layers, a glass lens in 3D that bends and reflects it, and a wave film that follows the scroll. To see it, run the server below with `--directory plugins/fastidious/parts/scene-stage` and open `/example.html` |
 
 <p>

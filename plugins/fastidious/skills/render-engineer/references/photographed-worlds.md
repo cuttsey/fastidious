@@ -39,7 +39,21 @@ Pass the same photograph to `object({ around })`, so metal and glass reflect the
 
 Make a still that matches the master's light and colours, and animate it: one unbroken slow shot, camera moving forward, no cuts. Ask for 1080p without sound. Generated clips drift in colour, so compare the first and last frames and grade the difference out. Encode with `make_scrub.sh`, giving the subject's position so phones get a sharp upright crop.
 
-## 6. Colour of the page
+## 6. Products: film, inside view and colours
+
+`examples/kestle-tern` in the Fastidious repository shows all of these on one website.
+
+1. **One design picture first.** Generate the product alone, whole, on a plain ground. Every later picture is an edit of it, so the product stays the same.
+2. **A shot that never ends.** For a car, runner or boat, make a tracking still, then a film with that still as both first and last frame. The subject holds its place while the world moves. The ends stiffen, so cut them off with `scripts/loop_film.py`. Tie `playbackRate` to something people can hold.
+3. **Opening it up.** Ask for the same picture with the covers removed, "same place, size and camera, a real finished machine". Then make a film from the closed picture to the open one, and tie it to the scroll. Finish on the still, at full size.
+4. **A parts map from the photograph.** Ask for a flat colour map of the open picture, one named colour a part, and run `scripts/part_masks.py`. Each part can then be pointed at, lit on its own outline and zoomed into. Give the same parts as a row of buttons, for keyboards and thumbs. Write about what the part does for the person, with two or three facts. Lines, grids and labels turn a website into a blueprint: leave them out.
+5. **Every colour from one photograph.** `scripts/repaint.py` keeps the real reflections and costs nothing. Carry the choice through to the form and the footer.
+
+Fetch a scrubbed film whole (`fetch`, then an object URL). Some servers do not allow jumping about in a file, and the film then stands still.
+
+As a guide, the car site took nine pictures and three films at 2560 pixels, for about US$3.
+
+## 7. Colour of the page
 
 Take the text, ground and controls from the picture too: the darkest natural tone for words, one flower or signal colour for the single loud moment. Check words against the picture behind them at both widths.
 
