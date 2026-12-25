@@ -115,6 +115,17 @@ def blind(run):
     print(f"{len(rows)} pairs to judge in {shots / 'votes.csv'}. Show judges the blind folder only.")
 
 
+def bundle_fonts(page):
+    """Copies fonts served from jsDelivr's GitHub mirror beside the page: a published voting page may not load them."""
+    for f in [p for p in page.rglob("*") if p.suffix in (".html", ".css")]:
+        text = f.read_text(encoding="utf-8")
+        for url in set(re.findall(r"https://cdn\.jsdelivr\.net/gh/[^\s\"')]+\.woff2", text)):
+            name = url.rsplit("/", 1)[1]
+            subprocess.run(["curl", "-sfL", "-o", str(f.parent / name), url], check=True)
+            text = text.replace(url, name)
+        f.write_text(text, encoding="utf-8")
+
+
 def ballot(run):
     key, out = json.loads((run / "key.json").read_text(encoding="utf-8")), run / "ballot"
     with open(run / "blind" / "votes.csv", newline="", encoding="utf-8") as f:
@@ -126,6 +137,7 @@ def ballot(run):
         briefs[brief] = (f"brief-{n}", {"name": title, "text": body})
         for letter, entry in key[brief].items():
             shutil.copytree(pages[brief][entry].parent, out / f"brief-{n}" / letter, ignore=shutil.ignore_patterns("cost.json"))
+            bundle_fonts(out / f"brief-{n}" / letter)
             for size in ("phone", "desktop"):
                 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(run / "blind" / brief / f"{letter}-{size}.png"), "-vf", "scale='min(1100,iw)':-1",
                                 "-q:v", "3", str(out / f"brief-{n}" / f"{letter}-{size}.jpg")], check=True)
