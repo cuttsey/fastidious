@@ -19,6 +19,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 - `render-engineer/scripts/make_scrub.sh`: encodes film that follows the scroll without stutter, with a sharp upright crop for phones.
 - `colour-director/scripts/picture.py`: the page and its pictures share one set of colours. It reads a palette from a picture, regrades a picture or film into a palette, and checks that the two agree.
 - `fastidious/scripts/catalogue.py` and its page: one sentence finds three mixes of 62 styles, 45 Coolors palettes and 54 open type pairings. The page picks one of 23 photographs to suit the sentence and draws each mix on it, full screen; each style remakes the photograph (ink, thread, stained glass, cut paper, chrome). The palette can lead or the picture can, including a picture of your own.
+- `examples/jjan`: a soda website with a live 3D can, a cast of five characters, a song the visitor mixes and a six-pack to build.
 - `examples/kestle-tern`: a sports car website with film, a photographic view of its parts, a colour chooser and a booking form.
 - `render-engineer/scripts/loop_film.py`, `part_masks.py` and `repaint.py`: endless tracking shots, parts of a photograph people can point at, and new paint under the same light.
 - `render-engineer/references/photographed-worlds.md` and `scripts/cut_layers.sh`: turn one generated or real photograph into a world with depth, living water, a film and a 3D object that reflects it.
@@ -46,6 +47,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 - `examples/kiln-and-co`: with reduced motion, the 3D scene was redrawn on every frame though nothing moved. It is now drawn only when the scroll, window or theme changes, which looks the same and frees slower devices.
 - `examples/kiln-and-co`: in upright windows, such as a portrait tablet, the hero uses the phone layout, so the copy and buttons no longer cover the teacher's face. The sound button keeps its name for screen readers when its label is hidden.
 - `examples/parts-showcase-mallow-fenn` and `examples/parts-showcase-tidewater`: small numbers, hero copy, the header, Tidewater's conditions board and its focused menu links now meet WCAG 2.2 AA contrast. Mallow Fenn's header no longer uses a difference blend, which hid its Menu button over mid-tones.
+- `legibility-check.js`: text passing under one piece of a fixed bar with click-through gaps is no longer reported; text in the gaps still is.
 - `legibility-check.js` measures a failing screen a second time once it has settled, so a fade in progress is not reported, and skips text clipped away for screen readers only.
 - `legibility-check.js` skipped text in a partly transparent colour, so a faded link or caption over a picture was never measured. It now mixes the colour with its real backdrop and measures the result. Pages that passed before may now fail.
 - `accessibility-performance-auditor`: its copy of `legibility-check.js` had fallen behind, without `--motion` and with an old fault that passed text over full-screen backdrops. It matches the script again, and a test keeps the two identical.

@@ -15,7 +15,7 @@ INTERFACE=plugins/fastidious/skills/interface-director/scripts/interface-check.j
 PORT=${PORT:-8765}
 JOBS=${JOBS:-2}
 names=("$@")
-[ ${#names[@]} -gt 0 ] || names=(kiln-and-co hollow-lane tidewater mallow-fenn tide-boat kestle-tern)
+[ ${#names[@]} -gt 0 ] || names=(kiln-and-co hollow-lane tidewater mallow-fenn tide-boat kestle-tern jjan)
 
 python3 -m http.server "$PORT" --bind 127.0.0.1 --directory examples >/dev/null 2>&1 &
 server=$!
@@ -65,6 +65,10 @@ for name in "${names[@]}"; do
       check kestle-tern/site/index.html --widths 390,820
       check kestle-tern/site/index.html --widths 1110,1440
       TOOL=$INTERFACE check kestle-tern/site/index.html ;;
+    jjan)
+      check jjan/site/index.html --full --widths 390,820
+      check jjan/site/index.html --full --widths 1110,1440
+      TOOL=$INTERFACE check jjan/site/index.html ;;
     *) echo "Unknown example: $name"; exit 2 ;;
   esac
   finish

@@ -40,7 +40,9 @@ function ratio(a, b) { return (Math.max(a, b) + .05) / (Math.min(a, b) + .05); }
 async function runs(page) {
   return page.evaluate(() => {
     const out = [], vw = innerWidth, vh = innerHeight;
-    const bars = [...document.querySelectorAll('body *')].filter(e => { const p = getComputedStyle(e).position; return (p === 'fixed' || p === 'sticky') && e.offsetWidth; }).map(e => ({ el: e, r: e.getBoundingClientRect() }));
+    const bars = [...document.querySelectorAll('body *')].filter(e => { const p = getComputedStyle(e).position; return (p === 'fixed' || p === 'sticky') && e.offsetWidth; })
+      // A bar that lets clicks through its gaps covers text only where its own pieces are, so test those one by one.
+      .flatMap(e => getComputedStyle(e).pointerEvents === 'none' && e.childElementCount ? [...e.children] : [e]).map(e => ({ el: e, r: e.getBoundingClientRect() }));
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => n.textContent.trim() ? 1 : 2 });
     let n;
     while ((n = w.nextNode())) {
