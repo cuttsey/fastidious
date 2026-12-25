@@ -14,6 +14,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 - `examples/tide-boat`: a booking screen for an invented ferry, with the tide curve as its timetable.
 - `scripts/check_examples.sh`, and a CI job that runs it: every example's text contrast is measured on every screen, in both Kiln & Co. themes and with the showcases' menus open.
 - `fastidious/references/build-card.md`: the full route for one page or one screen on one card, with named triggers for opening a specialist skill. The first practice run showed each build reading 270,000 to 370,000 characters of instructions before designing. With the card, three builds used 44% fewer new tokens (`benchmark/results/practice-2.md`).
+- `fastidious/references/the-standard.md`: nine points every page that sells or shows something should meet without being asked, taken from `examples/jjan`.
 - `parts/scene-stage`: parallax worlds, scroll-scrubbed film, 3D objects and shaders on one canvas and one scroll clock, in any combination, with five shader changes between scenes.
 - `fastidious/scripts/direct.py`: one sentence in, three scene directions out, and a page that already moves with `--start`.
 - `render-engineer/scripts/make_scrub.sh`: encodes film that follows the scroll without stutter, with a sharp upright crop for phones.
