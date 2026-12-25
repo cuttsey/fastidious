@@ -193,7 +193,7 @@ h1,.h1like{margin:0 0 28px;font-weight:400;font-size:clamp(46px,6.8vw,104px);lin
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--centre),transform 1.2s var(--centre)}
 .js .rv.in{opacity:1;transform:none}
 @media(max-width:860px){.tamsin{grid-template-columns:1fr}.team{grid-template-columns:1fr}.pots{grid-template-columns:repeat(2,1fr)}.classes{grid-template-columns:1fr}}
-@media(max-width:560px){.pots{grid-template-columns:1fr}.sound .label{display:none}.sound{padding:0 12px}.brand{font-size:19px}.brand .mark{width:30px;height:30px}.ph-eyebrow{font-size:12px;letter-spacing:.1em}}
+@media(max-width:560px){.pots{grid-template-columns:1fr}.sound .label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.sound{padding:0 12px}.brand{font-size:19px}.brand .mark{width:30px;height:30px}.ph-eyebrow{font-size:12px;letter-spacing:.1em}}
 @media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
 .visit{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px 64px;border-top:1px solid var(--line);padding-top:48px}
 .visit h3{margin:0 0 10px;font-weight:500;font-size:17px;color:var(--mute)}
@@ -232,6 +232,10 @@ body.on-ft .site-header .btn{background:#E8C75A;color:#14161C}
   .step .fact{max-width:31vw}
 }
 @media (min-width:761px) and (max-width:1100px){
+  .brand,.site-header .btn{white-space:nowrap}
+  .brand{flex:none}
+  .nav{gap:clamp(12px,1.9vw,20px)}
+  .sound .label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .hero-copy,.step-copy{background:var(--panel);border-radius:3px;padding:26px 24px 28px}
 }
 @media (max-width:760px){
@@ -291,7 +295,8 @@ img.ph-lyr{pointer-events:none;object-fit:fill}
 .ph-hint::before{content:"";width:26px;height:1px;background:currentColor}
 .ph-veil{position:absolute;inset:0;z-index:6;background:var(--ground);opacity:0;pointer-events:none}
 .ph.no-pin{height:auto}.ph.no-pin .ph-cine{position:relative}
-@media(max-width:760px){
+/* Phones, and any upright window: the scene frames her in the centre, so copy goes above and actions below */
+@media(max-width:760px),(max-aspect-ratio:9/10){
   .ph{height:230svh}
   .ph-copy{color:#F7F3EA}
   .ph-copy::before{inset:0;background:linear-gradient(180deg,transparent 62%,rgba(20,22,28,.6))}
@@ -303,6 +308,11 @@ img.ph-lyr{pointer-events:none;object-fit:fill}
   .ph-ctas .btn--line{color:#F7F3EA;box-shadow:inset 0 0 0 1px rgba(247,243,234,.6)}
   .ph-hint,.ph-ctas::before{display:none}
   body.on-ph .site-header{background:none;--bone:#F7F3EA;--mute:#E4DDD0;--line:rgba(247,243,234,.4)}
+}
+@media(min-width:761px) and (max-aspect-ratio:9/10){
+  .ph-t1 h1{font-size:min(5.8vw,60px)}
+  .ph-t1::before{background:rgba(30,22,12,.66)}
+  .ph-t1 .voice{font-size:20px;max-width:32em}
 }
 body.on-ph .site-header{background:none;--bone:#F4EFE6;--mute:#E4DDD0;--line:rgba(244,239,230,.4)}
 }

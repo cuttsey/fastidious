@@ -20,6 +20,9 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 ### Fixed
 
 - `examples/kiln-and-co`: text over pictures now meets WCAG 2.2 AA contrast. The hero's shade belongs to the copy and follows it at every size, the header is solid behind its own links as the page scrolls, photo captions sit on a deeper shade, and the throwing steps keep their words off the wheel. The preview and brand book hero shots are retaken.
+- `examples/kiln-and-co`: in upright windows, such as a portrait tablet, the hero uses the phone layout, so the copy and buttons no longer cover the teacher's face. The sound button keeps its name for screen readers when its label is hidden.
+- `legibility-check.js` skipped text in a partly transparent colour, so a faded link or caption over a picture was never measured. It now mixes the colour with its real backdrop and measures the result. Pages that passed before may now fail.
+- `accessibility-performance-auditor`: its copy of `legibility-check.js` had fallen behind, without `--motion` and with an old fault that passed text over full-screen backdrops. It matches the script again, and a test keeps the two identical.
 
 ## Fastidious 1.8.0: 2026-12-03
 
