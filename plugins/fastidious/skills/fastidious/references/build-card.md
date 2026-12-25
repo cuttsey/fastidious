@@ -39,7 +39,7 @@ The strongest device is usually the subject's own thing doing the page's real jo
 
 ## 2. Decide the look from the subject
 
-**Search before you choose.** `python3 fastidious/scripts/catalogue.py "<the job in a sentence>"` offers three mixes of style, palette and type pairing: a close fit, another road and a surprise. Each names one thing to build. `--kind palettes` searches one shelf, `--use a/b/c` prints the CSS, and `--page <folder>` makes a page the person can browse and choose from. Take the subject's real colours over any palette when you can see them. The rules below still judge the result.
+**Search before you choose.** `python3 fastidious/scripts/catalogue.py "<the job in a sentence>"` offers three mixes of style, palette and type pairing: a close fit, another road and a surprise. Each names one thing to build. `--use a/b/c` prints its CSS, and `--page <folder>` makes a page the person can choose from. The subject's real colours beat any palette, and the rules below still apply.
 
 **Avoid the model's own house style.** Hard, never: glowing orbs, frosted glass, gradient headline text, one fancy italic or coloured word in a headline, emoji as icons, a centred hero with a pill button, the same rounded shadowed card for everything, dashboards of nested outlines, invented proof. Only with a written reason: cream grounds, terracotta, framework purple, near-black with one neon accent, tracked-out capitals over sections, mono for labels, pill shapes, coloured side borders, marquees, live dots, icons in tinted tiles, "01 / 02".
 
@@ -47,15 +47,12 @@ The strongest device is usually the subject's own thing doing the page's real jo
 
 **Type.** One display face whose history fits the subject and one plain companion; a third only for a real job. Load only from the catalogue's pairings or this list (OFL, all on jsDelivr as `https://cdn.jsdelivr.net/npm/<package>@5.3.0/<file>.css`):
 
-| Face | Package and file | Good for |
-| --- | --- | --- |
-| Archivo Variable (width 62 to 125) | `@fontsource-variable/archivo/standard` | Signs, tools, sport, big condensed or wide display |
-| Hanken Grotesk Variable | `@fontsource-variable/hanken-grotesk/wght` | Plain body and controls |
-| Bagnard, Bagnard Sans | `@fontsource/bagnard/400`, `@fontsource/bagnard-sans/400` | Craft, history, inscription |
-| Aleo, Bitter Variable | `@fontsource-variable/aleo/wght`, `@fontsource-variable/bitter/wght` | Sturdy slab warmth, newsprint, trade |
-| Trispace Variable (width 75 to 125) | `@fontsource-variable/trispace/standard` | Instruments, labels, figures |
-| Spectral, Libertinus Serif | `@fontsource/spectral/400`, `@fontsource/libertinus-serif/400` | Long reading, scholarship |
-| Oranienbaum, Norwester, Poetsen One | `@fontsource/oranienbaum/400`, `@fontsource/norwester/400`, `@fontsource/poetsen-one/400` | High-contrast poster, railway sign, cheerful shop |
+| Not in the catalogue | Package and file |
+| --- | --- |
+| Bagnard, Bagnard Sans: craft, inscription | `@fontsource/bagnard/400`, `@fontsource/bagnard-sans/400` |
+| Aleo, Bitter: slab warmth, trade | `@fontsource-variable/aleo/wght`, `@fontsource-variable/bitter/wght` |
+| Spectral, Libertinus Serif: long reading | `@fontsource/spectral/400`, `@fontsource/libertinus-serif/400` |
+| Oranienbaum, Norwester: poster, railway sign | `@fontsource/oranienbaum/400`, `@fontsource/norwester/400` |
 
 The version goes after the package name: `.../npm/@fontsource/bagnard@5.3.0/400.css`. More faces are in `font-registry`. Never a system face, never two display faces arguing. `font-synthesis: none`. Body at least 16px, 45 to 75 characters a line, `tabular-nums` for figures people compare. Use one unforgettable event in type, and break display lines by hand.
 
