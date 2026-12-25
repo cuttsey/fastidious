@@ -1,0 +1,60 @@
+"""Checks on legibility-check.js: one source, and it measures the text a visitor sees at rest."""
+import pathlib
+import re
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+SKILLS = pathlib.Path(__file__).resolve().parent.parent / "skills"
+SCRIPT = SKILLS / "fastidious" / "scripts" / "legibility-check.js"
+AUDITOR = SKILLS / "accessibility-performance-auditor" / "SKILL.md"
+NODE = shutil.which("node")
+
+
+def has_browser():
+    if not NODE:
+        return False
+    probe = "require('pngjs');require('fs').accessSync(require('playwright').chromium.executablePath())"
+    return subprocess.run([NODE, "-e", probe], cwd=SCRIPT.parent, capture_output=True).returncode == 0
+
+
+class OneSource(unittest.TestCase):
+    def test_auditor_copy_matches_the_script(self):
+        block = re.search(r"```js\n(.*?)\n```", AUDITOR.read_text(encoding="utf-8"), re.S).group(1)
+        self.assertEqual(block, SCRIPT.read_text(encoding="utf-8").rstrip("\n"))
+
+
+@unittest.skipUnless(has_browser(), "needs node, playwright with Chromium, and pngjs")
+class Measuring(unittest.TestCase):
+    def check(self, colour, ground, extra=""):
+        page = f'<!doctype html><body style="background:{ground}"><p style="font:20px sans-serif;color:{colour}">Pick up the jug, or say hello</p>{extra}'
+        with tempfile.TemporaryDirectory() as d:
+            f = pathlib.Path(d, "page.html")
+            f.write_text(page, encoding="utf-8")
+            return subprocess.run([NODE, str(SCRIPT), f.as_uri(), "--widths", "600", "--heights", "400"],
+                                  capture_output=True, text=True, timeout=60)
+
+    def test_faint_translucent_text_fails(self):
+        out = self.check("rgba(0,0,0,.4)", "#fff")
+        self.assertEqual(out.returncode, 1, out.stdout + out.stderr)
+        self.assertIn("2.8", out.stdout)  # black at 40% on white is #999, 2.85:1
+
+    def test_strong_translucent_text_passes(self):
+        out = self.check("rgba(0,0,0,.8)", "#fff")
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+
+    def test_screen_reader_only_text_is_skipped(self):
+        hidden = ('<div style="position:absolute;top:20px;left:8px;width:1px;height:1px;overflow:hidden;white-space:nowrap">'
+                  '<span style="font:20px sans-serif;color:#fff">Pick up the jug, or say hello</span></div>')
+        out = self.check("#000", "#fff", hidden)
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+
+    def test_a_passing_fade_is_measured_at_rest(self):
+        fade = "<style>@keyframes f{from{color:#eee}to{color:#000}}p{animation:f 2s steps(1,end) both}</style>"
+        out = self.check("#000", "#fff", fade)
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

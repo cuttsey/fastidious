@@ -1,6 +1,6 @@
 ---
 name: reference-curator
-description: Use after positioning-strategist and before component or layout generation begins, whenever a build needs visual direction beyond what the brand system alone specifies. Sources concrete, annotated design references from an 85-source registry spanning seven categories (product UI/UX, web design, design communities, branding, typography, motion and interaction, specialist collections), plus a 235-entry catalogue of real production design systems, rather than relying on adjectives, so the build model has something specific to check its output against. Produces REFERENCE-BOARD.md.
+description: Use after positioning-strategist and before component or layout generation begins, whenever a build needs visual direction beyond what the brand system alone specifies. Sources concrete, annotated design references from a 116-source registry spanning seven categories (product UI/UX, web design, design communities, branding, typography, motion and interaction, specialist collections), plus a 235-entry catalogue of real production design systems, rather than relying on adjectives, so the build model has something specific to check its output against. Produces REFERENCE-BOARD.md.
 tools: WebFetch, WebSearch, Read, Write, Grep
 model: sonnet
 ---
@@ -15,7 +15,7 @@ Every source and system carries a permanent `fastidious_id`: `L-005` to `L-114` 
 
 ## Stage A: The source registry
 
-This skill ships with `source-registry.json`, 85 sources across seven categories: product UI/UX, web design, design communities, branding, typography, motion and interaction, and specialist collections. Every source carries `priority`, `authority`, `freshness`, and `production_relevance` scores, plus a precomputed `weighted_score` using the registry's own formula (authority 0.25, freshness 0.2, production relevance 0.3, priority 0.25; freshness converted from its qualitative label via low=2, medium=5, high=8, very_high=10). The file also carries a `pattern_taxonomy`, a fixed list of pattern names (hero, cta, dashboards, dark_mode, 3d, and so on): use this as the controlled vocabulary for naming what's needed and what's borrowed, rather than inventing fresh phrasing each time.
+This skill ships with `source-registry.json`, 116 sources across seven categories: product UI/UX, web design, design communities, branding, typography, motion and interaction, and specialist collections. Every source carries `priority`, `authority`, `freshness`, and `production_relevance` scores, plus a precomputed `weighted_score` using the registry's own formula (authority 0.25, freshness 0.2, production relevance 0.3, priority 0.25; freshness converted from its qualitative label via low=2, medium=5, high=8, very_high=10). The file also carries a `pattern_taxonomy`, a fixed list of pattern names (hero, cta, dashboards, dark_mode, 3d, and so on): use this as the controlled vocabulary for naming what's needed and what's borrowed, rather than inventing fresh phrasing each time.
 
 Three sources (21st.dev, Godly, Motionsites.ai) were added after the original registry; they're marked `"provenance": "added_after_original_registry"` in the file, with scores estimated to fit the same schema rather than measured the same way as the other 82. Treat their scores as a reasonable starting estimate, not the same grade of data as the rest of the registry.
 

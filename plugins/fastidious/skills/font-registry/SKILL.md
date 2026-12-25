@@ -54,6 +54,10 @@ Three open fonts are not on Fontsource; write an `@font-face` that points at the
 
 Width axes, for type that changes shape (`text-emphasis/axis-ramp`): Archivo, Trispace, Junicode.
 
+## Faces in the pairing catalogue
+
+The 54 pairings in `fastidious/references/catalogue.json` are part of this registry. Every face in them is under the SIL Open Font Licence or Apache 2.0, read from its Fontsource package, and loads from jsDelivr at a pinned version. Search them with `python3 fastidious/scripts/catalogue.py "<voice or subject>" --kind pairings`. The rules above still apply.
+
 ## Fontshare fonts (load through the Fontshare API only)
 
 Satoshi, Clash Display, Cabinet Grotesk, Chillax and Ranade. Licence: the ITF Free Font License (version 2.0), or the OFL for some fonts; check the font page. Commercial use and the API are allowed. Redistribution, giving files to contractors, subsetting and format conversion are not. So load them only by linking the API, for example:

@@ -8,6 +8,24 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 - `assets/fastidious-intro.mp4`: an 87-second silent tour with captions, and its poster frame. It covers what Fastidious is, the problem it solves, why it starts from great taste, what it works with, examples of output, the prompt builder, sources, where to get it and how to start.
 - `examples/kiln-and-co`: an invented pottery school, as a one-page site and a fifteen-section brand book (version 2.0). Its people and pictures are AI-generated through the Higgsfield connector, and the example says so.
+- `interface-director`: a skill for screens people do something with. It settles the task, the worst-case data and every state, chooses between a form, a table and a chart, and carries the brand into the working parts. Its `interface-check.js` uses the rendered page with a keyboard, an empty form, a hurried click and a 320-pixel window, and checks fields, tables, tap targets and chart colours.
+- The quick route, `/fastidious quick ...`: one set of questions, three directions, one checked first version. The gates still run, and the full route can take it up later.
+- `benchmark`: a blind test of Fastidious against other design skills and against plain Claude, with six briefs, pinned entries and rules for what may be claimed. It has a voting page for judges. One practice run is complete, which supports no claims.
+- `examples/tide-boat`: a booking screen for an invented ferry, with the tide curve as its timetable.
+- `scripts/check_examples.sh`, and a CI job that runs it: every example's text contrast is measured on every screen, in both Kiln & Co. themes and with the showcases' menus open.
+- `fastidious/references/build-card.md`: the full route for one page or one screen on one card, with named triggers for opening a specialist skill. The first practice run showed each build reading 270,000 to 370,000 characters of instructions before designing. With the card, three builds used 44% fewer new tokens (`benchmark/results/practice-2.md`).
+- `parts/scene-stage`: parallax worlds, scroll-scrubbed film, 3D objects and shaders on one canvas and one scroll clock, in any combination, with five shader changes between scenes.
+- `fastidious/scripts/direct.py`: one sentence in, three scene directions out, and a page that already moves with `--start`.
+- `render-engineer/scripts/make_scrub.sh`: encodes film that follows the scroll without stutter, with a sharp upright crop for phones.
+- `colour-director/scripts/picture.py`: the page and its pictures share one set of colours. It reads a palette from a picture, regrades a picture or film into a palette, and checks that the two agree.
+- `fastidious/scripts/catalogue.py` and its page: one sentence finds three mixes of 62 styles, 45 Coolors palettes and 54 open type pairings. The page picks one of 23 photographs to suit the sentence and draws each mix on it, full screen; each style remakes the photograph (ink, thread, stained glass, cut paper, chrome). The palette can lead or the picture can, including a picture of your own.
+- `examples/kestle-tern`: a sports car website with film, a photographic view of its parts, a colour chooser and a booking form.
+- `render-engineer/scripts/loop_film.py`, `part_masks.py` and `repaint.py`: endless tracking shots, parts of a photograph people can point at, and new paint under the same light.
+- `render-engineer/references/photographed-worlds.md` and `scripts/cut_layers.sh`: turn one generated or real photograph into a world with depth, living water, a film and a 3D object that reflects it.
+- `fastidious/references/stacks.md` and `formats.md`: fitting a build to React, Vue, Svelte, Astro, Angular, site builders and native apps; and decks, banners, social posts, app screens and charts.
+- `fastidious/references/enhance-loop.md`: the loop at the heart of Fastidious. It goes over every hover, click, edge and wait until the page passes a stop test, never for a set number of rounds.
+- `fastidious/scripts/filmstrip.js`: photographs every control as it is hovered, pressed, dragged and released, and names those where nothing happens.
+- `fastidious/scripts/gates.py`: serves a site, runs every automatic gate at once, saves pictures and prints only what needs a decision.
 
 ### Removed
 
@@ -15,7 +33,22 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ### Changed
 
+- `render-engineer` starts from the richest scene the subject deserves. It no longer begins by asking whether it is needed.
+- `detail-craft`: its recipes and immersive tier are now separate reference files, which nearly halves what a build reads.
+- `interface-check.js` checks its widths side by side and takes about half the time.
 - README: a tour section, and an Examples section that gathers Kiln & Co., Hollow Lane and the two parts showcases.
+
+### Fixed
+
+- `interface-check.js` now fails a control whose spoken name leaves out the words it shows (WCAG 2.5.3). The benchmark's first practice run found nine such controls that it had missed.
+- The number of reference sources was given as 85, 97 and 110 in different places. It is 116, and `validate.py` now checks it.
+- `examples/kiln-and-co`: text over pictures now meets WCAG 2.2 AA contrast. The hero's shade belongs to the copy and follows it at every size, the header is solid behind its own links as the page scrolls, photo captions sit on a deeper shade, and the throwing steps keep their words off the wheel. The preview and brand book hero shots are retaken.
+- `examples/kiln-and-co`: with reduced motion, the 3D scene was redrawn on every frame though nothing moved. It is now drawn only when the scroll, window or theme changes, which looks the same and frees slower devices.
+- `examples/kiln-and-co`: in upright windows, such as a portrait tablet, the hero uses the phone layout, so the copy and buttons no longer cover the teacher's face. The sound button keeps its name for screen readers when its label is hidden.
+- `examples/parts-showcase-mallow-fenn` and `examples/parts-showcase-tidewater`: small numbers, hero copy, the header, Tidewater's conditions board and its focused menu links now meet WCAG 2.2 AA contrast. Mallow Fenn's header no longer uses a difference blend, which hid its Menu button over mid-tones.
+- `legibility-check.js` measures a failing screen a second time once it has settled, so a fade in progress is not reported, and skips text clipped away for screen readers only.
+- `legibility-check.js` skipped text in a partly transparent colour, so a faded link or caption over a picture was never measured. It now mixes the colour with its real backdrop and measures the result. Pages that passed before may now fail.
+- `accessibility-performance-auditor`: its copy of `legibility-check.js` had fallen behind, without `--motion` and with an old fault that passed text over full-screen backdrops. It matches the script again, and a test keeps the two identical.
 
 ## Fastidious 1.8.0: 2026-12-03
 

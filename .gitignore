@@ -11,3 +11,7 @@ motion/
 *.mov
 !plugins/**/examples/**/*.mp4
 !assets/*.mp4
+# benchmark runs hold other tools' output; publish results, not the builds
+benchmark/runs/
+!plugins/fastidious/parts/*/media/*.mp4
+!examples/kestle-tern/site/media/*.mp4

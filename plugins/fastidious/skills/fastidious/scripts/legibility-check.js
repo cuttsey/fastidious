@@ -46,10 +46,14 @@ async function runs(page) {
     while ((n = w.nextNode())) {
       const el = n.parentElement; if (!el || el.closest('script,style,noscript,[hidden]')) continue;
       const cs = getComputedStyle(el); if (cs.visibility === 'hidden') continue;
-      // Text inside an ancestor at zero opacity is not on screen (a closed panel, a card's hidden back).
-      let seen = true; for (let a = el; a && a !== document.body; a = a.parentElement) if (+getComputedStyle(a).opacity === 0) { seen = false; break; }
+      // Text inside an ancestor at zero opacity is not on screen (a closed panel, a card's hidden back), and
+      // neither is text clipped away for screen readers only (a box of a pixel or less, or an empty clip).
+      let seen = true; for (let a = el; a && a !== document.body; a = a.parentElement) {
+        const s = getComputedStyle(a), box = a.getBoundingClientRect();
+        if (+s.opacity === 0 || /^rect\(0px,? 0px,? 0px,? 0px\)$/.test(s.clip) || /^inset\((50|100)%/.test(s.clipPath) || (/hidden|clip/.test(s.overflow) && (box.width <= 1 || box.height <= 1))) { seen = false; break; }
+      }
       if (!seen) continue;
-      const m = cs.color.match(/[\d.]+/g).map(Number); if (m.length > 3 && m[3] < .99) continue;
+      const m = cs.color.match(/[\d.]+/g).map(Number); const al = m.length > 3 ? m[3] : 1; if (al < .05) continue; // unpainted, such as gradient text clipped to its background
       const fs = parseFloat(cs.fontSize), big = fs >= 24 || (fs >= 18.66 && +cs.fontWeight >= 700);
       const rg = document.createRange(); rg.selectNodeContents(n);
       for (const r of rg.getClientRects()) {
@@ -62,7 +66,7 @@ async function runs(page) {
           .filter((b, i, all) => { const cx = (Math.max(b.left, r.left) + Math.min(b.right, r.right)) / 2, cy = (Math.max(b.top, r.top) + Math.min(b.bottom, r.bottom)) / 2;
             const top = document.elementFromPoint(cx, cy); return top && !el.contains(top) && !top.contains(el) && bars.some(x => x.r === b && x.el.contains(top)); })
           .map(b => [b.left, b.top, b.right, b.bottom]);
-        out.push({ t: n.textContent.trim().slice(0, 48), x: Math.floor(r.left), y: Math.floor(r.top), w: Math.ceil(r.width), h: Math.ceil(r.height), c: m.slice(0, 3), need: big ? 3 : 4.5, skip });
+        out.push({ t: n.textContent.trim().slice(0, 48), x: Math.floor(r.left), y: Math.floor(r.top), w: Math.ceil(r.width), h: Math.ceil(r.height), c: m.slice(0, 3), al, need: big ? 3 : 4.5, skip });
       }
     }
     return out;
@@ -74,12 +78,15 @@ async function runs(page) {
 function analyse(k1, k2, b, list) {
   const bad = [];
   for (const r of list) {
-    const L = lum(...r.c); let n = 0, low = 0, worst = 99;
+    let n = 0, low = 0, worst = 99;
     for (let y = r.y; y < Math.min(r.y + r.h, b.height); y++) for (let x = r.x; x < Math.min(r.x + r.w, b.width); x++) {
       if (r.skip.some(s => x >= s[0] && x < s[2] && y >= s[1] && y < s[3])) continue;
       const i = (b.width * y + x) << 2;
       if (Math.abs(k1.data[i] - k2.data[i]) + Math.abs(k1.data[i + 1] - k2.data[i + 1]) + Math.abs(k1.data[i + 2] - k2.data[i + 2]) < 240) continue;
-      n++; const c = ratio(L, lum(b.data[i], b.data[i + 1], b.data[i + 2]));
+      n++;
+      // A partly transparent colour is seen mixed with its backdrop, so mix it here before measuring.
+      const mix = k => r.c[k] * r.al + b.data[i + k] * (1 - r.al);
+      const c = ratio(lum(mix(0), mix(1), mix(2)), lum(b.data[i], b.data[i + 1], b.data[i + 2]));
       if (c < r.need) { low++; if (c < worst) worst = c; }
     }
     if (n >= 30 && low / n > .03) bad.push(`${r.t} | ${Math.round(100 * low / n)}% of glyphs below ${r.need}:1, worst ${worst.toFixed(2)}:1`);
@@ -92,6 +99,7 @@ function analyse(k1, k2, b, list) {
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); let failures = 0, passes = 0;
   for (const w of widths) for (const vh of heights) {
     const page = await browser.newPage({ viewport: { width: w, height: vh }, reducedMotion: motion ? 'no-preference' : 'reduce' });
+    page.setDefaultTimeout(120000); // a WebGL page drawn in software can take over 30 seconds to picture on a small CI machine
     await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(1200);
     for (const setup of (setups.length ? setups : [''])) {
       if (setup) { await page.evaluate(setup); await page.waitForTimeout(900); }
@@ -102,12 +110,15 @@ function analyse(k1, k2, b, list) {
       for (const y of stops) {
         await page.evaluate(y => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, y); }, y);
         await page.waitForTimeout(motion ? 1500 : 250);
-        const list = await runs(page);
         // Wait two animation frames after each style change, or the screenshot can capture the previous paint.
         const frames = () => page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
         const shot = async css => { const st = await page.addStyleTag({ content: css }); await frames(); const p = PNG.sync.read(await page.screenshot({ animations: 'disabled' })); await st.evaluate(e => e.remove()); await frames(); return p; };
-        const k1 = await shot(BLACK), k2 = await shot(WHITE), b = await shot(HIDE);
-        found.push(...analyse(k1, k2, b, list));
+        const measure = async () => { await frames(); const list = await runs(page); return analyse(await shot(BLACK), await shot(WHITE), await shot(HIDE), list); };
+        // A failing screen may only be part way through a fade or a colour change, so let it settle and measure
+        // once more. Only what still fails at rest is reported.
+        let bad = await measure();
+        if (bad.length) { await page.waitForTimeout(1500); bad = await measure(); }
+        found.push(...bad);
       }
       const label = `${w}×${vh}${setup ? ' · ' + setup : ''}`;
       if (found.length) { failures++; console.log(`FAIL ${label}`); [...new Set(found)].slice(0, 6).forEach(f => console.log('   ' + f)); }

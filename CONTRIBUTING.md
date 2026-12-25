@@ -20,6 +20,7 @@ Follow "Moving a pin" in [CREW.md](plugins/fastidious/skills/fastidious/CREW.md)
 python3 scripts/validate.py
 python3 -m unittest discover plugins/fastidious/tests
 python3 -m unittest discover plugins/fastidious-motion/tests
+python3 -m unittest discover benchmark
 ```
 
-All three run offline. Never commit an API key, a `.env` file, client material or anything you do not have the right to publish.
+All four run offline. Never commit an API key, a `.env` file, client material or anything you do not have the right to publish.

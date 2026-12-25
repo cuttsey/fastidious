@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Somewhere, a light · Made with Fastidious</title>
+<meta name="description" content="A cliff at first light, a glass lens you can turn, and a wave that follows your scrolling.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.3.0/standard.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/hanken-grotesk@5.3.0/wght.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/" } }</script>
+<style>
+:root{--ink:#0c332d;--pearl:#e4e5ec;--foam:#fbfaf6;--thrift:#e8a3c3;--lichen:#d9a514;--text:'Hanken Grotesk Variable',sans-serif;--sign:'Archivo Variable',sans-serif;color-scheme:light;scrollbar-color:var(--ink) var(--pearl)}
+*{box-sizing:border-box}html{background:var(--pearl)}body{margin:0;color:var(--ink);font:500 clamp(1.05rem,.95rem + .45vw,1.35rem)/1.5 var(--text);font-synthesis:none}
+::selection{background:var(--thrift);color:var(--ink)}
+#stage{position:fixed;inset:0;width:100%;height:100lvh;display:block;cursor:grab;opacity:0}.stage-live #stage{opacity:1}.stage-held,.stage-held #stage{cursor:grabbing;user-select:none}
+main{position:relative;pointer-events:none}main a,main button{pointer-events:auto}
+section{position:relative}.pin{position:sticky;top:0;height:100svh;display:grid;padding:clamp(1.25rem,4vw,4rem);opacity:0;transition:opacity .45s}.is-active .pin{opacity:1}
+html:not(.stage-live) .pin,.stage-static .pin{opacity:1}
+#coast{height:420svh}#glass{height:420svh}#sea{height:560svh}
+h1,h2{font:800 clamp(3rem,7.7vw,9rem)/.86 var(--sign);font-stretch:62%;letter-spacing:-.018em;margin:0;text-wrap:balance}
+#coast .pin{align-content:start}#coast h1{max-width:8ch}#coast p{max-width:27ch;margin:1.1em 0 0;font-weight:600}
+#coast .words{opacity:calc(1 - (var(--t,0) - .3)*5);transform:translateY(calc(max(0, var(--t,0) - .12)*-34vh))}
+#glass .pin{grid-template-columns:minmax(0,1fr) auto;gap:1.5rem}#glass .turn{align-self:end}#glass .pin>*{opacity:calc((.76 - var(--t,0))*9)}.stage-static #glass .pin>*,html:not(.stage-live) #glass .pin>*{opacity:1}#glass h2{max-width:9ch}#glass p{max-width:30ch;margin:.9em 0 0;font-weight:600}
+.turn{display:flex;gap:.5rem}.turn button{all:unset;box-sizing:border-box;width:3.5rem;height:3.5rem;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink);background:radial-gradient(circle at 34% 24%,#fffdf4,#eadfbd 36%,#b3a170 78%,#786a43);box-shadow:inset 0 0 0 3px #7f704a66,inset 0 -3px 6px #4d432a80,0 6px 16px #0c332d80,0 1px 1px #0c332d99;transition:transform .12s,box-shadow .12s}
+.turn button:hover{background:radial-gradient(circle at 48% 18%,#fff,#f6edcf 38%,#c2b07d 80%,#85764c)}.turn button:active{transform:translateY(3px) scale(.97);box-shadow:inset 0 0 0 3px #7f704a66,inset 0 3px 7px #4d432ab3,0 1px 3px #0c332dcc}
+.turn svg{width:1.4rem;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible,.turn button:focus-visible{outline:3px solid var(--foam);box-shadow:0 0 0 7px var(--ink);outline-offset:4px}
+#sea .pin{align-content:end;color:var(--foam)}#sea p{max-width:22ch;margin:0;font:800 clamp(2.4rem,6vw,6rem)/.9 var(--sign);font-stretch:62%;text-wrap:balance;opacity:calc((var(--t,0) - .72)*8)}
+.stage-static #sea p,html:not(.stage-live) #sea p{opacity:1}
+.poster{position:absolute;inset:0;z-index:-1;background:center/cover}.stage-live .poster{display:none}
+#coast .poster{background-image:url(preview/coast.jpg)}#glass .poster{background-image:url(preview/glass.jpg)}#sea .poster{background-image:url(media/wave.jpg)}
+.stage-static section{height:100svh!important}.stage-static #stage{display:none}
+footer{position:relative;background:var(--ink);color:var(--pearl);padding:clamp(2.5rem,6vw,5rem) clamp(1.25rem,4vw,4rem);max-width:none}footer p{max-width:60ch;margin:0 0 .8em}footer a{color:var(--thrift);text-underline-offset:.2em}
+@media(max-width:620px){#glass .pin{grid-template-columns:1fr;grid-template-rows:auto 1fr}#glass .turn{justify-self:end}#glass p{margin-top:.7em}}
+@media(prefers-reduced-motion:reduce){#coast .words,#glass .pin>*{opacity:1;transform:none}#sea p{opacity:1}.pin{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<main>
+  <section id="coast" data-chapter="coast"><div class="poster"></div><div class="pin"><div class="words"><h1>Somewhere out there is a light.</h1><p>Scroll to walk down to the shore.</p></div></div></section>
+  <section id="glass" data-chapter="glass"><div class="poster"></div><div class="pin">
+    <div><h2>One lamp, bent into a beam.</h2><p>Rings of glass catch the light and send it out to sea. Drag the lens to turn it.</p></div>
+    <div class="turn"><button type="button" data-turn="-260" aria-label="Turn the lens left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 8 12l6.5 7"/></svg></button><button type="button" data-turn="260" aria-label="Turn the lens right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5 16 12l-6.5 7"/></svg></button></div></div></section>
+  <section id="sea" data-chapter="sea"><div class="poster"></div><div class="pin"><p>And it finds you.</p></div></section>
+</main>
+<footer><p>This is the example page for <strong>scene-stage</strong>, a part of Fastidious. The coast and the wave are pictures made with an image generator, cut into layers and set in motion. The lens is real geometry, reflecting the same photograph. The place is invented.</p></footer>
+<script type="module">
+import { mountStage, depth, object, film, shade } from './src/scene-stage.js';
+import { lampGlow, buildLens } from './media/lens.js';
+const canvas = document.getElementById('stage'), small = matchMedia('(max-width: 700px)').matches;
+const photo = n => `media/photo/${n}${small ? '-small' : ''}.webp`;
+// One photograph, cut into layers. All share a size and a horizon, so the opening view is the picture itself, and depth appears as you move
+const cut = (src, z, more) => ({ src, z, width: 1.16, pin: [.602, .585], cover: true, ...more });
+const far = [cut(photo('sea-sky'), -90, { water: .596 }), cut(photo('headland'), -30), cut(lampGlow({ at: [.6304, .33] }), -29.9, { pulse: 7 })];
+const breath = shade({ paint: `vec4 paint(vec2 p){float low=smoothstep(.16,.02,abs(p.y-.085));float f=fbm(vec2(p.x*2.2+time*.035+t*.8,p.y*9.-time*.012));return vec4(vec3(.80,.78,.84),low*smoothstep(.42,.9,f)*.55);}` });
+const stage = mountStage({
+  canvas, track: document.querySelector('main'), grain: .014, vignette: .1,
+  chapters: [
+    { id: 'coast', still: .1, layers: [depth({ planes: far, keep: .63, pointer: .4, camera: { fov: 38, z: [[0, 0], [1, -3.6]], x: [[0, -.1], [1, .35]], y: [[0, 0], [1, -.06]] } }), breath,
+        depth({ planes: [cut(photo('thrift'), -8), { src: photo('near'), z: -3.1, width: 1.3, pin: [0, -.33], breeze: .012 }], keep: .3, pointer: .4, camera: { fov: 38, z: [[0, 0], [1, -3.6]], x: [[0, -.1], [1, .35]], y: [[0, 0], [1, -.06]] } })],
+      out: { type: 'lens', len: .3, origin: [.62, .44] } },
+    { id: 'glass', still: .35, layers: [depth({ planes: far, keep: .63, pointer: .3, camera: { fov: 34, z: [[0, -3], [1, -9]], x: [[0, .5], [1, -.6]] } }),
+        object({ build: T => buildLens(T, small), refract: true, around: 'media/photo/around.jpg', glow: 1.25, camera: { fov: 30, distance: 8, ambient: '#8f9aa3' },
+          lights: [{ at: [-5, 4, 4], size: [1.6, 6], power: 7, colour: '#f4f1ff' }, { at: [6, 2, 3], size: [.6, 7], power: 9, colour: '#ffdfea' }, { at: [0, 7, 0], size: [6, 6], power: 1.6, colour: '#dfe6f2' },
+            // black cards beside the camera, as in a product photograph: metal and glass need something dark to reflect
+            { at: [-2.6, 0, 5], size: [1.3, 9], colour: '#000000' }, { at: [3.2, 0, 4.4], size: [1.7, 9], colour: '#04100e' }, { at: [0, -5, 1], size: [9, 5], colour: '#06201b' }],
+          poses: { x: [[0, 1.1], [.5, 1.25], [1, 0]], y: small ? [[0, -.5], [.7, -.5], [1, 0]] : [[0, .12], [.7, .1], [1, 0]], turn: [[0, -.9], [1, 2.5]], tilt: [[0, .16], [.6, .05], [1, 0]], size: small ? [[0, .62], [.68, .68], [1, 2.8]] : [[0, .74], [.68, .84], [1, 2.8]] } })],
+      out: { type: 'rush', len: .22, origin: [.5, .5] } },
+    { id: 'sea', still: .92, layers: [film({ src: small ? 'media/wave-small.mp4' : 'media/wave.mp4', poster: small ? 'media/wave-small.jpg' : 'media/wave.jpg', focus: [.5, .5], range: [.05, 1],
+        through: { text: 'LIGHT', font: "'Archivo Variable'", weight: 900, colour: '#e8a3c3', zoom: 90, at: [.14, .62] } })] },
+  ],
+});
+window.stage = stage;
+document.querySelectorAll('[data-turn]').forEach(b => b.addEventListener('click', () => stage.turn(+b.dataset.turn)));
+</script>
+</body>
+</html>

@@ -108,6 +108,13 @@ for doc in ("README.md", os.path.join("plugins", "fastidious", ".claude-plugin",
 if len(set(ours) & set(crew)):
     fail(f"pinned skills share names with ours: {set(ours) & set(crew)}")
 
+# The reference registry: every count of it matches the file
+sources = len(json.loads(read("plugins", "fastidious", "skills", "reference-curator", "source-registry.json"))["sources"])
+for doc in ("README.md", "PRFAQ.md", "plugins/fastidious/skills/reference-curator/SKILL.md"):
+    for claim in re.findall(r"\b(\d+)(?:-source registry| ranked (?:design )?sources| sources across)", read(doc)):
+        if int(claim) != sources:
+            fail(f"{doc}: claims {claim} sources; the registry has {sources}")
+
 # Whole-tree scans
 SECRET = re.compile(r"(sk-(?=[A-Za-z0-9_-]*[0-9])[A-Za-z0-9_-]{20,}|sk_[A-Za-z0-9]{24,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|xox[bp]-[A-Za-z0-9-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)")
 RETIRED = re.compile(r"(?<![A-Za-z])[Ww]right(?![A-Za-z])")

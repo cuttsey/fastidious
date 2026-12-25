@@ -15,7 +15,7 @@ Run through every item below and report a pass or fail with specifics, not a gen
 
 Rule-based contrast checkers, including axe-core's `color-contrast` rule and the hooks built on it, compare text with the CSS background of its ancestors. They do not flag text over background images, overlapping elements, pseudo-elements or gradients. White text crossing a white stripe drawn by `::after` passes them. So this check measures pixels, not CSS.
 
-- Run `scripts/legibility-check.js` (source below; write it to that path if it is missing) against the built page. It renders each screen three times: text forced black, text forced white, and text transparent. The black and white renders differ exactly where the letters are, even where the real text has vanished into its backdrop. It then measures WCAG contrast between the real text colour and the true backdrop at those pixels.
+- Run `scripts/legibility-check.js` (source below, identical to the copy in the `fastidious` skill; write it to that path if it is missing) against the built page. It renders each screen three times: text forced black, text forced white, and text transparent. The black and white renders differ exactly where the letters are, even where the real text has vanished into its backdrop. It then measures WCAG contrast between the real text colour and the true backdrop at those pixels.
 - A line fails when more than 3% of its glyph pixels sit on a backdrop below 4.5:1, or 3:1 for large text (24px and up, or 18.66px and up at weight 700).
 - Cover every state the visitor can choose: every theme, livery or colour mode, passed with `--setup`. Cover widths 390, 600, 830, 980, 1110, 1280, 1440 and 1920, and heights 560, 760, 900 and 1080 for any first screen whose layout depends on viewport height. Run `--full` at 390, 980 and 1440 for every page.
 - Any failure blocks sign-off. Report the line of text, the viewport, the state, the share of glyphs affected and the worst ratio.
@@ -24,7 +24,6 @@ Rule-based contrast checkers, including axe-core's `color-contrast` rule and the
 
 ```js
 #!/usr/bin/env node
-// scripts/legibility-check.js. Needs playwright and pngjs.
 /*
   legibility-check: measures every line of rendered text against the pixels actually behind its letters.
 
@@ -39,7 +38,9 @@ Rule-based contrast checkers, including axe-core's `color-contrast` rule and the
   Fails a line when more than 3% of its glyph pixels sit on a backdrop below 4.5:1, or 3:1 for large text
   (24px and up, or 18.66px and up at weight 700). Exit code 1 on any failure, so it can gate a hook or CI.
 
-  Usage: node scripts/legibility-check.js <url> [--widths 390,1110,1440] [--heights 700,900] [--full] [--setup "<js run before each pass>"]
+  Usage: node legibility-check.js <url> [--widths 390,1110,1440] [--heights 700,900] [--full] [--motion] [--setup "<js run before each pass>"]
+  --motion keeps motion on, so on a scroll film each stop is measured against the frame actually showing there;
+  with --full it walks the whole page in half-screen steps. Run it both ways on any page with a canvas or film.
   Each --setup expression may change the page state (for example, switch a theme); separate several with ' ;; '.
 */
 const {chromium} = require('playwright');
@@ -51,8 +52,9 @@ const opt = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args[i + 1
 const widths = opt('--widths', '390,1110,1440').split(',').map(Number);
 const heights = opt('--heights', '700,900').split(',').map(Number);
 const full = args.includes('--full');
+const motion = args.includes('--motion');
 const setups = (opt('--setup', '') || '').split(' ;; ').filter(Boolean);
-if (!url) { console.error('Usage: node scripts/legibility-check.js <url> [--widths ...] [--full] [--setup "..."]'); process.exit(2); }
+if (!url) { console.error('Usage: node legibility-check.js <url> [--widths ...] [--full] [--setup "..."]'); process.exit(2); }
 
 const paint = c => `*,*::before,*::after{color:${c}!important;-webkit-text-fill-color:${c}!important;text-shadow:none!important;text-decoration-color:transparent!important;caret-color:transparent!important}`;
 const HIDE = paint('transparent'), BLACK = paint('#000'), WHITE = paint('#fff');
@@ -68,16 +70,28 @@ async function runs(page) {
     let n;
     while ((n = w.nextNode())) {
       const el = n.parentElement; if (!el || el.closest('script,style,noscript,[hidden]')) continue;
-      const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || +cs.opacity === 0) continue;
-      const m = cs.color.match(/[\d.]+/g).map(Number); if (m.length > 3 && m[3] < .99) continue;
+      const cs = getComputedStyle(el); if (cs.visibility === 'hidden') continue;
+      // Text inside an ancestor at zero opacity is not on screen (a closed panel, a card's hidden back), and
+      // neither is text clipped away for screen readers only (a box of a pixel or less, or an empty clip).
+      let seen = true; for (let a = el; a && a !== document.body; a = a.parentElement) {
+        const s = getComputedStyle(a), box = a.getBoundingClientRect();
+        if (+s.opacity === 0 || /^rect\(0px,? 0px,? 0px,? 0px\)$/.test(s.clip) || /^inset\((50|100)%/.test(s.clipPath) || (/hidden|clip/.test(s.overflow) && (box.width <= 1 || box.height <= 1))) { seen = false; break; }
+      }
+      if (!seen) continue;
+      const m = cs.color.match(/[\d.]+/g).map(Number); const al = m.length > 3 ? m[3] : 1; if (al < .05) continue; // unpainted, such as gradient text clipped to its background
       const fs = parseFloat(cs.fontSize), big = fs >= 24 || (fs >= 18.66 && +cs.fontWeight >= 700);
       const rg = document.createRange(); rg.selectNodeContents(n);
       for (const r of rg.getClientRects()) {
         if (r.width < 2 || r.height < 2 || r.top < 0 || r.left < 0 || r.bottom > vh || r.right > vw) continue;
         // Pixels of text scrolled underneath a fixed or sticky bar are covered on purpose and skipped;
         // the bar's own text is checked as text in its own right.
-        const skip = bars.filter(b => !b.el.contains(el)).map(b => b.r).filter(b => b.right > r.left && b.left < r.right && b.bottom > r.top && b.top < r.bottom).map(b => [b.left, b.top, b.right, b.bottom]);
-        out.push({ t: n.textContent.trim().slice(0, 48), x: Math.floor(r.left), y: Math.floor(r.top), w: Math.ceil(r.width), h: Math.ceil(r.height), c: m.slice(0, 3), need: big ? 3 : 4.5, skip });
+        // A bar only covers the text where it is actually on top: a full-screen fixed canvas or scrim behind
+        // the text is a backdrop, not a cover, so test the topmost element at the middle of the overlap.
+        const skip = bars.filter(b => !b.el.contains(el)).map(b => b.r).filter(b => b.right > r.left && b.left < r.right && b.bottom > r.top && b.top < r.bottom)
+          .filter((b, i, all) => { const cx = (Math.max(b.left, r.left) + Math.min(b.right, r.right)) / 2, cy = (Math.max(b.top, r.top) + Math.min(b.bottom, r.bottom)) / 2;
+            const top = document.elementFromPoint(cx, cy); return top && !el.contains(top) && !top.contains(el) && bars.some(x => x.r === b && x.el.contains(top)); })
+          .map(b => [b.left, b.top, b.right, b.bottom]);
+        out.push({ t: n.textContent.trim().slice(0, 48), x: Math.floor(r.left), y: Math.floor(r.top), w: Math.ceil(r.width), h: Math.ceil(r.height), c: m.slice(0, 3), al, need: big ? 3 : 4.5, skip });
       }
     }
     return out;
@@ -89,12 +103,15 @@ async function runs(page) {
 function analyse(k1, k2, b, list) {
   const bad = [];
   for (const r of list) {
-    const L = lum(...r.c); let n = 0, low = 0, worst = 99;
+    let n = 0, low = 0, worst = 99;
     for (let y = r.y; y < Math.min(r.y + r.h, b.height); y++) for (let x = r.x; x < Math.min(r.x + r.w, b.width); x++) {
       if (r.skip.some(s => x >= s[0] && x < s[2] && y >= s[1] && y < s[3])) continue;
       const i = (b.width * y + x) << 2;
       if (Math.abs(k1.data[i] - k2.data[i]) + Math.abs(k1.data[i + 1] - k2.data[i + 1]) + Math.abs(k1.data[i + 2] - k2.data[i + 2]) < 240) continue;
-      n++; const c = ratio(L, lum(b.data[i], b.data[i + 1], b.data[i + 2]));
+      n++;
+      // A partly transparent colour is seen mixed with its backdrop, so mix it here before measuring.
+      const mix = k => r.c[k] * r.al + b.data[i + k] * (1 - r.al);
+      const c = ratio(lum(mix(0), mix(1), mix(2)), lum(b.data[i], b.data[i + 1], b.data[i + 2]));
       if (c < r.need) { low++; if (c < worst) worst = c; }
     }
     if (n >= 30 && low / n > .03) bad.push(`${r.t} | ${Math.round(100 * low / n)}% of glyphs below ${r.need}:1, worst ${worst.toFixed(2)}:1`);
@@ -103,9 +120,11 @@ function analyse(k1, k2, b, list) {
 }
 
 (async () => {
-  const browser = await chromium.launch(); let failures = 0, passes = 0;
+  // Software WebGL, so canvas and WebGL backdrops are drawn and measured like any other pixels.
+  const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); let failures = 0, passes = 0;
   for (const w of widths) for (const vh of heights) {
-    const page = await browser.newPage({ viewport: { width: w, height: vh }, reducedMotion: 'reduce' });
+    const page = await browser.newPage({ viewport: { width: w, height: vh }, reducedMotion: motion ? 'no-preference' : 'reduce' });
+    page.setDefaultTimeout(120000); // a WebGL page drawn in software can take over 30 seconds to picture on a small CI machine
     await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(1200);
     for (const setup of (setups.length ? setups : [''])) {
       if (setup) { await page.evaluate(setup); await page.waitForTimeout(900); }
@@ -115,13 +134,16 @@ function analyse(k1, k2, b, list) {
       const found = [];
       for (const y of stops) {
         await page.evaluate(y => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, y); }, y);
-        await page.waitForTimeout(250);
-        const list = await runs(page);
+        await page.waitForTimeout(motion ? 1500 : 250);
         // Wait two animation frames after each style change, or the screenshot can capture the previous paint.
         const frames = () => page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
         const shot = async css => { const st = await page.addStyleTag({ content: css }); await frames(); const p = PNG.sync.read(await page.screenshot({ animations: 'disabled' })); await st.evaluate(e => e.remove()); await frames(); return p; };
-        const k1 = await shot(BLACK), k2 = await shot(WHITE), b = await shot(HIDE);
-        found.push(...analyse(k1, k2, b, list));
+        const measure = async () => { await frames(); const list = await runs(page); return analyse(await shot(BLACK), await shot(WHITE), await shot(HIDE), list); };
+        // A failing screen may only be part way through a fade or a colour change, so let it settle and measure
+        // once more. Only what still fails at rest is reported.
+        let bad = await measure();
+        if (bad.length) { await page.waitForTimeout(1500); bad = await measure(); }
+        found.push(...bad);
       }
       const label = `${w}×${vh}${setup ? ' · ' + setup : ''}`;
       if (found.length) { failures++; console.log(`FAIL ${label}`); [...new Set(found)].slice(0, 6).forEach(f => console.log('   ' + f)); }

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Fastidious catalogue</title>
+<meta name="claude:search" content="A searchable design catalogue led by pictures. Describe what you are making and it offers three directions, each a named visual style, a Coolors palette and a pair of typefaces, drawn full screen on a real photograph. The picture can set the page's colours, or a palette can regrade the picture. Use your own photograph. Browse 62 styles, 45 palettes and 54 open type pairings, then copy the CSS or a brief for Claude.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="catalogue.css">
+</head>
+<body>
+<a class="skip" href="#styles">Skip to the shelves</a>
+<header class="top">
+  <a class="logo" href="#top">Fastidious</a>
+  <form id="ask" role="search">
+    <label for="brief">What are you making?</label>
+    <input id="brief" maxlength="160" spellcheck="false" enterkeyhint="search" autocomplete="off" value="A quiet hotel on a cold beach">
+    <button type="button" id="another">Another</button>
+  </form>
+  <nav aria-label="Shelves"><a href="#styles">Styles</a><a href="#palettes">Palettes</a><a href="#pairings">Type</a></nav>
+</header>
+
+<main id="top">
+  <h1 class="off">The Fastidious catalogue of styles, palettes and type pairings</h1>
+  <section class="stage" id="stage" aria-label="The chosen direction">
+    <canvas id="view" role="img" aria-label="A photograph drawn in the chosen style and colours"></canvas>
+    <div class="type" id="type"><p class="say" id="say"></p><div class="rest"><p id="sub"></p><span class="go" id="go"></span></div></div>
+    <div class="pins" id="pins" aria-hidden="true"></div>
+  </section>
+
+  <aside class="dock" aria-label="Your mix">
+    <div class="three" id="three" role="group" aria-label="Three directions"></div>
+    <div class="paint">
+      <div class="lead" role="group" aria-label="Which sets the colours?">
+        <button type="button" id="byPalette">Palette leads</button><button type="button" id="byPicture">Picture leads</button>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="The colours. Press one to copy it."></div>
+    </div>
+    <div class="take"><button type="button" id="copyBrief">Copy for Claude</button><button type="button" id="copyCss" class="second">Copy CSS</button></div>
+  </aside>
+
+  <section class="about">
+    <div class="now"><h2 id="nowName"></h2><p id="nowMove"></p><p class="made" id="nowMade"></p></div>
+    <div class="pics"><h3>The picture</h3><p id="why"></p><div class="row" id="pics"></div></div>
+  </section>
+
+  <section class="shelf" id="styles">
+    <div class="head"><h2>Styles</h2><p>One photograph, remade 62 ways, each in a palette that suits it. Choose one to fill the screen.</p>
+      <label class="find"><span>Search styles</span><input type="search" data-find="styles" placeholder="calm, retro, dark"></label></div>
+    <div class="styles" data-shelf="styles"></div>
+  </section>
+  <section class="shelf" id="palettes">
+    <div class="head"><h2>Palettes</h2><p>Coolors sets, shown the way they matter: with the picture regraded into them.</p>
+      <label class="find"><span>Search palettes</span><input type="search" data-find="palettes" placeholder="sea, warm, night"></label></div>
+    <div class="palettes" data-shelf="palettes"></div>
+  </section>
+  <section class="shelf" id="pairings">
+    <div class="head"><h2>Type</h2><p>One face to be remembered and one to be read. All of them are open and free to use.</p>
+      <label class="find"><span>Search pairings</span><input type="search" data-find="pairings" placeholder="heritage, playful, precise"></label></div>
+    <div class="pairings" data-shelf="pairings"></div>
+  </section>
+</main>
+
+<footer><p>Your own photograph stays on this device. Palettes link to <a href="https://coolors.co">Coolors</a>. The sample words are invented, and the photographs were generated for Fastidious examples.</p>
+<p>Part of <a href="https://github.com/cuttsey/fastidious">Fastidious</a>.</p></footer>
+<p class="off" role="status" id="said"></p>
+<noscript><p class="nojs">The catalogue needs JavaScript. The same search runs from the command line: python3 catalogue.py "a quiet hotel on a cold beach"</p></noscript>
+<script src="catalogue-data.js"></script>
+<script src="photos.js"></script>
+<script src="engine.js"></script>
+<script src="colour.js"></script>
+<script src="stage.js"></script>
+<script src="catalogue.js"></script>
+</body>
+</html>
