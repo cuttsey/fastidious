@@ -17,7 +17,8 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 - `parts/scene-stage`: parallax worlds, scroll-scrubbed film, 3D objects and shaders on one canvas and one scroll clock, in any combination, with five shader changes between scenes.
 - `fastidious/scripts/direct.py`: one sentence in, three scene directions out, and a page that already moves with `--start`.
 - `render-engineer/scripts/make_scrub.sh`: encodes film that follows the scroll without stutter, with a sharp upright crop for phones.
-- `fastidious/scripts/catalogue.py` and its page: one sentence finds three mixes of 62 styles, 86 contrast-checked palettes and 54 open type pairings. The page wears whichever mix you choose, and gives the same answers as the command.
+- `colour-director/scripts/picture.py`: the page and its pictures share one set of colours. It reads a palette from a picture, regrades a picture or film into a palette, and checks that the two agree.
+- `fastidious/scripts/catalogue.py` and its page: one sentence finds three mixes of 62 styles, 45 Coolors palettes and 54 open type pairings. The page draws them full screen on a photograph, which each style remakes (ink, thread, stained glass, cut paper, chrome). The palette can lead or the picture can, including a picture of your own.
 - `examples/kestle-tern`: a sports car website with film, a photographic view of its parts, a colour chooser and a booking form.
 - `render-engineer/scripts/loop_film.py`, `part_masks.py` and `repaint.py`: endless tracking shots, parts of a photograph people can point at, and new paint under the same light.
 - `render-engineer/references/photographed-worlds.md` and `scripts/cut_layers.sh`: turn one generated or real photograph into a world with depth, living water, a film and a 3D object that reflects it.

@@ -39,7 +39,9 @@ The strongest device is usually the subject's own thing doing the page's real jo
 
 ## 2. Decide the look from the subject
 
-**Search before you choose.** `python3 fastidious/scripts/catalogue.py "<the job in a sentence>"` offers three mixes of style, palette and type pairing: a close fit, another road and a surprise. Each names one thing to build. `--use a/b/c` prints its CSS, and `--page <folder>` makes a page the person can choose from. The subject's real colours beat any palette, and the rules below still apply.
+**Search before you choose.** `python3 fastidious/scripts/catalogue.py "<the job in a sentence>"` offers three mixes of style, Coolors palette and type. `--use a/b/c` prints the CSS; `--page <folder>` lets the person choose on a full-screen picture.
+
+**One set of colours.** The page takes its colours from the picture (`colour-director/scripts/picture.py read`) or the picture is regraded into the palette (`picture.py grade`). `picture.py agree` must pass. A style must change how the picture is made (ink, glass, cut paper), as well as the type beside it.
 
 **Avoid the model's own house style.** Hard, never: glowing orbs, frosted glass, gradient headline text, one fancy italic or coloured word in a headline, emoji as icons, a centred hero with a pill button, the same rounded shadowed card for everything, dashboards of nested outlines, invented proof. Only with a written reason: cream grounds, terracotta, framework purple, near-black with one neon accent, tracked-out capitals over sections, mono for labels, pill shapes, coloured side borders, marquees, live dots, icons in tinted tiles, "01 / 02".
 

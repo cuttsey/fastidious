@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Searches 62 styles, 86 palettes and 54 type pairings, and puts them together. One sentence is enough.
+"""Searches 62 styles, 46 Coolors palettes and 54 type pairings, and puts them together. One sentence is enough.
 
   python3 catalogue.py "a quiet hotel on a cold beach"            # three directions that differ in kind
   python3 catalogue.py "a festival, not neon" --kind palettes      # search one shelf: styles, palettes or pairings
-  python3 catalogue.py --use ma/oyster/still-water                 # one mix, with its CSS and what to build
+  python3 catalogue.py --use ma/sea-glass/still-water                 # one mix, with its CSS and what to build
   python3 catalogue.py --page catalogue                            # the same catalogue as a page people can browse
   python3 catalogue.py --check                                     # contrast, licences and links between shelves
 
@@ -11,6 +11,7 @@
 here when you can see them, and pass the result through the enhance loop. The page's search gives the same answers.
 """
 import argparse
+import base64
 import json
 import pathlib
 import re
@@ -21,6 +22,15 @@ HERE = pathlib.Path(__file__).resolve().parent
 DATA = json.loads((HERE.parent / "references" / "catalogue.json").read_text(encoding="utf-8"))
 ASSETS = HERE.parent / "assets" / "catalogue"
 SHELVES = ("styles", "palettes", "pairings")
+PHOTOS = {   # the pictures the page shows styles and palettes on, with the subjects each suits
+    "cliff": ("Sea thrift on a cliff above a lighthouse", "sea quiet hotel outdoors natural romantic travel beauty wellness soft charity heritage sport civic kids retail"),
+    "harbour": ("A yellow car on a wet harbour wall at dusk", "motor luxury dark precise"),
+    "sea": ("A still sea at first light", "quiet sea hotel wellness calm music legal property health"),
+    "lane": ("A yellow car on a moorland lane", "motor energetic loud travel"),
+    "cabin": ("Hands on the wheel, seen from the driver's seat", "motor fashion games dark heritage"),
+    "workshop": ("A potter's empty workshop", "craft home architecture food drink culture education art warm publishing events"),
+    "machine": ("A sports car with its body taken off", "technical industry science data software precise civic games"),
+}
 LABELS = ("The close fit", "The other road", "The surprise")
 NOISE = set("a an and the of for with in on to that this it is by from our we my your at as or be who want need make making made "
             "website site page web landing app home design brand new small people business company something feel feels looks look "
@@ -149,7 +159,7 @@ def css(palette, pairing):
     return "\n".join([
         *(f'<link rel="stylesheet" href="{u}">' for u in pairing["links"]),
         "<style>", ":root {",
-        f"  /* {palette['name']}: {palette['from'][0].lower() + palette['from'][1:]} */",
+        f"  /* {palette['name']}: {palette['link']} */",
         f"  --fd-ground: {c['ground']}; --fd-surface: {c['surface']}; --fd-ink: {c['ink']}; --fd-muted: {c['muted']};",
         f"  --fd-main: {c['main']}; --fd-on-main: {c['onMain']}; --fd-accent: {c['accent']}; --fd-on-accent: {c['onAccent']};",
         f"  --fd-display: {family(d)}; --fd-body: {family(pairing['body'])};" + (f" --fd-mono: {family(third)};" if third else ""),
@@ -171,7 +181,7 @@ def show(mix, label=""):
         print(f"   Answers  {', '.join(mix['because'])}")
     print(f"   Style    {s['phrase']}\n   Build    {s['move']}\n   Avoid    {s['avoid']}")
     print(f"   Colour   ground {c['ground']}, surface {c['surface']}, ink {c['ink']}, muted {c['muted']}, main {c['main']}, accent {c['accent']}")
-    print(f"            {p['from']}. On the ground, {roles(p)}.")
+    print(f"            {p['link']}  On the ground, {roles(p)}.")
     print(f"   Type     {t['display']['family']} with {t['body']['family']}" + (f" and {t['third']['family']}" if "third" in t else "") + f". {t['why']}")
 
 
@@ -190,6 +200,8 @@ def check():
             bad += [f"{s}: no {shelf} suit it" for s in ids - {i for x in DATA[shelf] for i in x["styles"]}]
     for p in DATA["palettes"]:
         c = p["colours"]
+        if p["link"] != "https://coolors.co/" + "-".join(h[1:] for h in p["set"]):
+            bad.append(f"{p['id']}: its Coolors link and its colours differ")
         for a, b, need in (("ink", "ground", 7), ("ink", "surface", 7), ("muted", "ground", 4.5), ("muted", "surface", 4.5), ("onMain", "main", 4.5), ("onAccent", "accent", 4.5)):
             if colour.contrast(c[a], c[b]) < need:
                 bad.append(f"{p['id']}: {a} on {b} is {colour.contrast(c[a], c[b]):.2f}, needs {need}")
@@ -210,7 +222,11 @@ def page(folder):
     if any(out.iterdir()) and not (out / "catalogue-data.js").exists():
         sys.exit(f"{out} already holds something else. Name an empty folder.")
     for f in ASSETS.iterdir():
-        shutil.copy(f, out / f.name)
+        if f.is_file():
+            shutil.copy(f, out / f.name)
+    # Pictures travel inside a script, because a page opened from a folder may not read image files into WebGL.
+    pictures = {i: [name, tags, "data:image/webp;base64," + base64.b64encode((ASSETS / "photo" / f"{i}.webp").read_bytes()).decode()] for i, (name, tags) in PHOTOS.items()}
+    (out / "photos.js").write_text("window.FD_PHOTOS=" + json.dumps(pictures, separators=(",", ":")) + ";\n", encoding="utf-8")
     (out / "catalogue-data.js").write_text("window.FD_CATALOGUE=" + json.dumps(DATA, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     print(f"Open {out / 'index.html'}")
 
@@ -234,7 +250,7 @@ def main(argv=None):
     if o.use:
         ids = o.use.split("/")
         if len(ids) != 3 or any(i not in BY[s] for i, s in zip(ids, SHELVES)):
-            sys.exit("Give three ids, such as ma/oyster/still-water. Search to find them.")
+            sys.exit("Give three ids, such as ma/sea-glass/still-water. Search to find them.")
         s, p, t = (BY[shelf][i] for i, shelf in zip(ids, SHELVES))
         show({"style": s, "palette": p, "pairing": t})
         print("\n" + css(p, t))
@@ -250,7 +266,7 @@ def main(argv=None):
             print("Nothing matches. Try a mood (quiet, loud, warm) or a subject (hotel, music, finance).")
         for x in [] if o.json else found:
             c = x.get("colours")
-            print(f"{x['id']:<16} {x['name']}: " + (f"{x['from']}. {c['ground']} {c['ink']} {c['main']} {c['accent']}" if c else x.get("why") or f"{x['phrase']}. Suits: {x['suits']}"))
+            print(f"{x['id']:<16} {x['name']}: " + (f"{x['link']} {c['ground']} {c['ink']} {c['main']} {c['accent']}" if c else x.get("why") or f"{x['phrase']}. Suits: {x['suits']}"))
         return 0
     mixes = directions(o.sentence)
     if o.json:

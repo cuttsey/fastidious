@@ -184,17 +184,18 @@ This repository is a Claude Code plugin marketplace with two plugins.
 | --- | --- | --- |
 | `crew_stack.py` | Installs and checks the crew at its pinned commits | git |
 | `promo_stack.py` | Installs, checks and smoke-tests the film stack | git, Node 22, ffmpeg |
-| `catalogue.py` | One sentence in, three looks out. Searches 62 styles, 86 contrast-checked palettes and 54 open type pairings, prints the CSS, and makes a page to browse with `--page` | Python 3 |
+| `catalogue.py` | One sentence in, three looks out. Searches 62 styles, 45 Coolors palettes and 54 open type pairings, prints the CSS, and makes a full-screen, picture-led page with `--page` | Python 3 |
 | `legibility-check.js` | Renders each screen with text forced black, forced white and transparent, then measures WCAG contrast against the real backdrop. Exit code 1 on failure, so it can gate a hook or CI | `playwright`, `pngjs` |
 | `reel-capture.js` | Films a live page frame by frame by taking over its clock, so scroll reveals and animation are captured without dropped frames | `playwright`, `ffmpeg` |
 | `flash-check.py` | Screens a rendered video against WCAG 2.3.1. A screening check, not a certified test | `numpy`, `ffmpeg` |
 
 They live in [`plugins/fastidious/skills/fastidious/scripts`](plugins/fastidious/skills/fastidious/scripts).
 
-Four more travel with the skills that use them:
+Five more travel with the skills that use them:
 
 | Script | What it does | Needs |
 | --- | --- | --- |
+| `colour-director/scripts/picture.py` | Keeps page and picture in one set of colours: reads a palette from a picture, regrades a picture or film into a palette, and fails a page whose colours are nowhere in its picture | `ffmpeg` |
 | `copy-director/scripts/copy_lint.py` | Fails copy on em dashes, the "not X, it's Y" shape and a shared cliche list; warns on long sentences and Title Case | Python 3 |
 | `interface-director/scripts/interface-check.js` | Uses a page as a person would: tabs through it to see whether focus shows, sends empty forms, clicks submit straight after a mistake, narrows the window to 320 pixels, and checks fields, tables, tap targets and chart colours. Exit code 1 on a WCAG 2.2 A or AA fault | `playwright` |
 | `world-bible/scripts/series_check.py` | Measures a series of images and films against the world bible and each other, and draws a contact sheet | `ffmpeg` |

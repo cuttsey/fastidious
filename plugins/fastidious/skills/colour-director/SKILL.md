@@ -18,6 +18,7 @@ Painters and printers solved this long ago by working from combinations, not sin
 
 ## Working rules
 
+0. **The page and its pictures share one set of colours.** Decide which leads. If the picture leads, take the palette from it: `python3 scripts/picture.py read hero.jpg --tokens colour/tokens.json`. If a palette leads, regrade every picture and film into it: `python3 scripts/picture.py grade hero.jpg --to <Coolors link> --out hero-graded.webp`. Then prove it: `python3 scripts/picture.py agree hero-graded.webp --with "<main> <accent>"`. For pictures made by a generator, put the hexes and what each one colours in the prompt, then run the same check. Look at regraded skin and food yourself, and go back to the original colours if either looks wrong.
 1. **Source before you pick.** Every colour comes from somewhere you can name: a photograph or frame of the subject's world, a historic combination, a pigment, a reference in the person's library, or an existing brand colour. Record the source beside the hex.
 2. **Combinations, not colours.** Choose sets that already work together, then assign roles. Never assemble a palette one favourite at a time.
 3. **Give every colour a job.** Ground, surface, text, accent, signal. One accent carries the action; signals (success, warning, error) are separate from it.
