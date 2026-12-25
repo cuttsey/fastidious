@@ -23,4 +23,31 @@ jobs:
       - name: Test fastidious-motion
         run: python3 -m unittest discover -v plugins/fastidious-motion/tests
       - name: Shell syntax
-        run: bash -n install.sh
+        run: |
+          bash -n install.sh
+          bash -n scripts/check_examples.sh
+
+  contrast:
+    name: Contrast (${{ matrix.example }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        example: [kiln-and-co, hollow-lane, tidewater, mallow-fenn]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install the browser and image reader
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0 pngjs@7.0.0
+          npx playwright install --with-deps chromium
+      - name: Test the checker itself
+        run: python3 -m unittest -v plugins/fastidious/tests/test_legibility.py
+      - name: Measure text on every screen
+        run: scripts/check_examples.sh ${{ matrix.example }}

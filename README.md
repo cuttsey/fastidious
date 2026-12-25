@@ -206,7 +206,7 @@ Every example is invented. None is a real business, and nothing in them is for s
   <a href="examples/kiln-and-co"><img src="examples/kiln-and-co/preview-brand-book.jpg" alt="The Kiln and Co. brand book 2.0." width="49%"></a>
 </p>
 
-The examples are plain HTML. Clone the repository and open an `index.html` in a browser, because GitHub shows the source of an HTML file, not the page.
+The examples are plain HTML. Clone the repository, run `python3 -m http.server --directory examples` and open `http://localhost:8000`, because GitHub shows the source of an HTML file, not the page. Tidewater and Mallow Fenn need the server: browsers block script modules on a page opened as a file. CI measures the text contrast of all four with [`scripts/check_examples.sh`](scripts/check_examples.sh).
 
 ## Fair questions
 

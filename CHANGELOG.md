@@ -8,6 +8,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 - `assets/fastidious-intro.mp4`: an 87-second silent tour with captions, and its poster frame. It covers what Fastidious is, the problem it solves, why it starts from great taste, what it works with, examples of output, the prompt builder, sources, where to get it and how to start.
 - `examples/kiln-and-co`: an invented pottery school, as a one-page site and a fifteen-section brand book (version 2.0). Its people and pictures are AI-generated through the Higgsfield connector, and the example says so.
+- `scripts/check_examples.sh`, and a CI job that runs it: every example's text contrast is measured on every screen, in both Kiln & Co. themes and with the showcases' menus open.
 
 ### Removed
 
@@ -21,6 +22,8 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 - `examples/kiln-and-co`: text over pictures now meets WCAG 2.2 AA contrast. The hero's shade belongs to the copy and follows it at every size, the header is solid behind its own links as the page scrolls, photo captions sit on a deeper shade, and the throwing steps keep their words off the wheel. The preview and brand book hero shots are retaken.
 - `examples/kiln-and-co`: in upright windows, such as a portrait tablet, the hero uses the phone layout, so the copy and buttons no longer cover the teacher's face. The sound button keeps its name for screen readers when its label is hidden.
+- `examples/parts-showcase-mallow-fenn` and `examples/parts-showcase-tidewater`: small numbers, hero copy, the header, Tidewater's conditions board and its focused menu links now meet WCAG 2.2 AA contrast. Mallow Fenn's header no longer uses a difference blend, which hid its Menu button over mid-tones.
+- `legibility-check.js` measures a failing screen a second time once it has settled, so a fade in progress is not reported, and skips text clipped away for screen readers only.
 - `legibility-check.js` skipped text in a partly transparent colour, so a faded link or caption over a picture was never measured. It now mixes the colour with its real backdrop and measures the result. Pages that passed before may now fail.
 - `accessibility-performance-auditor`: its copy of `legibility-check.js` had fallen behind, without `--motion` and with an old fault that passed text over full-screen backdrops. It matches the script again, and a test keeps the two identical.
 

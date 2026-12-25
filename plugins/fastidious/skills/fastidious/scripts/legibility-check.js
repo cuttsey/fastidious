@@ -46,8 +46,12 @@ async function runs(page) {
     while ((n = w.nextNode())) {
       const el = n.parentElement; if (!el || el.closest('script,style,noscript,[hidden]')) continue;
       const cs = getComputedStyle(el); if (cs.visibility === 'hidden') continue;
-      // Text inside an ancestor at zero opacity is not on screen (a closed panel, a card's hidden back).
-      let seen = true; for (let a = el; a && a !== document.body; a = a.parentElement) if (+getComputedStyle(a).opacity === 0) { seen = false; break; }
+      // Text inside an ancestor at zero opacity is not on screen (a closed panel, a card's hidden back), and
+      // neither is text clipped away for screen readers only (a box of a pixel or less, or an empty clip).
+      let seen = true; for (let a = el; a && a !== document.body; a = a.parentElement) {
+        const s = getComputedStyle(a), box = a.getBoundingClientRect();
+        if (+s.opacity === 0 || /^rect\(0px,? 0px,? 0px,? 0px\)$/.test(s.clip) || /^inset\((50|100)%/.test(s.clipPath) || (/hidden|clip/.test(s.overflow) && (box.width <= 1 || box.height <= 1))) { seen = false; break; }
+      }
       if (!seen) continue;
       const m = cs.color.match(/[\d.]+/g).map(Number); const al = m.length > 3 ? m[3] : 1; if (al < .05) continue; // unpainted, such as gradient text clipped to its background
       const fs = parseFloat(cs.fontSize), big = fs >= 24 || (fs >= 18.66 && +cs.fontWeight >= 700);
@@ -105,12 +109,15 @@ function analyse(k1, k2, b, list) {
       for (const y of stops) {
         await page.evaluate(y => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, y); }, y);
         await page.waitForTimeout(motion ? 1500 : 250);
-        const list = await runs(page);
         // Wait two animation frames after each style change, or the screenshot can capture the previous paint.
         const frames = () => page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
         const shot = async css => { const st = await page.addStyleTag({ content: css }); await frames(); const p = PNG.sync.read(await page.screenshot({ animations: 'disabled' })); await st.evaluate(e => e.remove()); await frames(); return p; };
-        const k1 = await shot(BLACK), k2 = await shot(WHITE), b = await shot(HIDE);
-        found.push(...analyse(k1, k2, b, list));
+        const measure = async () => { await frames(); const list = await runs(page); return analyse(await shot(BLACK), await shot(WHITE), await shot(HIDE), list); };
+        // A failing screen may only be part way through a fade or a colour change, so let it settle and measure
+        // once more. Only what still fails at rest is reported.
+        let bad = await measure();
+        if (bad.length) { await page.waitForTimeout(1500); bad = await measure(); }
+        found.push(...bad);
       }
       const label = `${w}×${vh}${setup ? ' · ' + setup : ''}`;
       if (found.length) { failures++; console.log(`FAIL ${label}`); [...new Set(found)].slice(0, 6).forEach(f => console.log('   ' + f)); }

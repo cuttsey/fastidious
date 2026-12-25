@@ -1,4 +1,4 @@
-"""Checks on legibility-check.js: one source, and text of any opacity is measured."""
+"""Checks on legibility-check.js: one source, and it measures the text a visitor sees at rest."""
 import pathlib
 import re
 import shutil
@@ -26,9 +26,9 @@ class OneSource(unittest.TestCase):
 
 
 @unittest.skipUnless(has_browser(), "needs node, playwright with Chromium, and pngjs")
-class Opacity(unittest.TestCase):
-    def check(self, colour, ground):
-        page = f'<!doctype html><body style="background:{ground}"><p style="font:20px sans-serif;color:{colour}">Pick up the jug, or say hello</p>'
+class Measuring(unittest.TestCase):
+    def check(self, colour, ground, extra=""):
+        page = f'<!doctype html><body style="background:{ground}"><p style="font:20px sans-serif;color:{colour}">Pick up the jug, or say hello</p>{extra}'
         with tempfile.TemporaryDirectory() as d:
             f = pathlib.Path(d, "page.html")
             f.write_text(page, encoding="utf-8")
@@ -42,6 +42,17 @@ class Opacity(unittest.TestCase):
 
     def test_strong_translucent_text_passes(self):
         out = self.check("rgba(0,0,0,.8)", "#fff")
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+
+    def test_screen_reader_only_text_is_skipped(self):
+        hidden = ('<div style="position:absolute;top:20px;left:8px;width:1px;height:1px;overflow:hidden;white-space:nowrap">'
+                  '<span style="font:20px sans-serif;color:#fff">Pick up the jug, or say hello</span></div>')
+        out = self.check("#000", "#fff", hidden)
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+
+    def test_a_passing_fade_is_measured_at_rest(self):
+        fade = "<style>@keyframes f{from{color:#eee}to{color:#000}}p{animation:f 2s steps(1,end) both}</style>"
+        out = self.check("#000", "#fff", fade)
         self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
 
 
