@@ -15,6 +15,7 @@ Reading has a price. Every file opened stays in the session and is paid for agai
 | `interface-director/SKILL.md`, sections 2 to 5 | People enter, compare or decide something on the screen |
 | `detail-craft/references/recipes.md`, one recipe | You have chosen a moment and want its tested code |
 | `render-engineer/SKILL.md`, its first two sections | The page has a showpiece scene, which it usually should |
+| `render-engineer/references/photographed-worlds.md` | The scene shows a real place, material or thing, and a generator or photographs are to hand |
 | `fastidious/references/stacks.md`, one section | The project uses React, Vue, Svelte, a site builder or a native app |
 | `fastidious/references/formats.md`, one section | The job is a deck, a banner, a social post or an app screen |
 | `detail-craft/references/immersive-tier.md`, one section | The idea needs sound, film or real 3D |
@@ -40,7 +41,7 @@ The strongest device is usually the subject's own thing doing the page's real jo
 
 **Avoid the model's own house style.** Hard, never: glowing orbs, frosted glass, gradient headline text, one fancy italic or coloured word in a headline, emoji as icons, a centred hero with a pill button, the same rounded shadowed card for everything, dashboards of nested outlines, invented proof. Only with a written reason: cream grounds, terracotta, framework purple, near-black with one neon accent, tracked-out capitals over sections, mono for labels, pill shapes, coloured side borders, marquees, live dots, icons in tinted tiles, "01 / 02".
 
-**Colour.** Take a set from the subject's own materials and light, never one favourite at a time. Every colour has a job: ground, surface, text, one accent for action, signals apart from it. One loud colour, two at most. Wide range of lightness, tinted lights, darks with a hue. Not the category's code. Stakes set the volume: quiet where people risk money or health, loud where they make things. Write `colour/tokens.json` as `{"colours": {...}, "pairs": [...]}` and run `python3 colour-director/scripts/palette.py check` on it once.
+**Colour.** Take a set from the subject's own materials and light, never one favourite at a time. Every colour has a job: ground, surface, text, one accent for action, signals apart from it. Navy with gold, and teal with orange, are the stock answers to "cinematic": look at a real place at a real hour instead. One loud colour, two at most. Wide range of lightness, tinted lights, darks with a hue. Not the category's code. Stakes set the volume: quiet where people risk money or health, loud where they make things. Write `colour/tokens.json` as `{"colours": {...}, "pairs": [...]}` and run `python3 colour-director/scripts/palette.py check` on it once.
 
 **Type.** One display face whose history fits the subject and one plain companion; a third only for a real job. Load only from this list (OFL, all on jsDelivr as `https://cdn.jsdelivr.net/npm/<package>@5.3.0/<file>.css`):
 

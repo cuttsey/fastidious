@@ -71,7 +71,9 @@ float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*vnoise(p);p=p*2.03+7
 /* ---------- layers ---------- */
 
 /** A parallax world: pictures standing at real distances, seen by a camera that moves.
- *  planes: [{ src, z, y, x, pin, width, sway, opacity, depthMap, relief }]  z is metres from the start point (negative is away);
+ *  planes: [{ src, z, y, x, pin, width, cover, sway, opacity, depthMap, relief, water, breeze, pulse }]  z is metres from the start point (negative is away);
+ *  cover: grow to fill a tall phone screen; use it on every full photograph. water: height of the horizon in the picture (0 to 1): the sea below it moves, larger as it comes nearer. breeze: how far
+ *  the top of a plant bends (.01 is a light wind). pulse: seconds between the sweeps of a lamp.
  *  width is in screen widths at that distance. depthMap with relief gives one photograph depth of its own.
  *  camera: { fov, x, y, z, look }  each a number or stops.  pointer: how far the visitor's own movement shifts the view.
  *  keep: how far across the pictures (0 to 1) the thing that must stay on a narrow phone screen stands. */
@@ -80,7 +82,10 @@ export function depth({ planes, camera = {}, pointer = .35, haze = null, keep = 
   let aspect = 1;
   const place = () => items.forEach(({ mesh, p, ratio }) => {
     const d = Math.abs(p.z), h = 2 * d * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)), wide = Math.max(h * aspect, h * 1.1);
-    const w = wide * (p.width || 1.25); mesh.scale.set(w, w / ratio, 1);
+    let w = wide * (p.width || 1.25);
+    // cover: a wide picture grows until it fills a tall screen above and below its pin
+    if (p.cover) { const [a, b] = p.pin || [.5, .5]; w = Math.max(w, h * ratio * 1.08 * Math.max((1 - b) / (1 - a), b / a)); }
+    mesh.scale.set(w, w / ratio, 1);
     // pin: [a, b] holds the point `a` up the picture at height `b` on the screen, whatever the window's shape: horizons stay level
     mesh.position.set((p.x || 0) * wide + (.5 - keep) * w * clamp(1.15 - aspect), p.pin ? (p.pin[1] - .5) * h + (.5 - p.pin[0]) * w / ratio : (p.y || 0) * h, p.z); mesh.userData.at = mesh.position.clone();
   });
@@ -90,12 +95,18 @@ export function depth({ planes, camera = {}, pointer = .35, haze = null, keep = 
         const map = await picture(p.src, renderer), bump = p.depthMap ? await picture(p.depthMap, renderer) : null;
         const material = new THREE.ShaderMaterial({
           transparent: true, depthWrite: false,
-          uniforms: { map: { value: map }, bump: { value: bump }, relief: { value: p.relief ?? .04 }, eye: { value: new THREE.Vector2() }, opacity: { value: 1 },
+          uniforms: { map: { value: map }, bump: { value: bump }, relief: { value: p.relief ?? .04 }, time: { value: n * 3.7 }, eye: { value: new THREE.Vector2() }, opacity: { value: 1 },
             haze: { value: new THREE.Color(haze ? haze.colour : 0) }, amount: { value: haze ? clamp((Math.abs(p.z) - (haze.near || 0)) / ((haze.far || 100) - (haze.near || 0))) * (haze.max ?? .8) : 0 } },
           vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-          fragmentShader: `uniform sampler2D map,bump;uniform float relief,opacity,amount;uniform vec2 eye;uniform vec3 haze;varying vec2 vUv;void main(){vec2 q=vUv;
+          fragmentShader: `${p.water ? NOISE : ''}uniform sampler2D map,bump;uniform float relief,opacity,amount,time;uniform vec2 eye;uniform vec3 haze;varying vec2 vUv;void main(){vec2 q=vUv;
             ${bump ? 'for(int i=0;i<6;i++){float d=texture2D(bump,q).r-.5;q=vUv+eye*d*relief;}' : ''}
-            vec4 c=texture2D(map,q);gl_FragColor=vec4(mix(c.rgb,haze,amount),c.a*opacity);}`,
+            ${p.breeze ? `float up=q.y*q.y;q.x+=up*${(+p.breeze).toFixed(4)}*(sin(time*.9+q.x*5.)+.45*sin(time*2.3+q.x*17.)+.2*sin(time*5.1+q.x*41.));` : ''}
+            ${p.water ? `float down=max(0.,${(+p.water).toFixed(4)}-q.y),near=down/${(+p.water).toFixed(4)};vec2 w=vec2(q.x*9./(.12+near),log(.02+near)*7.);
+            float swell=vnoise(w*vec2(.5,1.)+vec2(time*.12,time*.55))-.5,chop=vnoise(w*vec2(3.1,3.4)+vec2(-time*.5,time*1.1))-.5;
+            q+=smoothstep(0.,.06,near)*(.12+near)*vec2(swell*.006+chop*.0022,swell*.011+chop*.0035);` : ''}
+            vec4 c=texture2D(map,q);
+            ${p.water ? 'float glint=vnoise(w*vec2(9.,11.)+vec2(time*.9,-time*1.7));c.rgb*=1.+smoothstep(0.,.05,near)*(swell*.10+smoothstep(.80,.97,glint)*.38*(1.-near*.6));' : ''}
+            gl_FragColor=vec4(mix(c.rgb,haze,amount),c.a*opacity);}`,
         });
         const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), material); mesh.renderOrder = p.z; scene.add(mesh);
         items.push({ mesh, p, n, ratio: map.image.width / map.image.height });
@@ -108,7 +119,7 @@ export function depth({ planes, camera = {}, pointer = .35, haze = null, keep = 
       cam.position.set((along(camera.x ?? 0, t)) + eye.x * s, (along(camera.y ?? 0, t)) + eye.y * s * .5, along(camera.z ?? 0, t));
       cam.rotation.set(look[1] - eye.y * s * .012, look[0] + eye.x * s * .012, 0);
       for (const { mesh, p, n } of items) {
-        mesh.material.uniforms.eye.value.set(eye.x, eye.y); mesh.material.uniforms.opacity.value = along(p.opacity ?? 1, t);
+        mesh.material.uniforms.eye.value.set(eye.x, eye.y); mesh.material.uniforms.opacity.value = along(p.opacity ?? 1, t) * (p.pulse ? (still ? .7 : .35 + .65 * Math.pow(.5 + .5 * Math.sin(time / p.pulse * 6.2832), 5)) : 1); mesh.material.uniforms.time.value = still ? n * 3.7 : time + n * 3.7;
         mesh.position.x = mesh.userData.at.x + (p.drift ? ((time * p.drift + mesh.scale.x) % (mesh.scale.x * 2)) - mesh.scale.x : 0);
         mesh.rotation.z = p.sway && !still ? Math.sin(time * .6 + n * 1.7) * p.sway : 0;
         mesh.visible = p.z < cam.position.z - .06;                       // the camera can fly past things
@@ -192,8 +203,9 @@ export function film({ src, poster, range = [0, 1], through = null, focus = [.5,
 /** A real object with real light. build(THREE) returns an Object3D, or { object, update }; or give model: 'thing.glb'.
  *  poses: { x, y, z, turn, tilt, roll, size } each a number or stops. lights: softboxes painted into the reflections,
  *  [{ at: [x, y, z], size: [w, h], colour, power }]. refract: glass in this layer bends the layers behind it.
+ *  around: a landscape photograph for the object to stand in, so its metal and glass reflect the real scene; glow is its strength.
  *  drag: people can turn it and let it spin on. shadow: a contact shadow this far below. */
-export function object({ build, model, poses = {}, lights, camera = {}, refract = false, drag = true, shadow = null, key = null }) {
+export function object({ build, model, poses = {}, lights, camera = {}, refract = false, drag = true, shadow = null, key = null, around = null, glow = 1 }) {
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(camera.fov || 30, 1, .1, 100), rig = new THREE.Group(), hold = new THREE.Group();
   cam.position.set(0, 0, camera.distance || 8); rig.add(hold); scene.add(rig);
   let extra, spin = 0, turn = 0, tilt = 0, narrow = 1, blob;
@@ -204,6 +216,10 @@ export function object({ build, model, poses = {}, lights, camera = {}, refract 
       for (const l of lights || [{ at: [-4, 5, 4], size: [4, 4], power: 14 }, { at: [6, 1, 2], size: [1, 7], power: 9 }, { at: [0, -5, 3], size: [8, 1], power: 2 }]) {
         const m = new THREE.Mesh(new THREE.PlaneGeometry(...l.size), new THREE.MeshBasicMaterial({ color: new THREE.Color(l.colour || '#ffffff').multiplyScalar(l.power || 5), side: THREE.DoubleSide }));
         m.position.set(...l.at); m.lookAt(0, 0, 0); room.add(m);
+      }
+      if (around) {
+        const map = await picture(around, renderer); map.wrapS = THREE.MirroredRepeatWrapping; map.repeat.set(2, 1);
+        room.add(new THREE.Mesh(new THREE.SphereGeometry(50, 48, 24), new THREE.MeshBasicMaterial({ map, side: THREE.BackSide, color: new THREE.Color(glow, glow, glow) })));
       }
       scene.environment = pm.fromScene(room, .015).texture; pm.dispose();
       if (key) { const d = new THREE.DirectionalLight(key.colour || '#fff', key.power || 2); d.position.set(...key.at); scene.add(d); }

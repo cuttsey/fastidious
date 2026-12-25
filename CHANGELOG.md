@@ -16,7 +16,8 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 - `fastidious/references/build-card.md`: the full route for one page or one screen on one card, with named triggers for opening a specialist skill. The first practice run showed each build reading 270,000 to 370,000 characters of instructions before designing. With the card, three builds used 44% fewer new tokens (`benchmark/results/practice-2.md`).
 - `parts/scene-stage`: parallax worlds, scroll-scrubbed film, 3D objects and shaders on one canvas and one scroll clock, in any combination, with five shader changes between scenes.
 - `fastidious/scripts/direct.py`: one sentence in, three scene directions out, and a page that already moves with `--start`.
-- `render-engineer/scripts/make_scrub.sh`: encodes film that follows the scroll without stutter.
+- `render-engineer/scripts/make_scrub.sh`: encodes film that follows the scroll without stutter, with a sharp upright crop for phones.
+- `render-engineer/references/photographed-worlds.md` and `scripts/cut_layers.sh`: turn one generated or real photograph into a world with depth, living water, a film and a 3D object that reflects it.
 - `fastidious/references/stacks.md` and `formats.md`: fitting a build to React, Vue, Svelte, Astro, Angular, site builders and native apps; and decks, banners, social posts, app screens and charts.
 - `fastidious/references/enhance-loop.md`: the loop at the heart of Fastidious. It goes over every hover, click, edge and wait until the page passes a stop test, never for a set number of rounds.
 - `fastidious/scripts/filmstrip.js`: photographs every control as it is hovered, pressed, dragged and released, and names those where nothing happens.

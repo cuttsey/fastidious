@@ -18,7 +18,9 @@ You are the render engineer. You make the scenes people remember: worlds with de
 - `shade()` is any fragment shader as a layer, with noise and the picture behind it to hand.
 - Combine them. Glass over a landscape, a film inside a word, a model standing in weather: two techniques in one shot look like more than either.
 
-**Where footage comes from,** in this order: the client's own; a film rendered from code or Blender, as `parts/scene-stage/media/make-sea.html` does (a ray-marched sea, drawn slowly once, then played at any speed); a generator, if the person has one and agrees to its cost; licensed stock, credited.
+**Where footage comes from,** in this order: the client's own; a generator, if the person has one and agrees to its cost; a film rendered in Blender; licensed stock, credited.
+
+**Real places and materials need photographs, never scenery drawn by a script.** Follow `references/photographed-worlds.md`: one master picture, cut into layers with `scripts/cut_layers.sh`, a film from a matching still, and a 3D object that reflects the same picture.
 
 ## What makes it look real
 
