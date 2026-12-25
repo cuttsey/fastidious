@@ -68,6 +68,7 @@ Build with the project's own framework and component library, and read that libr
 ## 7. Use it, then measure it
 
 ```bash
+python3 ../fastidious/scripts/gates.py site/          # this check with every other gate, together
 node scripts/interface-check.js http://localhost:3000/book
 node scripts/interface-check.js http://localhost:3000/book --setup "document.querySelector('#filters').click()"
 ```

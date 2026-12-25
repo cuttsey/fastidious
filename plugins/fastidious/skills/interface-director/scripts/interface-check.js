@@ -195,18 +195,21 @@ async function lostClick(page, add) {
     await page.route('**/*', r => r.request().method() !== 'GET' || r.request().isNavigationRequest() ? r.abort() : r.continue());
     return page;
   };
-  for (const w of widths) {
+  const first = widths[0], jobs = widths.map(w => async () => {
     const page = await open(w);
     for (const f of await page.evaluate(survey)) add(f.level, f.rule, f.where, f.msg, w);
     await focusShows(page, (...a) => add(...a, w));
     await page.close();
-    if (w === widths[0]) { const fresh = await open(w); await emptyForms(fresh, (...a) => add(...a, w)); await fresh.close();
-      const again = await open(w); await lostClick(again, (...a) => add(...a, w)); await again.close(); }
-  }
+  });
+  jobs.push(async () => { const p = await open(first); await emptyForms(p, (...a) => add(...a, first)); await p.close(); });
+  jobs.push(async () => { const p = await open(first); await lostClick(p, (...a) => add(...a, first)); await p.close(); });
   // Reflow: at 320px nothing but a table, chart or map may need sideways scrolling (WCAG 1.4.10)
-  const slim = await open(320);
-  const over = await slim.evaluate(() => { const d = document.documentElement; scrollTo(9999, 0); return scrollX > 1 ? d.scrollWidth - innerWidth : 0; });
-  if (over) add('FAIL', '1.4.10', 'page', `scrolls ${over}px sideways in a 320px window`, 320);
+  jobs.push(async () => {
+    const slim = await open(320);
+    const over = await slim.evaluate(() => { const d = document.documentElement; scrollTo(9999, 0); return scrollX > 1 ? d.scrollWidth - innerWidth : 0; });
+    if (over) add('FAIL', '1.4.10', 'page', `scrolls ${over}px sideways in a 320px window`, 320);
+  });
+  await Promise.all(jobs.map(j => j()));
   await browser.close();
   const list = [...found.values()].sort((a, b) => a.level.localeCompare(b.level)), fails = list.filter(f => f.level === 'FAIL').length;
   if (asJson) console.log(JSON.stringify(list, null, 1));

@@ -17,7 +17,9 @@ The process follows the Design Council's double diamond, alternating divergence 
 - Resuming a project: read `STUDIO-STATE.md` first and continue from there.
 - Steering: when the person asks "what next?", when the work feels off, or when evidence contradicts an earlier decision.
 
-For a single, self-contained task (one critique, one copy review), call the specialist skill directly; the conductor is not needed.
+For a single, self-contained task (one critique, one copy review), call the specialist skill directly; the conductor is not needed. For one page or one screen, use `fastidious/references/build-card.md`, which holds this process in brief.
+
+Open each skill when its phase begins, one file at a time. Reading them all first fills the session with instructions that every later turn pays for, and crowds out the work.
 
 ## Working rules
 

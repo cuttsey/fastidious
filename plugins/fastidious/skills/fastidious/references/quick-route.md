@@ -17,10 +17,8 @@ Offer the full route instead when the job is a brand, a rebrand, a campaign or a
 4. **Set the tokens.** Colours come from the subject's own world. Faces come from `font-registry`, which holds the loading links. Check the palette before using it: `python3 colour-director/scripts/palette.py check tokens.json`.
 5. **Build it whole**, with real copy, at phone and desktop widths, with one signature moment that performs the idea. Use `interface-director` when people do something on the screen.
 6. **Run the gates.** These are never skipped, because they are the difference between quick and careless:
-   - `python3 default-detector/scripts/tells.py page.html`
-   - `node fastidious/scripts/legibility-check.js <url> --full`
-   - `node interface-director/scripts/interface-check.js <url>`, when there is a form, table or chart
-   - Look at your own screenshots at 390 and 1440 pixels wide and fix what you would be embarrassed by.
+   - `python3 fastidious/scripts/gates.py <site folder>` runs the scan for tells, text contrast and the interface check together, and saves pictures at 390 and 1440 pixels wide.
+   - Look at the pictures and fix what you would be embarrassed by.
 7. **Hand over** in a few lines: the idea, the assumptions to confirm, what each gate said, and what the full route would add. Write `STUDIO-STATE.md` with `Route: quick`, the choices made and the stages not run.
 
 ## What it leaves out

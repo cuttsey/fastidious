@@ -9,8 +9,11 @@ Built on impeccable taste. These house rules apply to all design work in this st
 
 ## Start
 
-1. If `STUDIO-STATE.md` exists, read it and resume. If the person asks for something quick or a first version, follow `references/quick-route.md`, which asks once and keeps the gates. Otherwise run `studio-conductor`, which sequences the other skills.
-2. Check the crew once per session: `python3 scripts/crew_stack.py check`, run from this skill's folder. It confirms that the third-party skills Fastidious builds on (Impeccable, Taste, Emil Kowalski's skills, GreenSock's GSAP skills, Anatomy) are installed at their pinned commits. If any are missing, offer `python3 scripts/crew_stack.py install`, which never overwrites a skill it did not install. Do not improvise a missing skill silently.
+1. If `STUDIO-STATE.md` exists, read it and resume. Otherwise pick the route by the size of the job, say which, and read only what it names:
+   - **One page or one screen**, however ambitious: `references/build-card.md`, the full route on one card. It condenses the specialist skills and says when to open one. This is the usual route.
+   - **Something quick**, or a first version: `references/quick-route.md`, which asks once and keeps the gates.
+   - **A brand, a campaign, a film or several kinds of page:** `studio-conductor`, which sequences the other skills. Open each skill when its stage begins, not before.
+2. When a stage calls on a third-party skill, check the crew once per session: `python3 scripts/crew_stack.py check`, run from this skill's folder. It confirms that the third-party skills Fastidious builds on (Impeccable, Taste, Emil Kowalski's skills, GreenSock's GSAP skills, Anatomy) are installed at their pinned commits. If any are missing, offer `python3 scripts/crew_stack.py install`, which never overwrites a skill it did not install. Do not improvise a missing skill silently.
 3. For a single, self-contained task (one critique, one animation), go straight to the specialist skill. The house rules still apply.
 
 ## Choose the personality first
@@ -24,11 +27,13 @@ Before anything else in a new project, unless `STUDIO-STATE.md` already records 
 
 ## House rules
 
+**Read little, look often.** Whatever is opened stays in the session and is paid for on every later turn. Never read the skills folder through before starting; open one file at a time, at the moment it is needed. Run the automatic checks together with `python3 scripts/gates.py <site folder>`, never one by one.
+
 1. **Studio-portfolio quality, every output.** The client work of thirteen studios defines the bar: Holographik, Twenty Nine, Porto Rocha, Bakken & Bæck, Phantom, Verve, HOW+HOW, ToyFight, Analogue, Ragged Edge, Studio Dumbar, Bleed and Koto. Their portfolios, not their own websites, are the benchmark: 507 works inventoried in `references/benchmark-works.md`. Before anything is shown as finished, run the studio test in `references/studio-benchmark.md`: set the rendered output beside two or three works of the same kind, looked at in a browser, and send it back unless it could sit among them without being the weakest. This holds for a whole site and for a single hover, slide or icon. The works are a bar, never a look to copy.
 2. **The personality is the product.** Before choosing any effect, name the personality: a few traits, each with what it permits and what it rules out. Check every decision against it, including copy, motion, hover, sound, imagery, microcopy, empty states, errors and the footer. Reject anything that could sit unchanged on a competitor's site.
 3. **Clean and correct is not the bar.** On any site build, run `detail-craft` after the interaction baseline: one to three signature moments that perform the idea, plus the ambient detail layer. Keep restraint calls and fallbacks.
 4. **Cursor, scrollbar and hover ship in version 1.** Design all three in `DETAIL-PLAN.md` before the first build, following Stage C0 of `detail-craft`. The cursor comes from the subject's world and keeps the native cursor for touch, coarse pointers and script failure. The scrollbar uses brand tokens in both themes and respects forced colours. Hover is one brand gesture, mirrored on keyboard focus, with a reduced-motion fallback.
-5. **Explain every detail.** After any design or build, write `DESIGN-RATIONALE-DETAILS.md` without being asked, using `detail-craft/references/rationale-template.md`. It has six registers: personality, persuasion, routes deprioritised, proof, inclusion, and craft and cost. Signature moments get all six in full.
+5. **Explain every detail.** After any design or build, write `DESIGN-RATIONALE-DETAILS.md` without being asked, using `detail-craft/references/rationale-template.md`. It has six registers: personality, persuasion, routes deprioritised, proof, inclusion, and craft and cost. Signature moments get all six in full. On the build card, one page in `DESIGN-RATIONALE.md` does this job unless the person asks for more.
 6. **Keep images sharp.** When an image is the evidence or the artwork, add depth or interaction around it, never by re-rendering its pixels.
 7. **Fill the frame, then matte.** Plan A: `object-fit: cover` with a per-image `object-position` on the focal point. `detail-craft/scripts/focus.py` can suggest one, and you always check the crop by eye. Plan B: an edge-colour matte, only when cropping would cut needed text or a whole object, or when the image is a transparent cut-out.
 8. **Brand books move.** Build every brand book's Applications chapter with `supermock`: the real site on a laptop and a phone, out-of-home in real, credited photographs, animated display ads and a showreel.
