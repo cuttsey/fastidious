@@ -16,6 +16,8 @@ A website for an invented Cornish knitwear maker. The brand, its people, prices 
 
 **How the stitches are found.** `make/knit.py` reads the regular pattern of stocking stitch in a photograph and works out which column and row every pixel belongs to. That is why letters follow the folds and end on whole stitches. `make/cut.py` does the same for the two portraits.
 
+**Lettering without waiting.** `site/letters.js` holds the heading face as stitches, written by `make/letters.js`, so knitted words do not depend on a font loading. Both fonts are also inside `site.css`, because some servers send font files without a type. Raise the `?v=` numbers in `index.html` when you change a file.
+
 **Look.** The yarns are the colours on the shelves in the last picture of the film: Postbox, Thrift, Gorse, Hedge, Harbour and Fleece. Headings are Jersey 10, a pixel face whose squares become stitches. Reading text sits on woven labels in Aleo.
 
 **Limits.** A line holds about six letters. Six-letter words lose a column from each wide letter to fit, as they would on squared paper. The people's jumpers are narrower, so words there are trimmed a little more.

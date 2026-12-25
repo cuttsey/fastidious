@@ -17,10 +17,10 @@ function boing(up = 1) { if (!loud) return; const t = ac.currentTime, o = ac.cre
 function baa() { if (!loud) return; const t = ac.currentTime, o = ac.createOscillator(), l = ac.createOscillator(), lg = ac.createGain(), am = ac.createGain(), g = ac.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(265, t); o.frequency.linearRampToValueAtTime(318, t + .12); o.frequency.linearRampToValueAtTime(228, t + .85); l.frequency.value = 9.5; lg.gain.value = .42; am.gain.value = .58; l.connect(lg).connect(am.gain); g.gain.setValueAtTime(.001, t); g.gain.linearRampToValueAtTime(.5, t + .07); g.gain.setValueAtTime(.45, t + .55); g.gain.exponentialRampToValueAtTime(.001, t + .92); for (const [f, q, v] of [[760, 7, .9], [1500, 9, .6], [2600, 9, .22]]) { const b = ac.createBiquadFilter(), bg = ac.createGain(); b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q; bg.gain.value = v; o.connect(b).connect(bg).connect(am); } am.connect(g).connect(out); o.start(t); l.start(t); o.stop(t + 1); l.stop(t + 1); }
 
 /* ---------- charts: letters, bands and pictures, one stitch a pixel ---------- */
-const scrap = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), glyphs = {};
-function letters(text) {   /* Jersey is drawn on a grid 10 squares tall, so at this size one square is one stitch */
-  if (glyphs[text]) return glyphs[text]; scrap.canvas.width = 220; scrap.canvas.height = 14; scrap.font = '18.6667px Jersey'; scrap.textBaseline = 'alphabetic'; scrap.fillText(text, 2, 11); const d = scrap.getImageData(0, 0, 220, 14).data, on = []; let a = 220, b = 0; for (let y = 0; y < 14; y++) for (let x = 0; x < 220; x++) if (d[(y * 220 + x) * 4 + 3] > 127) { on.push([x, y]); a = Math.min(a, x); b = Math.max(b, x); }
-  return glyphs[text] = { w: on.length ? b - a + 1 : 0, on: on.map(([x, y]) => [x - a, y - 1]) };
+const glyphs = {}, glyph = c => LETTERS[c] || LETTERS[c.normalize('NFD')[0]] || LETTERS['?'];
+function letters(text) {   /* letters.js holds Jersey as stitches: its squares are a stitch each */
+  if (glyphs[text]) return glyphs[text]; const on = []; let at = 0, a = 1e4, b = -1; for (const c of text) { const [go, from, ...cols] = glyph(c); cols.forEach((v, i) => { for (let y = 0; y < 14; y++) if (v >> y & 1) { const x = at + from + i; on.push([x, y - 1]); a = Math.min(a, x); b = Math.max(b, x); } }); at += go; }
+  return glyphs[text] = { w: on.length ? b - a + 1 : 0, on: on.map(([x, y]) => [x - a, y]) };
 }
 function wrap(text, max) { const lines = []; let line = ''; for (const w of text.split(/\s+/).filter(Boolean)) { const t = line ? line + ' ' + w : w; if (line && (max === MAXW ? slim(t) : letters(t)).w > max) { lines.push(line); line = w; } else line = t; } if (line) lines.push(line); return lines; }
 /* words too wide for the chest lose the middle column of each wide letter, as a knitter would do on squared paper */
@@ -203,7 +203,7 @@ addEventListener('pointermove', e => { const d = Math.hypot(e.clientX - mouse[0]
 function relay() { measure(); paintPage(); sizeGround(); if (ground) { ground.chart(page, false); } covers.a = way.offsetTop + 4; covers.b = way.offsetTop + way.offsetHeight - innerHeight - 4; fit(tc); fit(tl); wears.forEach(w => { if (fit(w.canvas)) w.dirty = true; }); paper(); rollIn(); rope.once = rope2.once = 0; $$('.tab', foot).forEach(t => { t._y = null; }); onScroll(); }
 let proof; const near = (el, f) => new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); f(); } }, { rootMargin: '900px' }).observe(el);
 async function start() {
-  await Promise.all([document.fonts.load('20px Jersey'), document.fonts.load('17px Aleo')]).catch(() => {}); dress(); measure(); marks();
+  await Promise.race([document.fonts.ready, new Promise(ok => setTimeout(ok, 1200))]); dress(); measure(); marks();
   try { ground = await wool.ground(gc); root.classList.add('wool'); } catch (e) { root.classList.add('no-wool'); hint.textContent = 'This browser cannot draw the knitting, but your words still go on the order.'; console.info('Purl: no WebGL here, so the page is plain.', e.message); }
   relay(); for (const e of [pen, field, way, foot]) watch.observe(e); requestAnimationFrame(frame);
   if (!ground) return;
