@@ -60,18 +60,24 @@ def serve(folder):
     return f"http://127.0.0.1:{server.server_port}/"
 
 
+def stop(why):
+    print(f"gates: {why}", file=sys.stderr)
+    sys.exit(2)
+
+
 def node_env():
     """Finds playwright and pngjs, and fetches pngjs into a cache once if it is missing."""
     root = subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip()
-    env = {**os.environ, "NODE_PATH": os.pathsep.join(filter(None, [os.environ.get("NODE_PATH"), root, str(MODULES / "node_modules")]))}
+    near = [str(p / "node_modules") for start in (pathlib.Path.cwd(), SKILLS) for p in (start, *start.parents) if (p / "node_modules").is_dir()]
+    env = {**os.environ, "NODE_PATH": os.pathsep.join(filter(None, [os.environ.get("NODE_PATH"), *near, root, str(MODULES / "node_modules")]))}
     has = lambda name: subprocess.run(["node", "-e", f"require('{name}')"], env=env, capture_output=True, cwd=tempfile.gettempdir()).returncode == 0
     if not has("playwright"):
-        sys.exit("gates: needs playwright for node (npm install -g playwright, then npx playwright install chromium)")
+        stop("needs playwright for node (npm install -g playwright, then npx playwright install chromium)")
     if not has("pngjs"):
         MODULES.mkdir(parents=True, exist_ok=True)
         subprocess.run(["npm", "install", "--silent", "--no-save", "--prefix", str(MODULES), "pngjs@7.0.0"], capture_output=True, timeout=90)
         if not has("pngjs"):
-            sys.exit("gates: needs pngjs (npm install -g pngjs)")
+            stop("needs pngjs (npm install -g pngjs)")
     return env
 
 
