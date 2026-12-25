@@ -74,7 +74,7 @@ From `SIGN-SYSTEM.md`'s myth and `FRAME.md`'s frame, list what the subject *does
 | the people behind it | the founders as illustrated characters in the hero (carrying the name, with their pets), whose style shifts as you scroll (collage to line drawing) so the page moves from "show" to "explain" |
 | money, business case, outcomes | the product object at the centre with the exact figures arranged around it ("in exact figures"), each with its qualifier; options as stacked cards with identical metric sets |
 
-Choose **one to three** signature moments. More dilutes them. Write each as: *"On this page, [the subject's own thing] becomes [the device]."* Apply the competitor test: if a direct competitor could use the same sentence, keep looking.
+Choose **one showpiece** and one or two signature moments in the same world. More big scenes dilute them; small responses never do, and every one deserves the same care. Write each as: *"On this page, [the subject's own thing] becomes [the device]."* Apply the competitor test: if a direct competitor could use the same sentence, keep looking.
 
 ### Diegetic devices and the stakes arc
 
@@ -171,7 +171,7 @@ Before sign-off, walk the site and score each row 0 (absent), 1 (present but gen
 | Fallbacks | Do reduced motion, no-JS and phone each carry the meaning? |
 | Performance | Do scenes hold 60fps and meet the weight budget? |
 
-Score only the rows that apply. A site scoring below two-thirds of its possible total is not premium yet; fix the lowest rows first. A site with idea or fallbacks at 0 fails regardless of total.
+Score only the rows that apply. A site scoring below two-thirds of its possible total is not premium yet; fix the lowest rows first. A site with idea or fallbacks at 0 fails regardless of total. Passing this audit starts `fastidious/references/enhance-loop.md`; it does not end the work.
 
 ## Stage F: the detail rationale (required)
 

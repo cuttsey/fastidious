@@ -60,6 +60,18 @@ class Gates(unittest.TestCase):
         self.assertEqual(done.returncode, 2, done.stdout + done.stderr)
         self.assertIn("DID NOT RUN", done.stdout)
 
+    def test_the_filmstrip_names_dead_controls_only(self):
+        with tempfile.TemporaryDirectory() as d:
+            page = pathlib.Path(d, "index.html")
+            page.write_text("<style>button{all:unset;padding:20px}.live:hover{background:red}.live:active{background:blue}</style>"
+                            "<button class=live>Pull</button><br><button class=dull>Push</button>", encoding="utf-8")
+            film = SKILLS / "fastidious" / "scripts" / "filmstrip.js"
+            done = subprocess.run(["node", str(film), page.as_uri(), "--out", d], capture_output=True, text=True, timeout=60)
+            self.assertEqual(done.returncode, 1, done.stdout + done.stderr)
+            self.assertIn("button.dull Push: hovering changes nothing", done.stdout)
+            self.assertNotIn("button.live", done.stdout)
+            self.assertTrue(pathlib.Path(d, "sheet-1.png").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

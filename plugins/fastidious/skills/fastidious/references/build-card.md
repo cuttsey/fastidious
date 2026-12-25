@@ -1,12 +1,12 @@
 # The build card
 
-The full route for one page or one screen, on one card. It holds the rules from the specialist skills that change the work most, so a builder can start designing after reading this and the brief. The specialists remain the authority: open one when a trigger below sends you there, and never "to be thorough".
+The full route for one page or one screen, on one card. It gets you to a first build quickly, so that most of the work can go into `enhance-loop.md`, which is where the page becomes extraordinary. Read that file too, before you design. It holds the rules from the specialist skills that change the work most, so a builder can start designing after reading this and the brief. The specialists remain the authority: open one when a trigger below sends you there, and never "to be thorough".
 
 Reading has a price. Every file opened stays in the session and is paid for again on each later turn. The first benchmark run spent more on reading manuals than on designing (`benchmark/results/practice-1.md` in the Fastidious repository).
 
 ## How to read
 
-- This card and the brief, then design. Open at most **three** more skill files in the whole build, each for a named trigger.
+- This card, `enhance-loop.md` and the brief, then design. Open at most **three** more skill files in the whole build, each for a named trigger.
 - One file per command, and only the section you need (`grep -n '^#' file`, then that range). Several files at once overflow the reading limit, and you pay twice.
 - Never list or read the whole skills folder.
 
@@ -64,16 +64,16 @@ The version goes after the package name: `.../npm/@fontsource/bagnard@5.3.0/400.
 
 ## 4. Choose the details
 
-- **One to three signature moments** that perform the idea, separated by calm. Each has a finished still state for reduced motion and no JavaScript, and its own phone composition.
-- **When the page must win someone over, make one thing worth coming to see.** Take one object from the subject, large, on the first screen, drawn, modelled or lit to a finish you would put on a poster, and let people handle it if that explains it. Spend more of the work here than on any other part. Several small moments do not add up to one fine one. Then cut the words around it until nothing competes. A tool people use daily needs clear pictures instead, not a showpiece.
+- **One showpiece, and the moments around it,** all in one world. Pace them so each lands. Each has a finished still state for reduced motion and no JavaScript, and its own phone composition.
+- **The showpiece** is an object or scene from the subject, large, on the first screen, finished to poster standard and there to be handled. Several small moments do not add up to it. Cut the words around it until nothing competes. In a tool used daily it is the working picture itself, responding as the real thing would.
 - **Always, from the first version:** one hover gesture from the subject's world, mirrored on focus; a scrollbar in the brand's colours; and on brand pages with a fine pointer, a cursor from the subject's world that says what a click does. A working tool keeps the native cursor over fields, tables, charts and controls.
 - One easing and one set of durations. Animate only transform, opacity, clip-path and mask. Nothing pops: selecting, opening, failing and succeeding all move.
 - Sound starts only from a gesture, with a visible switch. Stop drawing loops when nothing changes or the scene is off screen.
-- Weight: about 300 KB of media above the fold. Real 3D earns its cost when the chosen object is one people would want to turn, pull or see moving; otherwise render or draw it.
+- Weight: about 300 KB before the first picture and the main action appear. The showpiece may then stream in behind a composed still. Never cut its finish to save weight; compress, stage and step down by device.
 
-## 5. Build it whole, once
+## 5. Build it whole, then enhance it
 
-Write the page complete, with real copy, every state, both widths and the fallbacks, in one pass. Use separate files for structure, style and script. Then change it with small patches.
+Write the page complete, with real copy, every state, both widths and the fallbacks, in one pass. Use separate files for structure, style and script. This is round zero of the enhance loop. From here, work in small patches, one object at a time.
 
 - Semantic HTML first. Real buttons, links, labels, headings in order, one `h1`.
 - A control is announced by the words it shows. Add hidden words after them; do not replace them with an `aria-label`.
@@ -93,7 +93,7 @@ It serves the folder, runs every automatic check at once in about a minute, prin
 3. **Mend the gates' FAILs** in the same patch. Keep a warning only with a line in `DESIGN-RATIONALE.md`.
 4. **Run the gates again** after the last change. Never hand over on an old run.
 
-Three rounds are normally enough. After that, change something only if you can name what is wrong with it. If separate agents are available, give one fresh critic the pictures, the brief and `default-detector/references/tells.md`, and ask: does this look like a model made it, and what is weakest? Mend what it finds. If they are not, say the critic did not run.
+These steps clear faults. They do not make the page extraordinary. Go on to `enhance-loop.md` and stay in it until its stop test passes; run the gates again at the end and whenever a round changes structure. If separate agents are available, give one fresh critic the pictures, the brief and `default-detector/references/tells.md`, and ask: does this look like a model made it, and what is weakest? Mend what it finds. If they are not, say the critic did not run.
 
 ## 7. Hand over
 

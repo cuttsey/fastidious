@@ -5,6 +5,9 @@ description: Entry point and house rules for the Fastidious design stack. Use to
 
 # Fastidious
 
+
+**The purpose:** showpiece interfaces, graphically rich and interactive, that feel real in whatever style they are drawn. They immerse people through details most agencies would forget. Every detail makes the experience. A page that is clean, clever and correct has not met the purpose. Build it, then follow `references/enhance-loop.md` over every hover, click, edge and wait, round after round, until it is truly astonishing.
+
 Built on impeccable taste. These house rules apply to all design work in this stack.
 
 ## Start
@@ -31,7 +34,7 @@ Before anything else in a new project, unless `STUDIO-STATE.md` already records 
 
 1. **Studio-portfolio quality, every output.** The client work of thirteen studios defines the bar: Holographik, Twenty Nine, Porto Rocha, Bakken & Bæck, Phantom, Verve, HOW+HOW, ToyFight, Analogue, Ragged Edge, Studio Dumbar, Bleed and Koto. Their portfolios, not their own websites, are the benchmark: 507 works inventoried in `references/benchmark-works.md`. Before anything is shown as finished, run the studio test in `references/studio-benchmark.md`: set the rendered output beside two or three works of the same kind, looked at in a browser, and send it back unless it could sit among them without being the weakest. This holds for a whole site and for a single hover, slide or icon. The works are a bar, never a look to copy.
 2. **The personality is the product.** Before choosing any effect, name the personality: a few traits, each with what it permits and what it rules out. Check every decision against it, including copy, motion, hover, sound, imagery, microcopy, empty states, errors and the footer. Reject anything that could sit unchanged on a competitor's site.
-3. **Clean and correct is not the bar.** On any site build, run `detail-craft` after the interaction baseline: one to three signature moments that perform the idea, plus the ambient detail layer. Keep restraint calls and fallbacks.
+3. **Clean and correct is not the bar.** On any site build, run `detail-craft` after the interaction baseline: one showpiece and the moments around it that perform the idea, plus the ambient detail layer. Then run the enhance loop. It ends on its stop test, never after a set number of rounds and never because the gates pass. Quality is never traded for fewer tokens; save those on reading and reporting. Keep the fallbacks.
 4. **Cursor, scrollbar and hover ship in version 1.** Design all three in `DETAIL-PLAN.md` before the first build, following Stage C0 of `detail-craft`. The cursor comes from the subject's world and keeps the native cursor for touch, coarse pointers and script failure. The scrollbar uses brand tokens in both themes and respects forced colours. Hover is one brand gesture, mirrored on keyboard focus, with a reduced-motion fallback.
 5. **Explain every detail.** After any design or build, write `DESIGN-RATIONALE-DETAILS.md` without being asked, using `detail-craft/references/rationale-template.md`. It has six registers: personality, persuasion, routes deprioritised, proof, inclusion, and craft and cost. Signature moments get all six in full. On the build card, one page in `DESIGN-RATIONALE.md` does this job unless the person asks for more.
 6. **Keep images sharp.** When an image is the evidence or the artwork, add depth or interaction around it, never by re-rendering its pixels.

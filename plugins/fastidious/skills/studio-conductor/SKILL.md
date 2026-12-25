@@ -19,7 +19,7 @@ The process follows the Design Council's double diamond, alternating divergence 
 
 For a single, self-contained task (one critique, one copy review), call the specialist skill directly; the conductor is not needed. For one page or one screen, use `fastidious/references/build-card.md`, which holds this process in brief.
 
-Open each skill when its phase begins, one file at a time. Reading them all first fills the session with instructions that every later turn pays for, and crowds out the work.
+Open each skill when its phase begins, one file at a time. Once the first build stands, run `fastidious/references/enhance-loop.md` until its stop test passes. Reading them all first fills the session with instructions that every later turn pays for, and crowds out the work.
 
 ## Working rules
 

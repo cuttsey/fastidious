@@ -14,6 +14,8 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 - `examples/tide-boat`: a booking screen for an invented ferry, with the tide curve as its timetable.
 - `scripts/check_examples.sh`, and a CI job that runs it: every example's text contrast is measured on every screen, in both Kiln & Co. themes and with the showcases' menus open.
 - `fastidious/references/build-card.md`: the full route for one page or one screen on one card, with named triggers for opening a specialist skill. The first practice run showed each build reading 270,000 to 370,000 characters of instructions before designing. With the card, three builds used 44% fewer new tokens (`benchmark/results/practice-2.md`).
+- `fastidious/references/enhance-loop.md`: the loop at the heart of Fastidious. It goes over every hover, click, edge and wait until the page passes a stop test, never for a set number of rounds.
+- `fastidious/scripts/filmstrip.js`: photographs every control as it is hovered, pressed, dragged and released, and names those where nothing happens.
 - `fastidious/scripts/gates.py`: serves a site, runs every automatic gate at once, saves pictures and prints only what needs a decision.
 
 ### Removed
