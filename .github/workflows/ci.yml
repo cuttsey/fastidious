@@ -36,7 +36,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        example: [kiln-and-co, hollow-lane, tidewater, mallow-fenn, tide-boat, kestle-tern]
+        example: [kiln-and-co, hollow-lane, tidewater, mallow-fenn, tide-boat, kestle-tern, jjan]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

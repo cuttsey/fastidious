@@ -50,6 +50,18 @@ class Measuring(unittest.TestCase):
         out = self.check("#000", "#fff", hidden)
         self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
 
+    # A fixed bar whose gaps let clicks through, with one solid, labelled piece over the start of the line.
+    BAR = ('<div style="position:fixed;inset:10px 0 auto;height:50px;pointer-events:none">'
+           '<b style="position:absolute;left:0;width:110px;height:50px;background:#111;color:#fff;font:20px sans-serif;pointer-events:auto">MENU</b></div>')
+
+    def test_text_under_a_piece_of_a_click_through_bar_is_skipped(self):
+        out = self.check("#111", "#fff", self.BAR)
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+
+    def test_text_in_the_gap_of_a_click_through_bar_is_still_measured(self):
+        out = self.check("#bbb", "#fff", self.BAR)
+        self.assertEqual(out.returncode, 1, out.stdout + out.stderr)
+
     def test_a_passing_fade_is_measured_at_rest(self):
         fade = "<style>@keyframes f{from{color:#eee}to{color:#000}}p{animation:f 2s steps(1,end) both}</style>"
         out = self.check("#000", "#fff", fade)

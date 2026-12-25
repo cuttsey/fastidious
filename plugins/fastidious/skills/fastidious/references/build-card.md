@@ -77,6 +77,8 @@ The version goes after the package name: `.../npm/@fontsource/bagnard@5.3.0/400.
 - Sound starts only from a gesture, with a visible switch. Stop drawing loops when nothing changes or the scene is off screen.
 - Weight: about 300 KB before the first picture and the main action appear. The showpiece may then stream in behind a composed still. Never cut its finish to save weight; compress, stage and step down by device.
 
+For a page that sells or shows something, meet the nine points in `the-standard.md` without being asked.
+
 ## 5. Build it whole, then enhance it
 
 Write the page complete, with real copy, every state, both widths and the fallbacks, in one pass. Use separate files for structure, style and script. This is round zero of the enhance loop. From here, work in small patches, one object at a time.
