@@ -46,13 +46,16 @@ class Direct(unittest.TestCase):
             self.assertEqual(mine.read_text(), "mine")
 
 
+# Without a graphics card, preparing the first scene holds the page for a long while and leaves no free animation frames.
+# So this waits on a timer, and says how long each step took: a hang and a slow machine then look different.
 PROBE = """
 const { chromium } = require('playwright'); (async () => {
-  const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: 480, height: 320 } }), errors = [];
+  const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: 480, height: 320 } }), errors = [], t0 = Date.now(), step = s => console.error(((Date.now() - t0) / 1000).toFixed(1) + 's', s, errors.join(' | '));
   p.on('pageerror', e => errors.push(e.message)); p.on('console', m => { if (/scene-stage|THREE/.test(m.text())) errors.push(m.text()); });
-  await p.goto(process.argv[1]); await p.waitForFunction(() => window.stage); await p.evaluate(() => stage.ready);
+  p.on('requestfailed', r => step('failed: ' + r.url()));
+  await p.goto(process.argv[1], { timeout: 60000 }); step('loaded'); await p.waitForFunction(() => window.stage, null, { polling: 200, timeout: 90000 }).catch(e => { step('no stage'); throw e; }); await p.evaluate(() => stage.ready); step('ready');
   const look = () => p.evaluate(() => new Promise(done => requestAnimationFrame(() => { const c = document.createElement('canvas'); c.width = 48; c.height = 32; const x = c.getContext('2d'); x.drawImage(document.getElementById('stage'), 0, 0, 48, 32); const d = x.getImageData(0, 0, 48, 32).data; done([...d].filter((_, i) => i % 4 < 3)); })));
-  const at = []; for (const q of [0.05, 0.45, 0.95]) { await p.evaluate(q => stage.go(q), q); await p.waitForTimeout(1500); at.push(await look()); }
+  const at = []; for (const q of [0.05, 0.45, 0.95]) { await p.evaluate(q => stage.go(q), q); await p.waitForTimeout(1500); at.push(await look()); step('drawn at ' + q); }
   const apart = (a, b) => a.reduce((s, v, i) => s + Math.abs(v - b[i]), 0) / a.length;
   const active = await p.evaluate(() => document.querySelectorAll('.is-active').length);
   await p.evaluate(() => stage.destroy()); const left = await p.evaluate(() => document.documentElement.className);
@@ -70,9 +73,10 @@ class Stage(unittest.TestCase):
             quiet = type("Quiet", (http.server.SimpleHTTPRequestHandler,), {"log_message": lambda *a: None})
             server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(quiet, directory=str(site)))
             threading.Thread(target=server.serve_forever, daemon=True).start()
-            done = subprocess.run(["node", "-e", PROBE, f"http://127.0.0.1:{server.server_port}/"], capture_output=True, text=True, timeout=100)
+            done = subprocess.run(["node", "-e", PROBE, f"http://127.0.0.1:{server.server_port}/"], capture_output=True, text=True, timeout=200)
             server.shutdown()
             self.assertEqual(done.returncode, 0, done.stderr)
+            print(done.stderr, file=sys.stderr)
             seen = json.loads(done.stdout)
             self.assertEqual(seen["errors"], [])
             self.assertGreater(min(seen["moved"]), 4, "scenes should look different from each other")
