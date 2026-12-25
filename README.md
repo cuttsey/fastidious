@@ -219,7 +219,7 @@ The examples are plain HTML. Clone the repository, run `python3 -m http.server -
 
 ## The benchmark
 
-Fastidious means to be the best design harness there is, and that has to be tested where it can lose. [`benchmark`](benchmark/README.md) sets six fixed briefs, rivals pinned to exact versions (plain Claude with no skill among them), blind judging, and the results a claim would need. No run has been completed yet, so there is no claim to make.
+Fastidious means to be the best design harness there is, and that has to be tested where it can lose. [`benchmark`](benchmark/README.md) sets six fixed briefs, rivals pinned to exact versions (plain Claude with no skill among them), blind judging, and the results a claim would need. One [practice run](benchmark/results/practice-1.md) is complete. No final run is, so there is no claim to make.
 
 ## Fair questions
 
