@@ -1,0 +1,11 @@
+{
+  "note": "Who takes part. Every entry gets the same brief, model, effort, tools and time. Pins change only between runs.",
+  "entries": [
+    {"id": "plain", "name": "Claude with no design skill", "pin": null},
+    {"id": "fastidious", "name": "Fastidious, full route with every fork answered by its own recommendation", "repo": "cuttsey/fastidious", "pin": "the commit under test"},
+    {"id": "fastidious-quick", "name": "Fastidious, quick route", "repo": "cuttsey/fastidious", "pin": "the commit under test"},
+    {"id": "uupm", "name": "UI UX Pro Max", "repo": "nextlevelbuilder/ui-ux-pro-max-skill", "pin": "813772fca40395c162d07851e652ce9f01d1c0f1"},
+    {"id": "impeccable", "name": "Impeccable", "repo": "pbakaus/impeccable", "pin": "414603bf14c7a344edb466bb1f85690c77ce8b7d"},
+    {"id": "taste", "name": "Taste", "repo": "leonxlnx/taste-skill", "pin": "12af471f627f866411b4bd785b19646d3672784c"}
+  ]
+}

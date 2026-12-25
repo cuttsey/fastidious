@@ -217,6 +217,10 @@ Every example is invented. None is a real business, and nothing in them is for s
 
 The examples are plain HTML. Clone the repository, run `python3 -m http.server --directory examples` and open `http://localhost:8000`, because GitHub shows the source of an HTML file, not the page. Tidewater and Mallow Fenn need the server: browsers block script modules on a page opened as a file. CI measures the text contrast of all five, and uses the booking screen as a person would, with [`scripts/check_examples.sh`](scripts/check_examples.sh).
 
+## The benchmark
+
+Fastidious means to be the best design harness there is, and that has to be tested where it can lose. [`benchmark`](benchmark/README.md) sets six fixed briefs, rivals pinned to exact versions (plain Claude with no skill among them), blind judging, and the results a claim would need. No run has been completed yet, so there is no claim to make.
+
 ## Fair questions
 
 The short version is below. The [press release and FAQ](PRFAQ.md) covers who Fastidious is for and who it is not for, and answers the rude questions too.

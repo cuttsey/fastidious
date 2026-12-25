@@ -11,3 +11,5 @@ motion/
 *.mov
 !plugins/**/examples/**/*.mp4
 !assets/*.mp4
+# benchmark runs hold other tools' output; publish results, not the builds
+benchmark/runs/

@@ -10,6 +10,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 - `examples/kiln-and-co`: an invented pottery school, as a one-page site and a fifteen-section brand book (version 2.0). Its people and pictures are AI-generated through the Higgsfield connector, and the example says so.
 - `interface-director`: a skill for screens people do something with. It settles the task, the worst-case data and every state, chooses between a form, a table and a chart, and carries the brand into the working parts. Its `interface-check.js` uses the rendered page with a keyboard, an empty form, a hurried click and a 320-pixel window, and checks fields, tables, tap targets and chart colours.
 - The quick route, `/fastidious quick ...`: one set of questions, three directions, one checked first version. The gates still run, and the full route can take it up later.
+- `benchmark`: a blind test of Fastidious against other design skills and against plain Claude, with six briefs, pinned entries and rules for what may be claimed. No run has been completed yet.
 - `examples/tide-boat`: a booking screen for an invented ferry, with the tide curve as its timetable.
 - `scripts/check_examples.sh`, and a CI job that runs it: every example's text contrast is measured on every screen, in both Kiln & Co. themes and with the showcases' menus open.
 
