@@ -20,6 +20,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 - `render-engineer/scripts/make_scrub.sh`: encodes film that follows the scroll without stutter, with a sharp upright crop for phones.
 - `colour-director/scripts/picture.py`: the page and its pictures share one set of colours. It reads a palette from a picture, regrades a picture or film into a palette, and checks that the two agree.
 - `fastidious/scripts/catalogue.py` and its page: one sentence finds three mixes of 62 styles, 45 Coolors palettes and 54 open type pairings. The page picks one of 23 photographs to suit the sentence and draws each mix on it, full screen; each style remakes the photograph (ink, thread, stained glass, cut paper, chrome). The palette can lead or the picture can, including a picture of your own.
+- `examples/purl`: a knitwear website drawn stitch by stitch from photographed wool, with a jumper that takes the visitor's word, a film that follows a thread and an order form with a drawing chart. `make/knit.py` finds every stitch in a photograph of knitting.
 - `examples/jjan`: a soda website with a live 3D can, a cast of five characters, a song the visitor mixes and a six-pack to build.
 - `examples/kestle-tern`: a sports car website with film, a photographic view of its parts, a colour chooser and a booking form.
 - `render-engineer/scripts/loop_film.py`, `part_masks.py` and `repaint.py`: endless tracking shots, parts of a photograph people can point at, and new paint under the same light.

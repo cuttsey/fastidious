@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purl: say it in wool</title>
+<meta name="description" content="Purl is an invented Cornish knitwear maker. Type a word and watch it knitted into a real wool jumper, stitch by stitch.">
+<meta name="theme-color" content="#ff86b3">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/aleo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="under" aria-hidden="true"></div>
+<canvas id="ground" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <a class="tab brand" href="#top" aria-label="Purl hand knitted, back to the top"><b>Purl</b><span>Hand knitted</span></a>
+  <nav class="tab links" aria-label="Main"><a href="#dilys">The sheep</a><a href="#path">The thread</a><a href="#yarn">The yarn</a><a href="#worn">Worn</a></nav>
+  <div class="ends"><button class="tab sound" type="button" aria-pressed="false">Sound <b>off</b></button><a class="tab go" href="#order">Make mine</a></div>
+</header>
+
+<main id="main">
+<section class="hero" id="top" data-wool="hero">
+  <div class="say">
+    <h1 data-knit>Say it in wool.</h1>
+    <form class="tab patch words" id="words" autocomplete="off">
+      <label for="say">Type something short</label>
+      <div class="line"><input id="say" name="say" type="text" maxlength="22" value="Hello" autocapitalize="characters" spellcheck="false" aria-describedby="sayhint"><button class="btn small" type="button" id="another">Give me one</button></div>
+      <p id="sayhint" role="status">It knits as you type. A word can be six letters or so.</p>
+    </form>
+  </div>
+  <div class="stage" id="stage">
+    <canvas class="jumper" id="jumper" role="img" aria-label="A chunky wool jumper with your words knitted across the chest"></canvas>
+    <img class="plain" src="media/jumper-front.webp" alt="A chunky hand-knitted wool jumper" width="1765" height="1675" fetchpriority="high">
+    <canvas class="threads" id="threads" aria-hidden="true"></canvas>
+    <button class="tag-pull" id="pull" type="button"><span>Do not pull</span></button>
+  </div>
+  <div class="tools">
+    <button class="btn" type="button" id="turn">Turn it round</button>
+    <p>Or grab the wool and stretch it.</p>
+  </div>
+</section>
+
+<section class="dilys" id="dilys" data-wool="sky">
+  <div class="intro">
+    <h2 data-knit>Meet Dilys.</h2>
+    <p class="tab patch">Head of supply. She turns a wet Cornish hillside into wool all year, and has never once replied to an email. <b id="dilys-says" role="status">Go on, say hello.</b></p>
+  </div>
+  <button class="sheep" id="sheep" type="button" aria-label="Say hello to Dilys the sheep">
+    <span class="shade" aria-hidden="true"></span>
+    <img class="on" data-pose="stand" src="media/sheep-stand.webp" alt="" width="400" height="375" loading="lazy" draggable="false">
+    <img data-pose="walk" src="media/sheep-walk.webp" alt="" width="428" height="349" loading="lazy" draggable="false">
+    <img data-pose="leap" src="media/sheep-leap.webp" alt="" width="373" height="358" loading="lazy" draggable="false">
+    <img data-pose="graze" src="media/sheep-graze.webp" alt="" width="409" height="306" loading="lazy" draggable="false">
+    <img data-pose="stare" src="media/sheep-stare.webp" alt="" width="266" height="416" loading="lazy" draggable="false">
+    <img data-pose="bleat" src="media/sheep-bleat.webp" alt="" width="266" height="419" loading="lazy" draggable="false">
+    <img data-pose="shorn" src="media/sheep-shorn.webp" alt="" width="243" height="399" loading="lazy" draggable="false">
+    <img data-pose="sleep" src="media/sheep-sleep.webp" alt="" width="420" height="211" loading="lazy" draggable="false">
+  </button>
+</section>
+
+<section class="path" id="path" aria-label="Follow the thread from the field to the needles">
+  <div class="frame">
+    <picture class="still"><source media="(max-width: 700px) and (orientation: portrait)" srcset="media/path-small.jpg"><img src="media/path.jpg" alt="A Cornish headland made entirely of wool: knitted fields, a yarn sea and a felt cottage with a red roof. A path of cream yarn runs up to the door." width="1920" height="1080" loading="lazy"></picture>
+    <video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <ol class="steps">
+      <li class="tab patch"><h2>It starts as weather.</h2><p>Rain makes grass, and grass makes Dilys. One fleece a year, taken in June when she is glad to see it go.</p></li>
+      <li class="tab patch"><h2>Then it is one long thread.</h2><p>Washed, combed and twisted from three plies. Your jumper takes 1,140 metres of it, with no joins where you can see.</p></li>
+      <li class="tab patch"><h2>Somebody lets it in.</h2><p>Every jumper has one maker, from the first loop to the last. It takes about 26 hours and a good deal of tea.</p></li>
+      <li class="tab patch"><h2>This one is yours.</h2><p>It is on the needles. It only needs to know what to say.</p><a class="btn" href="#order">Finish it</a></li>
+    </ol>
+  </div>
+</section>
+
+<section class="yarn" id="yarn" data-wool="fleece">
+  <div class="intro"><h2 data-knit>Pick a yarn.</h2>
+  <p class="tab patch">Six yarns. Choose one for the jumper and the whole page is knitted again to match, all <b class="count">94,000</b> stitches of it. The balls roll, if you give them a push.</p></div>
+  <div class="which tab" role="radiogroup" aria-label="Which part are you choosing for?"><label><input type="radio" name="part" value="main" checked><span>The jumper</span></label><label><input type="radio" name="part" value="word"><span>The words</span></label></div>
+  <div class="balls" id="balls"></div>
+</section>
+
+<section class="worn" id="worn" data-wool="worn">
+  <h2 data-knit>Suits you.</h2>
+  <div class="people">
+    <figure class="person" data-who="nell"><canvas role="img" aria-label="Nell, in your jumper"></canvas><img class="plain" src="media/nell.webp" alt="Nell, silver hair cropped short, in a cream wool jumper" width="1252" height="2224" loading="lazy"><figcaption class="tab"><b>Nell</b> wears a medium. Says it is the pockets she misses.</figcaption></figure>
+    <figure class="person" data-who="dre"><canvas role="img" aria-label="Dre, in your jumper with its colours swapped"></canvas><img class="plain" src="media/dre.webp" alt="Dre, short twists and a hoop earring, in a cream wool jumper" width="1203" height="2192" loading="lazy"><figcaption class="tab"><b>Dre</b> wears a large, colours swapped. Will not give it back.</figcaption></figure>
+  </div>
+</section>
+
+<section class="order" id="order" data-wool="order">
+  <h2 data-knit>Cast on.</h2>
+  <div class="bench">
+    <div class="look"><canvas id="proof" role="img" aria-label="Your jumper so far"></canvas><img class="plain" src="media/jumper-front.webp" alt="" width="1765" height="1675" loading="lazy"></div>
+    <form id="order-form" class="tab sheet" novalidate>
+      <fieldset class="one"><legend>What it says</legend><label for="say2">Your words</label><input id="say2" type="text" value="Hello" maxlength="22" autocapitalize="characters" spellcheck="false" aria-describedby="say2-err"><p class="err" id="say2-err" hidden></p></fieldset>
+      <fieldset class="draw"><legend>Draw on it</legend><p id="draw-help">One square is one stitch. Draw with your finger or mouse, or use the arrow keys and the space bar.</p>
+        <div class="paper"><canvas id="chart" tabindex="0" role="application" aria-label="Knitting chart" aria-describedby="draw-help chart-at"></canvas></div><p class="sr" id="chart-at" role="status"></p>
+        <div class="motifs" role="group" aria-label="Ready-made motifs"></div></fieldset>
+      <fieldset class="edge"><legend>Bands</legend><div class="opts" id="bands"></div></fieldset>
+      <fieldset class="size" aria-describedby="size-err"><legend>Size, by your chest</legend><div class="opts" id="sizes"></div><p class="err" id="size-err" hidden></p></fieldset>
+      <fieldset class="for"><legend>Name tape</legend><label for="name">Whose is it?</label><input id="name" type="text" maxlength="24" autocomplete="off" aria-describedby="name-err"><p class="err" id="name-err" hidden></p></fieldset>
+      <div class="pay"><p><b>£185</b><span>Posted in about five weeks</span></p><button class="btn big" type="submit">Cast it on</button></div>
+      <p class="sample">Purl is invented, so nothing is sold or sent.</p>
+    </form>
+    <div class="tab done" id="done" tabindex="-1" hidden></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot" id="foot" data-wool="foot">
+  <h2 data-knit>Do not pull.</h2>
+  <p class="tab patch">This page is one piece of knitting: <b class="wide">96</b> stitches across and <b class="tall">900</b> rows long. That loose end by the hem holds all of it.</p>
+  <div class="end"><canvas id="tail" aria-hidden="true"></canvas><button class="tag-pull" id="undo" type="button"><span>Loose end</span></button></div>
+  <img class="asleep" src="media/sheep-sleep.webp" alt="Dilys, asleep on the hill" width="423" height="215" loading="lazy">
+  <p class="tab small-print">Purl, Dilys, Nell and Dre are invented, and so are the prices and figures. The pictures and film were made with AI. An example made with Fastidious.</p>
+</footer>
+<a class="counter" href="#dilys" aria-label="Row counter: go to the next part"><span aria-hidden="true"><i></i><i></i><i></i><i></i></span><b aria-hidden="true">row</b></a>
+<script src="wool.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
