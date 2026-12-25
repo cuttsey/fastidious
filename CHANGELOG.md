@@ -10,7 +10,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 - `examples/kiln-and-co`: an invented pottery school, as a one-page site and a fifteen-section brand book (version 2.0). Its people and pictures are AI-generated through the Higgsfield connector, and the example says so.
 - `interface-director`: a skill for screens people do something with. It settles the task, the worst-case data and every state, chooses between a form, a table and a chart, and carries the brand into the working parts. Its `interface-check.js` uses the rendered page with a keyboard, an empty form, a hurried click and a 320-pixel window, and checks fields, tables, tap targets and chart colours.
 - The quick route, `/fastidious quick ...`: one set of questions, three directions, one checked first version. The gates still run, and the full route can take it up later.
-- `benchmark`: a blind test of Fastidious against other design skills and against plain Claude, with six briefs, pinned entries and rules for what may be claimed. No run has been completed yet.
+- `benchmark`: a blind test of Fastidious against other design skills and against plain Claude, with six briefs, pinned entries and rules for what may be claimed. It has a voting page for judges. One practice run is complete, which supports no claims.
 - `examples/tide-boat`: a booking screen for an invented ferry, with the tide curve as its timetable.
 - `scripts/check_examples.sh`, and a CI job that runs it: every example's text contrast is measured on every screen, in both Kiln & Co. themes and with the showcases' menus open.
 
@@ -24,6 +24,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ### Fixed
 
+- `interface-check.js` now fails a control whose spoken name leaves out the words it shows (WCAG 2.5.3). The benchmark's first practice run found nine such controls that it had missed.
 - The number of reference sources was given as 85, 97 and 110 in different places. It is 116, and `validate.py` now checks it.
 - `examples/kiln-and-co`: text over pictures now meets WCAG 2.2 AA contrast. The hero's shade belongs to the copy and follows it at every size, the header is solid behind its own links as the page scrolls, photo captions sit on a deeper shade, and the throwing steps keep their words off the wheel. The preview and brand book hero shots are retaken.
 - `examples/kiln-and-co`: with reduced motion, the 3D scene was redrawn on every frame though nothing moved. It is now drawn only when the scroll, window or theme changes, which looks the same and frees slower devices.

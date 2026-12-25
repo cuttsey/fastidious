@@ -64,6 +64,11 @@ class Interface(unittest.TestCase):
     def test_hidden_focus_fails(self):
         self.assertIn(("FAIL", "2.4.7"), self.check('<style>*{outline:none!important}</style><button style="padding:12px">Pay</button>', 1))
 
+    def test_a_name_that_leaves_out_the_visible_words_fails(self):
+        self.assertIn(("FAIL", "2.5.3"), self.check('<button style="padding:12px" aria-label="Leave Quarry Bank for another day">Not today</button>', 1))
+        self.check('<button style="padding:12px" aria-label="Not today, Quarry Bank">Not today</button>'
+                   '<button style="padding:12px" aria-label="Close">×</button>', 0)
+
     def test_table_and_page_width_faults(self):
         got = self.check('<table><tr><td>Boat</td><td>Fare</td></tr><tr><td>Early</td><td>9</td></tr></table><div style="width:700px">wide</div>', 1)
         self.assertLessEqual({("FAIL", "1.3.1"), ("FAIL", "1.4.10")}, got)

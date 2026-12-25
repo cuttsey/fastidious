@@ -76,6 +76,14 @@ function survey() {
   });
   for (const b of hit.filter(e => e.matches('button,a,[role=button]'))) if (!text(b) && !tidy(b) && !b.title && ![...b.querySelectorAll('img[alt],svg title,[aria-label]')].some(e => e.getAttribute('alt') || e.getAttribute('aria-label') || text(e))) add('FAIL', '4.1.2', b, 'is a control with no name');
 
+  // Label in name: a control must be announced by the words it shows, or people who speak to their device cannot press it (WCAG 2.5.3)
+  const plain = t => t.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const seenText = e => { const walk = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), all = []; while (walk.nextNode()) { const t = walk.currentNode; if (t.data.trim() && shown(t.parentElement) && getComputedStyle(t.parentElement).clipPath === 'none') all.push(t.data); } return plain(all.join(' ')); };
+  for (const b of hit.filter(e => e.matches('button,a,summary,[role=button],[role=tab],[role=checkbox],[role=switch]') && tidy(e))) {
+    const says = seenText(b);
+    if (says.length > 1 && !` ${plain(tidy(b))} `.includes(` ${says} `)) add('FAIL', '2.5.3', b, `shows "${says.slice(0, 40)}" but is announced as "${tidy(b).slice(0, 60)}"; keep the visible words together in the name`);
+  }
+
   // Tables
   for (const t of [...document.querySelectorAll('table')].filter(t => shown(t) && !/^(presentation|none)$/.test(t.getAttribute('role')))) {
     const rows = [...t.rows], heads = t.querySelectorAll('th');

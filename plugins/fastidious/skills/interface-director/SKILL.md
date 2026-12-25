@@ -61,6 +61,8 @@ For each part, write what appears when it is: empty for the first time, empty af
 
 `SIGN-SYSTEM.md` and `BRAND-SYSTEM.md` still rule. Give the identity to the figures, the selected state, the focus ring, the chart's own drawing and the words, before any decoration. Status colours stay separate from the brand accent and always come with a word or shape. The custom cursor steps aside over fields, tables and charts. Motion explains a change of state, or it goes.
 
+**Say what you show.** When a control repeats, such as "Add" beside each site, extend its visible words with hidden text: "Add Mill Orchard to the round". An `aria-label` that drops or splits the visible words leaves people who speak to their device unable to press it (WCAG 2.5.3).
+
 Build with the project's own framework and component library, and read that library's current documentation for its form, table and focus behaviour. Do not recall it from memory.
 
 ## 7. Use it, then measure it

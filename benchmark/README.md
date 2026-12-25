@@ -2,7 +2,7 @@
 
 Fastidious aims to be the best design harness there is. That is a claim about other people's work as much as its own, so it has to be tested where it can lose. This folder holds the test. The rules were written before any result existed.
 
-**Status: no run has been completed. Until one has, nobody should say that Fastidious beats anything here.**
+**Status: one practice run is complete ([results](results/practice-1.md)). No final run is, so nobody should say yet that Fastidious beats anything here.**
 
 ## What is compared
 
@@ -11,7 +11,7 @@ Fastidious aims to be the best design harness there is. That is a claim about ot
 
 ## How a run works
 
-1. **Build.** Each entry gets a fresh session, the same brief word for word, and the same model, effort, tools and time limit. Nobody helps. Where an entry asks a question, the answer is "use your own recommendation". Keep the first finished output, including the bad ones. Save it as `runs/<run>/<brief>/<entry>/index.html`, with the time and tokens used in `cost.json` beside it.
+1. **Build.** Each entry gets a fresh session, the same brief word for word, and the same model, effort, tools and time limit. Nobody helps. Where an entry asks a question, the answer is "use your own recommendation". Keep the first finished output, including the bad ones. Save it as `runs/<run>/<brief>/<entry>/index.html`, with the time and tokens used in `cost.json` beside it. Add up the tokens of every turn: the total an agent reports at the end may be only the size of its last turn.
 2. **Blind.** `python3 benchmark/bench.py blind <run>` photographs every page at phone and desktop width and saves each under a letter. The key is kept apart from the pictures.
 3. **Judge.** Each judge sees two unnamed pages for the same brief and says which they would rather have made, or calls a tie. Every pair is judged with the order swapped as well. A judge who recognises an entry says so and sits that pair out. `python3 benchmark/bench.py ballot <run>` makes a voting page, and `read` enters the votes copied from it. People count for claims. Model judges are for practice only, because a model may prefer the habits of its own family.
 4. **Measure.** `python3 benchmark/bench.py measure <run>` counts accessibility faults with axe-core, which none of the entries wrote. Fastidious's own checkers are left out of the count, since it was built to pass them.
