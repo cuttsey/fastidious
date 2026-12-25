@@ -39,11 +39,13 @@ The strongest device is usually the subject's own thing doing the page's real jo
 
 ## 2. Decide the look from the subject
 
+**Search before you choose.** `python3 fastidious/scripts/catalogue.py "<the job in a sentence>"` offers three mixes of style, palette and type pairing: a close fit, another road and a surprise. Each names one thing to build. `--kind palettes` searches one shelf, `--use a/b/c` prints the CSS, and `--page <folder>` makes a page the person can browse and choose from. Take the subject's real colours over any palette when you can see them. The rules below still judge the result.
+
 **Avoid the model's own house style.** Hard, never: glowing orbs, frosted glass, gradient headline text, one fancy italic or coloured word in a headline, emoji as icons, a centred hero with a pill button, the same rounded shadowed card for everything, dashboards of nested outlines, invented proof. Only with a written reason: cream grounds, terracotta, framework purple, near-black with one neon accent, tracked-out capitals over sections, mono for labels, pill shapes, coloured side borders, marquees, live dots, icons in tinted tiles, "01 / 02".
 
 **Colour.** Take a set from the subject's own materials and light, never one favourite at a time. Every colour has a job: ground, surface, text, one accent for action, signals apart from it. Navy with gold, and teal with orange, are the stock answers to "cinematic": look at a real place at a real hour instead. One loud colour, two at most. Wide range of lightness, tinted lights, darks with a hue. Not the category's code. Stakes set the volume: quiet where people risk money or health, loud where they make things. Write `colour/tokens.json` as `{"colours": {...}, "pairs": [...]}` and run `python3 colour-director/scripts/palette.py check` on it once.
 
-**Type.** One display face whose history fits the subject and one plain companion; a third only for a real job. Load only from this list (OFL, all on jsDelivr as `https://cdn.jsdelivr.net/npm/<package>@5.3.0/<file>.css`):
+**Type.** One display face whose history fits the subject and one plain companion; a third only for a real job. Load only from the catalogue's pairings or this list (OFL, all on jsDelivr as `https://cdn.jsdelivr.net/npm/<package>@5.3.0/<file>.css`):
 
 | Face | Package and file | Good for |
 | --- | --- | --- |

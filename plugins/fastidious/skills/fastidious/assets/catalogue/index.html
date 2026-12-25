@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Fastidious catalogue</title>
+<meta name="claude:search" content="A searchable design catalogue. Describe what you are making in one sentence and it offers three directions, each a named visual style with a colour palette and a pair of typefaces, shown as small live pages. Choose one and the whole page wears it. Browse 62 styles, 86 checked palettes and 54 open type pairings, mix them, and copy the CSS or a brief for Claude. Style guide, palette finder, font pairing tool.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Hanken+Grotesk:wght@400..800&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600&family=Spectral:ital,wght@0,400;1,400&family=Aleo:wght@700&family=Bebas+Neue&family=Poetsen+One&family=Oranienbaum&display=swap">
+<link rel="stylesheet" href="styles-demos.css">
+<link rel="stylesheet" href="catalogue.css">
+</head>
+<body>
+<a class="skip" href="#directions">Skip to the directions</a>
+<header class="top">
+  <a class="logo" href="#top">Fastidious <span>catalogue</span></a>
+  <nav aria-label="Shelves"><a href="#styles">Styles</a><a href="#palettes">Palettes</a><a href="#pairings">Pairings</a></nav>
+</header>
+
+<main id="top">
+  <section class="ask">
+    <form id="ask" role="search">
+      <label for="brief">What are you making?</label>
+      <textarea id="brief" rows="1" maxlength="160" spellcheck="false" enterkeyhint="search" autocomplete="off">A quiet hotel on a cold beach</textarea>
+      <div class="help">
+        <p id="heard" role="status"></p>
+        <button type="button" id="another">Try another brief</button>
+      </div>
+    </form>
+  </section>
+  <h1 class="off">The Fastidious catalogue of styles, palettes and type pairings</h1>
+  <section id="directions" aria-label="Three directions" tabindex="-1"><div class="three" id="three"></div></section>
+
+  <section class="shelf" id="styles">
+    <div class="head"><h2>Styles</h2><p>What it looks like, and the one thing to build that makes it more than a look.</p>
+      <label class="find"><span>Search styles</span><input type="search" data-find="styles" placeholder="calm, retro, dark"></label></div>
+    <div class="styles" data-shelf="styles"></div>
+  </section>
+  <section class="shelf" id="palettes">
+    <div class="head"><h2>Palettes</h2><p>Each comes from a real place. The words you read and the buttons you press all pass their contrast checks.</p>
+      <label class="find"><span>Search palettes</span><input type="search" data-find="palettes" placeholder="sea, warm, night"></label></div>
+    <div class="palettes" data-shelf="palettes"></div>
+  </section>
+  <section class="shelf" id="pairings">
+    <div class="head"><h2>Pairings</h2><p>One face to be remembered and one to be read. All of them are open and free to use.</p>
+      <label class="find"><span>Search pairings</span><input type="search" data-find="pairings" placeholder="heritage, playful, precise"></label></div>
+    <div class="pairings" data-shelf="pairings"></div>
+  </section>
+</main>
+
+<footer><p>Take the colours of the real subject over any palette here when you can see them. A direction is where the work starts.</p>
+<p>Part of <a href="https://github.com/cuttsey/fastidious">Fastidious</a>. The sample words are invented.</p></footer>
+
+<aside class="mix" aria-label="Your mix">
+  <div class="parts">
+    <a href="#styles"><small>Style</small><b id="mStyle"></b></a>
+    <a href="#palettes"><small>Palette</small><b id="mPalette"></b></a>
+    <a href="#pairings"><small>Pairing</small><b id="mPairing"></b></a>
+  </div>
+  <div class="take"><button type="button" id="copyBrief">Copy for Claude</button><button type="button" id="copyCss" class="second">Copy CSS</button></div>
+  <p class="off" role="status" id="said"></p>
+</aside>
+<noscript><p class="nojs">The catalogue needs JavaScript. The same search runs from the command line: python3 catalogue.py "a quiet hotel on a cold beach"</p></noscript>
+<script src="catalogue-data.js"></script>
+<script src="engine.js"></script>
+<script src="catalogue.js"></script>
+</body>
+</html>

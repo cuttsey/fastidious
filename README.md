@@ -184,6 +184,7 @@ This repository is a Claude Code plugin marketplace with two plugins.
 | --- | --- | --- |
 | `crew_stack.py` | Installs and checks the crew at its pinned commits | git |
 | `promo_stack.py` | Installs, checks and smoke-tests the film stack | git, Node 22, ffmpeg |
+| `catalogue.py` | One sentence in, three looks out. Searches 62 styles, 86 contrast-checked palettes and 54 open type pairings, prints the CSS, and makes a page to browse with `--page` | Python 3 |
 | `legibility-check.js` | Renders each screen with text forced black, forced white and transparent, then measures WCAG contrast against the real backdrop. Exit code 1 on failure, so it can gate a hook or CI | `playwright`, `pngjs` |
 | `reel-capture.js` | Films a live page frame by frame by taking over its clock, so scroll reveals and animation are captured without dropped frames | `playwright`, `ffmpeg` |
 | `flash-check.py` | Screens a rendered video against WCAG 2.3.1. A screening check, not a certified test | `numpy`, `ffmpeg` |
