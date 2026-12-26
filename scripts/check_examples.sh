@@ -16,7 +16,7 @@ STANDARD=plugins/fastidious/skills/fastidious/scripts/standard-check.js # the pa
 PORT=${PORT:-8765}
 JOBS=${JOBS:-2}
 names=("$@")
-[ ${#names[@]} -gt 0 ] || names=(kiln-and-co hollow-lane tidewater mallow-fenn tide-boat kestle-tern jjan jjan-brand-book purl)
+[ ${#names[@]} -gt 0 ] || names=(kiln-and-co hollow-lane tidewater mallow-fenn tide-boat kestle-tern jjan jjan-brand-book purl ibid)
 
 python3 -m http.server "$PORT" --bind 127.0.0.1 --directory examples >/dev/null 2>&1 &
 server=$!
@@ -82,6 +82,14 @@ for name in "${names[@]}"; do
       check purl/site/index.html --full --widths 1110,1440
       TOOL=$INTERFACE check purl/site/index.html
       TOOL=$STANDARD check purl/site/index.html ;;
+    ibid)
+      check ibid/site/index.html --full --widths 390,820
+      check ibid/site/index.html --full --widths 1110,1440
+      dark="document.documentElement.dataset.theme='dark'"; pick() { echo "document.querySelector('[name=field][value=$1]').click()"; }
+      check ibid/site/index.html --full --widths 390,1440 --heights 900 --setup "$dark;$(pick body) ;; $dark;$(pick land)"
+      check ibid/site/index.html --full --widths 390,1440 --heights 900 --setup "$dark;$(pick sky) ;; $(pick body) ;; $(pick land)"
+      TOOL=$INTERFACE check ibid/site/index.html
+      TOOL=$STANDARD check ibid/site/index.html ;;
     *) echo "Unknown example: $name"; exit 2 ;;
   esac
   finish

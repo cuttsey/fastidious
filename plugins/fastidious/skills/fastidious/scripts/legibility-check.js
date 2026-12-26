@@ -42,6 +42,9 @@ function ratio(a, b) { return (Math.max(a, b) + .05) / (Math.min(a, b) + .05); }
 async function runs(page) {
   return page.evaluate(() => {
     const out = [], vw = innerWidth, vh = innerHeight;
+    // color-mix(), oklch() and the like come back in their own notation, so paint one pixel and read it.
+    const ink = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    const anyColour = c => { ink.clearRect(0, 0, 1, 1); ink.fillStyle = c; ink.fillRect(0, 0, 1, 1); const d = ink.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
     const bars = [...document.querySelectorAll('body *')].filter(e => { const p = getComputedStyle(e).position; return (p === 'fixed' || p === 'sticky') && e.offsetWidth; })
       // A bar that lets clicks through its gaps covers text only where its own pieces are, so test those one by one.
       .flatMap(e => getComputedStyle(e).pointerEvents === 'none' && e.childElementCount ? [...e.children] : [e]).map(e => ({ el: e, r: e.getBoundingClientRect() }));
@@ -57,7 +60,7 @@ async function runs(page) {
         if (+s.opacity === 0 || /^rect\(0px,? 0px,? 0px,? 0px\)$/.test(s.clip) || /^inset\((50|100)%/.test(s.clipPath) || (/hidden|clip/.test(s.overflow) && (box.width <= 1 || box.height <= 1))) { seen = false; break; }
       }
       if (!seen) continue;
-      const m = cs.color.match(/[\d.]+/g).map(Number); const al = m.length > 3 ? m[3] : 1; if (al < .05) continue; // unpainted, such as gradient text clipped to its background
+      const m = /^rgb/.test(cs.color) ? cs.color.match(/[\d.]+/g).map(Number) : anyColour(cs.color); const al = m.length > 3 ? m[3] : 1; if (al < .05) continue; // unpainted, such as gradient text clipped to its background
       const fs = parseFloat(cs.fontSize), big = fs >= 24 || (fs >= 18.66 && +cs.fontWeight >= 700);
       const rg = document.createRange(); rg.selectNodeContents(n);
       for (const r of rg.getClientRects()) {
@@ -69,7 +72,7 @@ async function runs(page) {
         const skip = bars.filter(b => !b.el.contains(el)).map(b => b.r).filter(b => b.right > r.left && b.left < r.right && b.bottom > r.top && b.top < r.bottom)
           .filter((b, i, all) => { const cx = (Math.max(b.left, r.left) + Math.min(b.right, r.right)) / 2, cy = (Math.max(b.top, r.top) + Math.min(b.bottom, r.bottom)) / 2;
             const top = document.elementFromPoint(cx, cy); return top && !el.contains(top) && !top.contains(el) && bars.some(x => x.r === b && x.el.contains(top)); })
-          .map(b => [b.left, b.top, b.right, b.bottom]);
+          .map(b => [b.left - 1, b.top - 1, b.right + 1, b.bottom + 1]); // and the soft pixel along the bar's edge
         out.push({ t: n.textContent.trim().slice(0, 48), x: Math.floor(r.left), y: Math.floor(r.top), w: Math.ceil(r.width), h: Math.ceil(r.height), c: m.slice(0, 3), al, need: big ? 3 : 4.5, skip });
       }
     }

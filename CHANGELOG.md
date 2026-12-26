@@ -29,6 +29,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 - `colour-director/scripts/picture.py`: the page and its pictures share one set of colours. It reads a palette from a picture, regrades a picture or film into a palette, and checks that the two agree.
 - `fastidious/scripts/catalogue.py` and its page: one sentence finds three mixes of 62 styles, 45 Coolors palettes and 54 open type pairings. The page picks one of 23 photographs to suit the sentence and draws each mix on it, full screen; each style remakes the photograph (ink, thread, stained glass, cut paper, chrome). The palette can lead or the picture can, including a picture of your own.
 - `examples/jjan-brand-book`: a brand book that behaves like an album. Its logo tester, lettering maker, member turntables, poster maker and zip packer all use the rules they explain. `make/logo.py` traces a drawn mark into clean outlines.
+- `examples/ibid`: a website for an AI company that shows its sources, with a fall through fourteen works of art, science and history, each inside a full stop in the one before; four works that turn into films of a possible future; and light and dark modes.
 - `examples/purl`: a knitwear website drawn stitch by stitch from photographed wool, with a jumper that takes the visitor's word, a film that follows a thread and an order form with a drawing chart. `make/knit.py` finds every stitch in a photograph of knitting.
 - `examples/jjan`: a soda website with a live 3D can, a cast of five characters, a song the visitor mixes and a six-pack to build.
 - `examples/kestle-tern`: a sports car website with film, a photographic view of its parts, a colour chooser and a booking form.
@@ -57,6 +58,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 ### Fixed
 
 - `examples/purl` was missing its two films, because the ignore rules skipped them.
+- `legibility-check.js` counted the soft edge of a bar as text of its own, which failed the brand book on one phone size. It also misread colours written with `color-mix()` or `oklch()`.
 - `install.sh` left out the parts library that `direct.py`, `render-engineer` and others need. It now installs it beside the skills.
 - `supermock` could not start unless another skill sat beside it, nor inside a container. It now carries its own browser helper.
 - Five skills, `render-engineer` among them, had descriptions that strict YAML readers reject, which can hide a skill completely. `validate.py` now checks this, model pins, and that every path a skill names is in an installed copy.
