@@ -1,6 +1,6 @@
 ---
 name: model-switcher
-description: Keeps model costs low by running each step on the cheapest Claude model and effort that does it well, and switching only at sensible boundaries. Use at the start of a session, before delegating to subagents, when the kind of work changes, or when the person asks about cost.
+description: Keeps model costs low by running each step on the cheapest Claude model and effort that does it well, and switching only at sensible boundaries. Use at the start of a session, before delegating to subagents, when the kind of work changes, or when the person asks about cost. Never lowers the model for work people will see.
 ---
 
 # Model switcher
@@ -37,11 +37,9 @@ Classify the next step, then use the lowest rung that does it well.
 | 3. Judgement | Framing, positioning, meaning and art direction choices, architecture, a bug that has survived two attempts, final review gates | `opus` | `medium`, `high` when stakes are high |
 | 4. Exceptional | Long, novel, very hard work where Opus has already fallen short | `fable` | only when the person asks for it by name |
 
-Defaults for the Fastidious crew. Fastidious's build specialists already carry these in their own `model:` frontmatter; keep this list and those lines in step, and change a line only with evidence.
+**What people will see is never routed down.** The idea, the art direction, the pictures and their prompts, the showpiece, motion, layout, copy and the enhance loop stay on the model the person chose for the session, whatever they cost. Fastidious exists for that work, and quality is never traded for fewer tokens. No Fastidious skill pins a `model:` in its frontmatter, because a pin lowers the whole turn without anyone deciding to.
 
-- Rung 3, `opus`: brand-system-architect and positioning-strategist (wrong calls here are the most expensive to unwind), narrative-architect, frame-shifter, sign-system-architect, studio-conductor's gates.
-- Rung 2, `sonnet`: build-sequencer, interaction-minimum-designer, reference-curator, component-librarian, motion-choreographer, emil-design-eng and the build skills, design critique.
-- Rung 1, `haiku`: mobile-auditor, scroll-verifier and accessibility-performance-auditor, which run fixed checklists and scripts such as `scripts/legibility-check.js`, plus link checks, ledger and reference bookkeeping and file conversions. A checklist agent that finds a failure reports it; deciding the fix goes back up to the stage that owns it.
+Send down only what a script or checklist already decides: renaming and converting files, link checks, reading logs, ledger bookkeeping, and running `mobile-auditor`, `scroll-verifier` or `accessibility-performance-auditor`. Do it through a subagent, so the session itself never changes. A checklist agent that finds a failure reports it; deciding the fix goes back up to the stage that owns it.
 
 Escalate on evidence, not unease: two failed attempts, or a decision that is hard to reverse, moves the step up one rung. Once the hard step is done, come back down.
 

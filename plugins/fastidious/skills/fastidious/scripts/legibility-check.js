@@ -16,10 +16,12 @@
   Usage: node legibility-check.js <url> [--widths 390,1110,1440] [--heights 700,900] [--full] [--motion] [--setup "<js run before each pass>"]
   --motion keeps motion on, so on a scroll film each stop is measured against the frame actually showing there;
   with --full it walks the whole page in half-screen steps. Run it both ways on any page with a canvas or film.
+  --keep <folder> saves the three pictures of any screen that still fails, so a fault seen only on another machine can be looked at.
   Each --setup expression may change the page state (for example, switch a theme); separate several with ' ;; '.
 */
 const {chromium} = require('playwright');
 const {PNG} = require('pngjs');
+const fs = require('fs');
 
 const args = process.argv.slice(2);
 const url = args[0];
@@ -27,7 +29,7 @@ const opt = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args[i + 1
 const widths = opt('--widths', '390,1110,1440').split(',').map(Number);
 const heights = opt('--heights', '700,900').split(',').map(Number);
 const full = args.includes('--full');
-const motion = args.includes('--motion');
+const motion = args.includes('--motion'), keep = opt('--keep', process.env.LEGIBILITY_KEEP || '');
 const setups = (opt('--setup', '') || '').split(' ;; ').filter(Boolean);
 if (!url) { console.error('Usage: node legibility-check.js <url> [--widths ...] [--full] [--setup "..."]'); process.exit(2); }
 
@@ -115,12 +117,13 @@ function analyse(k1, k2, b, list) {
         // Wait two animation frames after each style change, or the screenshot can capture the previous paint.
         const frames = () => page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
         const shot = async css => { const st = await page.addStyleTag({ content: css }); await frames(); const p = PNG.sync.read(await page.screenshot({ animations: 'disabled' })); await st.evaluate(e => e.remove()); await frames(); return p; };
-        const measure = async () => { await frames(); const list = await runs(page); return analyse(await shot(BLACK), await shot(WHITE), await shot(HIDE), list); };
+        let last; const measure = async () => { await frames(); const list = await runs(page); last = [await shot(BLACK), await shot(WHITE), await shot(HIDE)]; return analyse(...last, list); };
         // A failing screen may only be part way through a fade or a colour change, so let it settle and measure
         // once more. Only what still fails at rest is reported.
         let bad = await measure();
         if (bad.length) { await page.waitForTimeout(1500); bad = await measure(); }
-        found.push(...bad);
+        if (bad.length && keep) { fs.mkdirSync(keep, { recursive: true }); last.forEach((p, i) => fs.writeFileSync(`${keep}/${w}x${vh}-at-${y}-${['black', 'white', 'hidden'][i]}.png`, PNG.sync.write(p))); }
+        found.push(...bad.map(b => `${b} (at ${y} pixels down)`));
       }
       const label = `${w}×${vh}${setup ? ' · ' + setup : ''}`;
       if (found.length) { failures++; console.log(`FAIL ${label}`); [...new Set(found)].slice(0, 6).forEach(f => console.log('   ' + f)); }

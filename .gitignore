@@ -14,5 +14,4 @@ motion/
 # benchmark runs hold other tools' output; publish results, not the builds
 benchmark/runs/
 !plugins/fastidious/parts/*/media/*.mp4
-!examples/kestle-tern/site/media/*.mp4
-!examples/jjan-brand-book/site/media/*.mp4
+!examples/*/site/media/*.mp4

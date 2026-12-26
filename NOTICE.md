@@ -34,6 +34,10 @@ These skills are fetched from their authors' repositories by `crew_stack.py` and
 - `reference-curator` data files index public design sources and published design systems by name and address only. Those sources and systems, and any trademarks in them, belong to their owners.
 - `detail-craft/references/exemplars.md` annotates publicly visible websites for study. Those sites and any trademarks they contain belong to their owners.
 
+`plugins/fastidious/skills/supermock/scripts/lib/cdp.mjs` is the browser helper from [leonxlnx/taste-skill](https://github.com/leonxlnx/taste-skill) at commit `12af471f`, MIT, with its licence beside it. It was changed to find Playwright's Chromium and to start inside a container.
+
+`plugins/fastidious/parts/printed-can/dist/printed-can.js` includes [three.js](https://github.com/mrdoob/three.js) 0.170, MIT. Its copyright notice is kept in the file.
+
 ## Fetched at run time
 
 Fonts, photographs, footage, music and other assets that the skills fetch or generate keep their own licences and terms. `asset-director`, `supermock` and `showreel-director` record the licence of every item they use. Outputs from image and video model APIs used by `fastidious-motion` are subject to each provider's terms.

@@ -1,6 +1,6 @@
 ---
 name: interface-director
-description: Use for any screen people do something with: forms, booking and checkout flows, sign-up, settings, search and filters, data tables, charts, dashboards and app screens, on their own or inside a brand site. Settles the task, the worst-case data and every state before layout, chooses between a form, a table and a chart, carries the brand into the working parts, then uses the rendered interface with a keyboard, an empty form and a narrow window, and measures it. Produces INTERFACE-SPEC.md.
+description: Use for any screen people do something with, such as forms, booking and checkout flows, sign-up, settings, search and filters, data tables, charts, dashboards and app screens, on their own or inside a brand site. Settles the task, the worst-case data and every state before layout, chooses between a form, a table and a chart, carries the brand into the working parts, then uses the rendered interface with a keyboard, an empty form and a narrow window, and measures it. Produces INTERFACE-SPEC.md.
 ---
 
 # Interface director

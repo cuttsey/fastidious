@@ -15,9 +15,9 @@ Offer the full route instead when the job is a brand, a rebrand, a campaign or a
 2. **Write `BRIEF.md`**, half a page: the frame in one sentence, the one idea, what the idea rules out, facts given, `[fill in: what]` for facts missing, and assumptions marked as such. Never invent proof.
 3. **Offer three directions, each two lines**, that differ in idea and not only in colour. `python3 fastidious/scripts/catalogue.py "<the job>"` gives three looks to argue with; add the idea yourself. Recommend one. If the person has said not to ask, take the recommended one and record the other two in `BRIEF.md`.
 4. **Set the tokens.** Colours come from the subject's own world, and the page and its pictures share them (`colour-director/scripts/picture.py`). Faces come from the catalogue's pairings (`catalogue.py --use style/palette/pairing` prints the CSS) or from `font-registry`, which holds the loading links. Check the palette before using it: `python3 colour-director/scripts/palette.py check tokens.json`.
-5. **Build it whole**, with real copy, at phone and desktop widths, with one signature moment that performs the idea. Use `interface-director` when people do something on the screen.
+5. **Build it whole**, with real copy, at phone and desktop widths, with one signature moment that performs the idea. Quick narrows the number of sections, never the finish: a page that sells or shows something still meets `the-standard.md`, with its pictures made or found first (`asset-director/references/picture-recipes.md`). Use `interface-director` when people do something on the screen.
 6. **Run the gates.** These are never skipped, because they are the difference between quick and careless:
-   - `python3 fastidious/scripts/gates.py <site folder>` runs the scan for tells, text contrast and the interface check together, and saves pictures at 390 and 1440 pixels wide.
+   - `python3 fastidious/scripts/gates.py <site folder>` runs the scan for tells, text contrast, the interface check and the standard together, and saves pictures at 390 and 1440 pixels wide.
    - Look at the pictures and fix what you would be embarrassed by.
 7. **Hand over** in a few lines: the idea, the assumptions to confirm, what each gate said, and what the full route would add. Write `STUDIO-STATE.md` with `Route: quick`, the choices made and the stages not run.
 

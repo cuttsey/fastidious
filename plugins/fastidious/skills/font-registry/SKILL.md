@@ -1,6 +1,6 @@
 ---
 name: font-registry
-description: Use whenever Fastidious chooses or sets type: any build, page, part example, mock-up, test page or showcase. Picks fonts only from the registry and never uses basic or generic faces.
+description: Use whenever Fastidious chooses or sets type, on any build, page, part example, mock-up, test page or showcase. Picks fonts only from the registry and never uses basic or generic faces.
 ---
 
 # Font registry

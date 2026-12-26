@@ -12,6 +12,7 @@ cd "$(dirname "$0")/.."
 
 CHECK=plugins/fastidious/skills/fastidious/scripts/legibility-check.js
 INTERFACE=plugins/fastidious/skills/interface-director/scripts/interface-check.js
+STANDARD=plugins/fastidious/skills/fastidious/scripts/standard-check.js # the pages that set the standard must keep meeting it
 PORT=${PORT:-8765}
 JOBS=${JOBS:-2}
 names=("$@")
@@ -64,19 +65,23 @@ for name in "${names[@]}"; do
     kestle-tern)
       check kestle-tern/site/index.html --widths 390,820
       check kestle-tern/site/index.html --widths 1110,1440
-      TOOL=$INTERFACE check kestle-tern/site/index.html ;;
+      TOOL=$INTERFACE check kestle-tern/site/index.html
+      TOOL=$STANDARD check kestle-tern/site/index.html ;;
     jjan)
       check jjan/site/index.html --full --widths 390,820
       check jjan/site/index.html --full --widths 1110,1440
-      TOOL=$INTERFACE check jjan/site/index.html ;;
+      TOOL=$INTERFACE check jjan/site/index.html
+      TOOL=$STANDARD check jjan/site/index.html ;;
     jjan-brand-book)
       check jjan-brand-book/site/index.html --full --widths 390,820
       check jjan-brand-book/site/index.html --full --widths 1110,1440
-      TOOL=$INTERFACE check jjan-brand-book/site/index.html ;;
+      TOOL=$INTERFACE check jjan-brand-book/site/index.html
+      TOOL=$STANDARD check jjan-brand-book/site/index.html ;;
     purl)
       check purl/site/index.html --full --widths 390,820
       check purl/site/index.html --full --widths 1110,1440
-      TOOL=$INTERFACE check purl/site/index.html ;;
+      TOOL=$INTERFACE check purl/site/index.html
+      TOOL=$STANDARD check purl/site/index.html ;;
     *) echo "Unknown example: $name"; exit 2 ;;
   esac
   finish

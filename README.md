@@ -82,6 +82,12 @@ cd fastidious
 
 The installer copies the Fastidious skills into `~/.claude/skills`, then installs the third-party crew at the exact commits in [`crew.lock.json`](plugins/fastidious/skills/fastidious/crew.lock.json). It never overwrites a skill you already have; `./install.sh --force` replaces them after moving yours to a backup. Add `--with-film` for the pinned promotional film stack. Restart Claude Code afterwards.
 
+## The standard
+
+Every page that sells or shows something is held to nine points without anyone asking: an idea that changes the layout, the product large and in the hand, sharp pictures made for the page, one set of colours, lettering that belongs, a choice that changes the world, sections that differ, a real task at the end, and the same care on phones and without scripts. [The standard](plugins/fastidious/skills/fastidious/references/the-standard.md) travels inside the plugin with pictures of the four pages that set it and [how each was made](plugins/fastidious/skills/fastidious/references/showpieces.md).
+
+`gates.py` measures what can be measured of it, and a clean but dull page fails. Two things decide how close a build gets: the model you run it on, and whether it can make pictures. Connect an image tool, or set `OPENROUTER_API_KEY` in your environment; Fastidious asks for a spending limit first, and its picture maker refuses to go past it. The gates need Node, Playwright with Chromium, and `pngjs`; cutting pictures out needs Python with numpy, scipy and Pillow.
+
 ## Use it
 
 Start in an empty folder:
@@ -162,7 +168,7 @@ This repository is a Claude Code plugin marketplace with two plugins.
 | Checks | `default-detector`, `mobile-auditor`, `scroll-verifier`, `accessibility-performance-auditor`, `recipe-compiler` |
 | Presentation | `supermock`, `showreel-director` |
 
-**The parts library** ([`plugins/fastidious/parts`](plugins/fastidious/parts/INDEX.md)): 22 vetted interaction and experience parts in 26 modules (`scene-stage` for parallax, scrubbed film, 3D and shaders in one scene; scroll effects, text effects, index-to-detail moves, view and page transitions), each normalised to tokens, measured, licence-checked and proven on a made-up brand, with two whole sites built from them as composition tests in [`examples`](examples). `parts-librarian` admits parts; `motion-choreographer` chooses them. The [font registry](plugins/fastidious/parts/fonts/README.md) catalogues the Awwwards free fonts collection; every build takes its type from it by reference, and never uses a basic or generic face.
+**The parts library** ([`plugins/fastidious/parts`](plugins/fastidious/parts/INDEX.md)): 24 vetted interaction and experience parts in 28 modules (`scene-stage` for parallax, scrubbed film, 3D and shaders in one scene; scroll effects, text effects, index-to-detail moves, view and page transitions), each normalised to tokens, measured, licence-checked and proven on a made-up brand, with two whole sites built from them as composition tests in [`examples`](examples). `parts-librarian` admits parts; `motion-choreographer` chooses them. The [font registry](plugins/fastidious/parts/fonts/README.md) catalogues the Awwwards free fonts collection; every build takes its type from it by reference, and never uses a basic or generic face.
 
 **`plugins/fastidious-motion`**: generated stills and film through image and video model APIs (gpt-image-2 for frames, Seedance 2.0 or Kling for motion), driven by the Fastidious artefacts. It adds `motion-director`, `shot-writer` and `frame-critic`, a standard-library command line and a `/film` command. API keys are read from the environment only. See its [README](plugins/fastidious-motion/README.md).
 

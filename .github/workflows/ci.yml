@@ -28,6 +28,29 @@ jobs:
         run: |
           bash -n install.sh
           bash -n scripts/check_examples.sh
+          bash -n scripts/check_install.sh
+
+  install:
+    name: Fresh install
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install the browser, image reader and picture tools
+        run: |
+          pip install numpy scipy Pillow
+          npm install --no-save --no-package-lock playwright@1.63.0 pngjs@7.0.0
+          npx playwright install --with-deps chromium
+      - name: Use a fresh copy as a new person would
+        run: scripts/check_install.sh
+      - name: Test the standard and the picture tools
+        run: python3 -m unittest -v plugins/fastidious/tests/test_standard.py plugins/fastidious/tests/test_pictures.py
 
   examples:
     name: Examples (${{ matrix.example }})
@@ -52,4 +75,13 @@ jobs:
       - name: Test the checkers themselves
         run: python3 -m unittest -v plugins/fastidious/tests/test_legibility.py plugins/fastidious/tests/test_interface.py plugins/fastidious/tests/test_gates.py plugins/fastidious/tests/test_stage.py
       - name: Measure the example
+        env:
+          LEGIBILITY_KEEP: ${{ runner.temp }}/failed-screens
         run: scripts/check_examples.sh ${{ matrix.example }}
+      - name: Keep the pictures of any screen that failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failed-screens-${{ matrix.example }}
+          path: ${{ runner.temp }}/failed-screens
+          if-no-files-found: ignore

@@ -48,10 +48,10 @@ inner = nd.binary_erosion(a > .97, iterations=9); far, near = nd.distance_transf
 lab, n = nd.label(nd.binary_dilation(a > .3, iterations=6)); boxes = nd.find_objects(lab)
 order = sorted(range(n), key=lambda i: (boxes[i][0].start > H * .45, boxes[i][1].start)); assert n == 8, n
 for name, i in zip(names, order):
-    b = boxes[i]; k = .36; save(f'{out}/sheep-{name}.webp', cv2.resize(c[b], None, fx=k, fy=k, interpolation=cv2.INTER_AREA), cv2.resize((a[b] * (lab[b] == i + 1)).astype(np.float32), None, fx=k, fy=k, interpolation=cv2.INTER_AREA), 88); info[f'sheep-{name}'] = [round((b[1].stop - b[1].start) * k), round((b[0].stop - b[0].start) * k)]
+    b = boxes[i]; k = .72; save(f'{out}/sheep-{name}.webp', cv2.resize(c[b], None, fx=k, fy=k, interpolation=cv2.INTER_AREA), cv2.resize((a[b] * (lab[b] == i + 1)).astype(np.float32), None, fx=k, fy=k, interpolation=cv2.INTER_AREA), 88); info[f'sheep-{name}'] = [round((b[1].stop - b[1].start) * k), round((b[0].stop - b[0].start) * k)]
 d = json.load(open(f'{out}/map.json')); d.update(info); json.dump(d, open(f'{out}/map.json', 'w')); print(json.dumps(info))
 
 # one wisp of her fleece, for when she is shorn
-s = cv2.imread(f'{out}/sheep-stand.webp', cv2.IMREAD_UNCHANGED).astype(np.float32); h, w = s.shape[:2]; n = 96; p = cv2.resize(s[int(h * .34):int(h * .34) + 64, int(w * .26):int(w * .26) + 64, :3], (n, n), interpolation=cv2.INTER_CUBIC)
+s = cv2.imread(f'{out}/sheep-stand.webp', cv2.IMREAD_UNCHANGED).astype(np.float32); h, w = s.shape[:2]; n = 96; p = cv2.resize(s[int(h * .34):int(h * .34) + 128, int(w * .26):int(w * .26) + 128, :3], (n, n), interpolation=cv2.INTER_CUBIC)
 y, x = np.mgrid[:n, :n] / n * 2 - 1; t = np.arctan2(y, x); edge = .66 + .1 * np.sin(3 * t + 1) + .07 * np.sin(7 * t) + .05 * np.sin(13 * t + 2); m = np.clip((edge - np.hypot(x, y * 1.15)) * 7, 0, 1)
 save(f'{out}/tuft.webp', p * (228 / np.percentile(p.mean(2), 80)) * (1.06 - .22 * np.clip(x + y, 0, 1))[..., None], m)

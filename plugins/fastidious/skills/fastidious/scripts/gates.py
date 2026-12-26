@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """Runs every automatic gate on a page at once and prints only what needs a decision.
 
-Usage: python3 gates.py <site folder | page.html | url> [--setup "<js>"] [--source file ...] [--out DIR] [--only NAME,...]
+Usage: python3 gates.py <site folder | page.html | url> [--setup "<js>"] [--source file ...] [--out DIR] [--only NAME,...] [--plain]
 
 A folder or file is served on a free local port, so nothing needs a server first. The gates are:
   tells       default-detector's scan for a model's house style, and the copy lint
   phone, desk text contrast on every screen, at 390 and 1440 pixels
   motion      text contrast with motion left on, at both widths
   interface   focus, forms, tables, charts, tap targets, spoken names and a 320-pixel window
+  standard    the nine points of references/the-standard.md, as far as they can be measured: the subject large and
+              answering the hand, sharp pictures, colour, a choice that changes the world, a real task
   shots       pictures of the first screen and the whole page at both widths, saved in DIR for you to look at
 Full logs are kept in DIR (default: a new temporary folder, printed at the end). --setup is passed to the browser
 gates, to open a dialog or switch a theme first. --source adds files for the scan; a folder's own HTML and CSS are
-found without it. Exit code 1 if any gate fails, 2 if one could not run. A clean run is not a pass: look at the shots.
+found without it. --plain leaves out the standard, for a working tool, a document or a wireframe. Exit code 1 if any gate fails, 2 if one could not run. A clean run is not a pass: look at the shots.
 """
 import argparse
 import functools
@@ -27,10 +29,11 @@ from concurrent.futures import ThreadPoolExecutor
 
 SKILLS = pathlib.Path(__file__).resolve().parents[2]
 LEGIBILITY = SKILLS / "fastidious" / "scripts" / "legibility-check.js"
+STANDARD = SKILLS / "fastidious" / "scripts" / "standard-check.js"
 INTERFACE = SKILLS / "interface-director" / "scripts" / "interface-check.js"
 TELLS = SKILLS / "default-detector" / "scripts" / "tells.py"
 MODULES = pathlib.Path(os.environ.get("FASTIDIOUS_CACHE", pathlib.Path.home() / ".cache" / "fastidious")) / "node"
-LIMIT = 170  # seconds for one gate
+LIMIT = int(os.environ.get("FASTIDIOUS_GATE_SECONDS", 240))  # for one gate; a page of forty screens needs most of it
 SHOW = 12  # lines printed for one gate
 
 SHOTS = """
@@ -120,6 +123,7 @@ def main():
     ap.add_argument("--source", nargs="*", default=[])
     ap.add_argument("--out")
     ap.add_argument("--only", default="")
+    ap.add_argument("--plain", action="store_true")
     a = ap.parse_args()
     path = pathlib.Path(a.target)
     if a.target.startswith(("http://", "https://", "file://")):
@@ -140,7 +144,10 @@ def main():
         "phone": legible("--widths", "390", "--heights", "844"),
         "desk": legible("--widths", "1440", "--heights", "900"),
         "shots": ["node", "-e", SHOTS, url, str(out), a.setup],
+        "standard": ["node", str(STANDARD), url, *setup],
     }
+    if a.plain:
+        del gates["standard"]
     scan = sources(path, a.source)
     if scan:
         gates["tells"] = [sys.executable, str(TELLS), *scan]
