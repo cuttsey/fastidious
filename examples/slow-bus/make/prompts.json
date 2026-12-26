@@ -1,0 +1,279 @@
+{
+ "style": "STYLE, the same hand as the style reference picture (use it for the drawing style only, never copy its objects or layout): a charming hand-inked cartoon. Confident slightly wobbly near-black ink outline (#17130f) of even medium weight with small gaps, short loose hatch ticks and dots inside for texture. Flat soft gouache colour with ONE simple darker shade shape per form, no gradients, no glow, no 3D, no realistic light, no paper texture. Palette: dusty sky blues #8fc3e6 #5a93bf, cream #fdf3e7, sage and leaf greens #a7b868 #5c7f4b, terracotta #d9783f, tomato #ee6a45, honey yellow #f0b443, warm wood #e9bd8c, charcoal #4b4742. Whimsical, easy-going, full of tiny hand-drawn details. Crisp clean edges. No text, letters or numbers unless asked.",
+ "pictures": {
+  "bus": {
+   "prompt": "One small stubby old country bus, perfectly side-on view, flat orthographic, facing RIGHT, filling the width. Original design: a tall rounded loaf-shaped body, dusty blue #5a93bf below a cream upper half and a cream roof, a honey-yellow stripe between them, one round headlamp at the front right, a tiny bonnet nose, four big rounded side windows with cream curtains tied back and pale empty glass, a folding door near the front, a small chimney pipe at the back of the roof, a sturdy low wooden roof rack rail running along the whole roof, EMPTY. A dented patch with a sticking plaster, mud splashes, a hanging lantern by the door, a potted geranium on the back step, a wing mirror. Two round wheels with dark tyres and cream hubcaps, each wheel fully visible as a perfect circle. Nobody inside. Isolated on a fully transparent background, no ground, no shadow under it, nothing cropped.",
+   "refs": [
+    "style_.png"
+   ]
+  },
+  "houseA": {
+   "prompt": "One impossibly tall, thin, slightly leaning crooked town house of six storeys, seen straight on, front elevation, like a stack of different little houses built on top of each other: a blue floor, a cream floor, a terracotta floor, a sage floor. A baker's shop at street level with a striped yellow awning and loaves in the window; above it little balconies crowded with plant pots, a cat asleep on a sill, washing on a pole, a crooked bay window, a ladder, a round attic window, a steep slate roof with two chimneys, a weather vane and a tiny greenhouse. Many small windows with wooden frames. Isolated on a fully transparent background, no ground, no shadow under it, nothing cropped.",
+   "refs": [
+    "style_.png"
+   ]
+  },
+  "title": {
+   "prompt": "Hand-drawn title lettering for a picture book, exactly these three words on two lines: \"THE SLOW\" on the first line and \"BUS\" much bigger on the second line. Fat, soft, wobbly, slightly bouncing brush-drawn capitals in cream #fdf3e7 with a thick near-black ink outline and a tomato-orange #ee6a45 block shade to the lower right, small hatch ticks inside the letters like worn paint. A tiny snail sits asleep on top of the W, a small leaf sprouts from the B, and the letter U of BUS holds a little tea-coloured puddle. Letters fill the frame. Isolated on a fully transparent background, no ground, no shadow under it, nothing cropped.",
+   "refs": [
+    "style_.png"
+   ]
+  },
+  "crew": {
+   "prompt": "6 SEPARATE hand-inked drawings on one sheet in a strict grid, 3 columns by 2 rows, wide empty gaps, nothing touching, each whole and filling its cell. In reading order: Six odd, dear little bus passengers, standing, facing us, full body, tiny dot eyes, small calm smiles, simple rounded shapes, each a clear silhouette. 1. a soft-boiled egg in a striped blue egg cup with little legs, wearing a tiny knitted hat. 2. a tall thin grey heron in a honey-yellow raincoat holding a small suitcase. 3. a small plump rain cloud with two little legs in red wellington boots, carrying a folded umbrella. 4. a round snowball creature with twig arms, a long tomato-red scarf and ear muffs. 5. a stout walrus lighthouse keeper in a navy cap and cream jumper holding a mug. 6. a potted fern with a face on the terracotta pot, a bow tie and little shoes. Fully transparent background, no ground, no shadow underneath, nothing cropped by the frame.",
+   "refs": [
+    "style_.png",
+    "houseA.png"
+   ]
+  },
+  "table1": {
+   "prompt": "6 SEPARATE hand-inked drawings on one sheet in a strict grid, 3 columns by 2 rows, wide empty gaps, nothing touching, each whole and filling its cell. In reading order: Breakfast things standing on a table, seen side-on at table height. 1. a tall glass milk bottle, half full, cork stopper. 2. a big blue teacup on a saucer with a sleepy face on the cup. 3. a teetering stack of toast on a plate with melting butter on top. 4. a plump tomato with a tiny face sitting in a wooden bowl. 5. a jar of orange marmalade with a gingham lid and a spoon leaning in it. 6. a tall wooden pepper mill. Fully transparent background, no ground, no shadow underneath, nothing cropped by the frame.",
+   "refs": [
+    "style_.png",
+    "houseA.png"
+   ]
+  },
+  "table2": {
+   "prompt": "6 SEPARATE hand-inked drawings on one sheet in a strict grid, 3 columns by 2 rows, wide empty gaps, nothing touching, each whole and filling its cell. In reading order: Breakfast things standing on a table, seen side-on at table height. 1. a round-bellied blue enamel teapot with a knitted honey-yellow cosy. 2. a small vase of wild daisies and poppies. 3. a wooden toast rack like a little gate, holding four slices. 4. an orange with a tiny face and a leaf. 5. a bunch of three cherries leaning together. 6. a small radio with a dial, a round speaker and an aerial. Fully transparent background, no ground, no shadow underneath, nothing cropped by the frame.",
+   "refs": [
+    "style_.png",
+    "houseA.png"
+   ]
+  },
+  "window": {
+   "prompt": "A wide old kitchen window seen straight on from inside: a deep wooden frame with six panes, two of them open outwards, all the glass panes COMPLETELY TRANSPARENT and empty so that a view can be put behind them; blue gingham curtains tied back at each side on a wooden pole; on the sill a row of herb pots, a watering can, a ginger cat asleep, a jar of buttons, a tiny cactus.  Fully transparent background, no ground, no shadow underneath, nothing cropped by the frame.",
+   "refs": [
+    "style_.png",
+    "houseA.png"
+   ]
+  },
+  "dresser": {
+   "prompt": "A tall kitchen dresser seen straight on: sage-green painted wood, open shelves crammed with blue and cream plates, hanging mugs, jars, a loaf, cookbooks without writing, a trailing plant, a mouse peeping from behind a jug, two drawers with brass knobs, a cuckoo clock hanging on the side. Fully transparent background, no ground, no shadow underneath, nothing cropped by the frame.",
+   "refs": [
+    "style_.png",
+    "houseA.png"
+   ]
+  },
+  "curtain": {
+   "prompt": "One huge heavy theatre-like curtain of blue and cream gingham cloth hanging in big soft folds, filling the entire frame from edge to edge and top to bottom as a flat sheet of cloth, with wavy left and right edges and a tasselled lower hem, a patch sewn on in one place, a moth sitting on it. Fully transparent background, no ground, no shadow underneath, nothing cropped by the frame.",
+   "refs": [
+    "style_.png",
+    "houseA.png"
+   ]
+  },
+  "houseB": {
+   "prompt": "One tall crooked cream and tomato-red town house, five storeys, slightly leaning to the left, seen straight on: a bookshop at street level with a green awning and crates of books, an outside spiral stair, an overhanging timbered floor, a round balcony with a parasol and a telescope, shutters, flower boxes, a stork's nest on the chimney, a red-tiled roof with a skylight. Fully transparent background, no ground, no shadow underneath, nothing cropped by the frame.",
+   "refs": [
+    "style_.png",
+    "houseA.png"
+   ]
+  },
+  "houseC": {
+   "prompt": "A short wobbly row of three little town shops joined together, seen straight on: a blue fishmonger with a striped awning and crates, a honey-yellow greengrocer with boxes of vegetables, a sage-green clock mender with a big blank clock face with hands above the door. Different roof shapes, chimneys, a dog on a step, bunting, plants, blank hanging signs. Fully transparent background, no ground, no shadow underneath, nothing cropped by the frame.",
+   "refs": [
+    "style_.png",
+    "houseA.png"
+   ]
+  },
+  "skyline": {
+   "prompt": "A long low distant skyline of a hill town, many small stacked houses, church tower, dome, chimneys with little curls of smoke, trees between them, in only THREE pale dusty blues and cream, thin ink lines, simple and light because it is far away. It fills the full width of the frame edge to edge, with a flat straight bottom edge, everything above it transparent. Fully transparent background, no ground, no shadow underneath, nothing cropped by the frame.",
+   "refs": [
+    "style_.png",
+    "houseA.png"
+   ]
+  },
+  "street": {
+   "prompt": "8 SEPARATE hand-inked drawings on one sheet in a strict grid, 4 columns by 2 rows, wide empty gaps, nothing touching, each whole and filling its cell. In reading order: Street things, side-on. 1. a tall curly iron lamp post. 2. a round red pillar post box with a bird on top. 3. a bus stop: a wooden post with a blank round blue sign and a small bench. 4. a bicycle leaning, with a basket of flowers. 5. a ginger cat sitting. 6. a market stall with a striped canopy and pumpkins. 7. a big plant pot with a lemon tree. 8. a white and brown scruffy dog standing on its hind legs, waving. Fully transparent background, no ground, no shadow underneath, nothing cropped by the frame.",
+   "refs": [
+    "style_.png",
+    "houseA.png"
+   ]
+  },
+  "washing": {
+   "prompt": "A long sagging washing line seen straight on, stretching from the left edge to the right edge of the frame, pegged with striped socks, a big blue jumper, a patched cream sheet, a tiny vest, red long johns, a teddy pegged by its ears, a gingham cloth. Fully transparent background, no ground, no shadow underneath, nothing cropped by the frame.",
+   "refs": [
+    "style_.png",
+    "houseA.png"
+   ]
+  },
+  "tree": {
+   "prompt": "One grand old gnarled tree seen from the side, twisting trunk, layered clouds of scalloped leaves in two greens, a rope swing hanging from a branch, a tiny round wooden door at the foot of the trunk with a step and a lantern, a bird house, an owl in a hollow. Fully transparent background, no ground, no shadow underneath, nothing cropped by the frame.",
+   "refs": [
+    "style_.png",
+    "houseA.png"
+   ]
+  },
+  "trees": {
+   "prompt": "6 SEPARATE hand-inked drawings on one sheet in a strict grid, 3 columns by 2 rows, wide empty gaps, nothing touching, each whole and filling its cell. In reading order: Separate trees and hedges, side-on. 1. a round apple tree with red apples. 2. a tall slim poplar. 3. a leaning silver birch with honey-yellow leaves. 4. a long rounded hedge with small white flowers. 5. a fat bramble bush with berries. 6. a tree stump with toadstools and a snail. Fully transparent background, no ground, no shadow underneath, nothing cropped by the frame.",
+   "refs": [
+    "style_.png",
+    "houseA.png"
+   ]
+  },
+  "cottage": {
+   "prompt": "A small round-shouldered country cottage seen straight on: thatched roof like a mop of hair, sky-blue walls, a crooked chimney with smoke, a round door, two windows like sleepy eyes, climbing roses, a beehive, a vegetable patch with cabbages, a wheelbarrow, a low stone wall. Fully transparent background, no ground, no shadow underneath, nothing cropped by the frame.",
+   "refs": [
+    "style_.png",
+    "houseA.png"
+   ]
+  },
+  "lane": {
+   "prompt": "8 SEPARATE hand-inked drawings on one sheet in a strict grid, 4 columns by 2 rows, wide empty gaps, nothing touching, each whole and filling its cell. In reading order: Country things, side-on. 1. a wooden fingerpost with three blank arms. 2. a very woolly sheep, side view, with a dandelion on its head. 3. a scarecrow in a straw hat, arms out, with a robin on one arm. 4. a small stone windmill with four cloth sails. 5. a wooden stile. 6. a duck with three ducklings in a row. 7. a round hay bale with a hen on it. 8. a mossy boulder with a sleeping hedgehog. Fully transparent background, no ground, no shadow underneath, nothing cropped by the frame.",
+   "refs": [
+    "style_.png",
+    "houseA.png"
+   ]
+  },
+  "viaduct": {
+   "prompt": "A long old stone railway viaduct with five tall round arches seen straight on from far away, a tiny red steam train with three carriages crossing it, ivy on the pillars, simple pale colours, filling the full width of the frame edge to edge. Fully transparent background, no ground, no shadow underneath, nothing cropped by the frame.",
+   "refs": [
+    "style_.png",
+    "houseA.png"
+   ]
+  },
+  "mountain": {
+   "prompt": "One enormous pointed cream and grey mountain with a ragged snowy top, seen straight on, a big sleepy face only hinted at by cracks and two small ledges, a zigzag path with tiny steps, a tiny hut with a flag halfway up, a mountain goat on a ledge, a waterfall thread, small clouds clinging to its sides. Wide base with a flat bottom edge. Fully transparent background, no ground, no shadow underneath, nothing cropped by the frame.",
+   "refs": [
+    "style_.png",
+    "houseA.png"
+   ]
+  },
+  "range": {
+   "prompt": "A long range of jagged blue mountains with small snow caps seen from far away, in three dusty blues, thin ink lines and hatching, filling the full width of the frame edge to edge, flat straight bottom edge, everything above transparent. Fully transparent background, no ground, no shadow underneath, nothing cropped by the frame.",
+   "refs": [
+    "style_.png",
+    "houseA.png"
+   ]
+  },
+  "alpine": {
+   "prompt": "8 SEPARATE hand-inked drawings on one sheet in a strict grid, 4 columns by 2 rows, wide empty gaps, nothing touching, each whole and filling its cell. In reading order: Mountain things, side-on. 1. a tall snowy pine tree. 2. a group of three small snowy pines. 3. a wooden mountain hut with snow on the roof, a balcony and a red shutter. 4. a pile of grey rocks with snow on top. 5. a round stone snowman-like cairn. 6. a pair of crossed skis and a sledge stuck in a snowdrift. 7. a small red cable car gondola with windows and a hook on top. 8. a shaggy mountain goat wearing a bell, facing left. Fully transparent background, no ground, no shadow underneath, nothing cropped by the frame.",
+   "refs": [
+    "style_.png",
+    "houseA.png"
+   ]
+  },
+  "tunnel": {
+   "prompt": "The mouth of an old mountain road tunnel seen from the side: a big craggy grey and cream rock face filling the right three quarters of the frame and touching the top, right and bottom edges, with a tall round arch of cut stones at its left side whose opening is solid near-black ink. Icicles, moss, a lantern on a bracket, a sleepy bat hanging, a small blank round sign, snow on the ledges. Fully transparent background, no ground, no shadow underneath, nothing cropped by the frame.",
+   "refs": [
+    "style_.png",
+    "houseA.png"
+   ]
+  },
+  "lighthouse": {
+   "prompt": "A tall slightly bent lighthouse on a rock, seen straight on: cream and tomato-red stripes, a glass lamp room with a gallery and a washing line, a tiny crooked door with steps, round windows, a small keeper's cottage leaning on it, sea grass, gulls, a rowing boat pulled up, limpets on the rock. Fully transparent background, no ground, no shadow underneath, nothing cropped by the frame.",
+   "refs": [
+    "style_.png",
+    "houseA.png"
+   ]
+  },
+  "harbour": {
+   "prompt": "A small fishing village climbing a round green headland, seen from across the water: stacked little cream, blue, terracotta and yellow houses, steps, a chapel, boats at a quay, nets, lobster pots, tiny windows, fig trees. A flat straight bottom edge, wide. Fully transparent background, no ground, no shadow underneath, nothing cropped by the frame.",
+   "refs": [
+    "style_.png",
+    "houseA.png"
+   ]
+  },
+  "sea": {
+   "prompt": "8 SEPARATE hand-inked drawings on one sheet in a strict grid, 4 columns by 2 rows, wide empty gaps, nothing touching, each whole and filling its cell. In reading order: Seaside things, side-on. 1. a small fishing boat with a red hull and patched blue sail. 2. a round red and white buoy with a bell. 3. a gull standing on a wooden post. 4. a crab holding a teaspoon. 5. a stack of lobster pots with rope. 6. an ice cream kiosk on wheels with a striped roof and a giant cone. 7. a deckchair with a towel and a book. 8. an upturned rowing boat with a tiny chimney and door, somebody's house. Fully transparent background, no ground, no shadow underneath, nothing cropped by the frame.",
+   "refs": [
+    "style_.png",
+    "houseA.png"
+   ]
+  },
+  "camp": {
+   "prompt": "8 SEPARATE hand-inked drawings on one sheet in a strict grid, 4 columns by 2 rows, wide empty gaps, nothing touching, each whole and filling its cell. In reading order: Camping things for a quiet night, side-on. 1. a small cream canvas tent with an open flap, a warm yellow light inside. 2. a camp fire of crossed logs with simple yellow and orange flames. 3. a brass telescope on a wooden tripod. 4. a string of six paper lanterns between two sticks. 5. a kettle on a small stove. 6. a folding table with a lamp, cocoa mugs and biscuits. 7. a hammock between two posts with a blanket. 8. a pile of cushions and a guitar. Fully transparent background, no ground, no shadow underneath, nothing cropped by the frame.",
+   "refs": [
+    "style_.png",
+    "houseA.png"
+   ]
+  },
+  "clouds": {
+   "prompt": "6 SEPARATE hand-inked drawings on one sheet in a strict grid, 3 columns by 2 rows, wide empty gaps, nothing touching, each whole and filling its cell. In reading order: Clouds only. 1. a big towering cream cumulus. 2. a long flat cloud. 3. a small puffy cloud. 4. a cloud with a sleepy face. 5. a cloud shaped a little like a whale. 6. two tiny clouds side by side counted as one drawing. All cream white with one pale blue shade shape. Fully transparent background, no ground, no shadow underneath, nothing cropped by the frame.",
+   "refs": [
+    "style_.png",
+    "houseA.png"
+   ]
+  },
+  "flyers": {
+   "prompt": "8 SEPARATE hand-inked drawings on one sheet in a strict grid, 4 columns by 2 rows, wide empty gaps, nothing touching, each whole and filling its cell. In reading order: Flying and sky things, side-on, facing left. 1. a small round blue bird sitting. 2. the same bird flying, wings up. 3. the same bird flying, wings down. 4. a striped hot air balloon with a basket and a waving frog. 5. a kite with a bow tail. 6. a honey bee. 7. a gull gliding. 8. a paper aeroplane. Fully transparent background, no ground, no shadow underneath, nothing cropped by the frame.",
+   "refs": [
+    "style_.png",
+    "houseA.png"
+   ]
+  },
+  "moon": {
+   "prompt": "One big round full moon, honey-cream, with a sleeping face, long lashes, a tiny smile, craters like freckles, wearing a floppy striped blue nightcap with a bobble. Fully transparent background, no ground, no shadow underneath, nothing cropped by the frame.",
+   "refs": [
+    "style_.png",
+    "houseA.png"
+   ]
+  },
+  "near": {
+   "prompt": "6 SEPARATE hand-inked drawings on one sheet in a strict grid, 3 columns by 2 rows, wide empty gaps, nothing touching, each whole and filling its cell. In reading order: Big close-up plants for the front edge of a picture. 1. a tall clump of long grass and seed heads. 2. a cluster of giant poppies and cow parsley. 3. big round leaves and ferns. 4. a clump of thistles with a bee. 5. reeds and bulrushes with a dragonfly. 6. a mossy log with mushrooms and a snail. Fully transparent background, no ground, no shadow underneath, nothing cropped by the frame.",
+   "refs": [
+    "style_.png",
+    "houseA.png"
+   ]
+  },
+  "nearhome": {
+   "prompt": "6 SEPARATE hand-inked drawings on one sheet in a strict grid, 3 columns by 2 rows, wide empty gaps, nothing touching, each whole and filling its cell. In reading order: Big close-up kitchen things for the front edge of a picture. 1. a banana lying down. 2. a fork standing upright. 3. a sugar bowl with lumps and tongs. 4. a slice of toast with a bite taken out leaning. 5. a wide butter dish with a lid. 6. a scatter of cornflakes and one blueberry. Fully transparent background, no ground, no shadow underneath, nothing cropped by the frame.",
+   "refs": [
+    "style_.png",
+    "houseA.png"
+   ]
+  },
+  "extras": {
+   "prompt": "8 SEPARATE hand-inked drawings on one sheet in a strict grid, 4 columns by 2 rows, wide empty gaps, nothing touching, each whole and filling its cell. In reading order: Small street and road extras, side-on. 1. a low iron railing with bunting. 2. a stack of crates with apples. 3. a small stone bridge parapet. 4. a drystone wall section with ferns. 5. a milk churn with flowers. 6. a wooden gate, closed. 7. a small wooden jetty with a rope. 8. a suitcase stack tied with string and a birdcage. Fully transparent background, no ground, no shadow underneath, nothing cropped by the frame.",
+   "refs": [
+    "style_.png",
+    "houseA.png"
+   ]
+  },
+  "crew2": {
+   "prompt": "Edit image 1. Keep the same six passengers in exactly the same grid places, same sizes, same clothes. Now every one of them is sitting down on the ground, fast asleep, eyes closed as small curved lines, leaning a little, happy; the heron has its neck tucked in, the cloud's boots stick out, the egg's hat has slipped over one eye. Fully transparent background, no ground, no shadow underneath, nothing cropped by the frame.",
+   "refs": [
+    "crew.png"
+   ]
+  },
+  "cave1": {
+   "prompt": "Full-bleed wide picture. A cutaway view of the inside of a mountain, perfectly side-on, like a doll's house: a warm dark cavern in charcoal, deep blue and plum rock, with a level road crossing the whole width near the bottom. The bus of image 2, exactly the same design with an empty roof rack, small, one seventh of the picture width, on the road at the far left, its headlamp throwing a flat pale yellow beam to the right. Around and above the road many little round rooms dug into the rock, linked by ladders, pipes and tiny stairs, all DARK and asleep: moles in nightcaps in bunk beds, a library, a kitchen with hanging pans, a bathtub, a potting shed with glowing mushrooms, an underground lake with a rowing boat, blue crystals, roots hanging from the ceiling. Only the headlamp and a few mushrooms give light. Rich, dense, funny detail.",
+   "refs": [
+    "style_.png",
+    "bus.png",
+    "mountain.png"
+   ]
+  },
+  "whale1": {
+   "prompt": "Full-bleed wide picture, perfectly side-on. A calm wide sea at sunset, flat bands of peach, coral, honey and dusty blue sky, a big low half sun touching the horizon, long flat inky wave ticks. In the centre, one third of the picture width, a small homemade wooden ferry raft with a railing, two lanterns and a little flag, carrying the bus of image 2, exactly the same design, facing right, empty roof rack. The water fills the lower half. A few gulls, a far headland with a lighthouse, a bell buoy, small fish jumping, two long clouds. Under the raft, only a faint large darker blue shadow in the water. Peaceful.",
+   "refs": [
+    "style_.png",
+    "bus.png",
+    "lighthouse.png"
+   ]
+  },
+  "cave2": {
+   "prompt": "Edit image 1. Keep the camera, rock, road and every room in exactly the same place. The change: the bus has driven to the far right of the road, same size, same design, and everybody has woken up: every little room is now lit with warm honey-yellow lamplight, the moles are sitting up, waving, frying eggs, watering mushrooms, one in the bath raising a brush, strings of tiny lanterns glow along the road, the crystals shine pale blue.",
+   "refs": [
+    "cave1.png"
+   ]
+  },
+  "whale2": {
+   "prompt": "Edit image 1. Keep the camera, raft, bus and horizon style. The change: night has come, deep dusty blue and indigo sky full of small hand-drawn cream stars, the sun gone, the lanterns and the bus windows glowing honey yellow. An enormous gentle smiling dark blue whale with a pale grooved belly, a small closed-lash eye and barnacles has risen under the raft and fills the lower half of the picture almost edge to edge, side-on, facing right, its tail curling up at the left; the raft with the bus sits safely in the middle of its back like a little hat, water streaming off in flat pale shapes, a small spout of water. Peaceful.",
+   "refs": [
+    "whale1.png"
+   ]
+  }
+ },
+ "films": {
+  "cave": {
+   "first": "cave1",
+   "last": "cave2",
+   "prompt": "Fixed camera, flat hand-inked 2D cartoon animation, perfectly side-on, crisp ink outlines and flat colour throughout, no 3D, no camera movement. The small blue bus drives slowly and steadily along the road from the far left to the far right, wheels turning, bouncing a little, headlamp beam in front. As it passes, the little round rooms in the rock light up warm yellow one after another from left to right and the moles wake, sit up, stretch and wave, one fries an egg, one waters mushrooms, one splashes in the bath. A string of tiny lanterns lights up along the road behind the bus. Ends exactly on the last frame. One continuous shot, no cuts, no text."
+  },
+  "whale": {
+   "first": "whale1",
+   "last": "whale2",
+   "prompt": "Fixed camera, flat hand-inked 2D cartoon animation, perfectly side-on, crisp ink outlines and flat colour throughout, no 3D, no camera movement. The blue bus floats on its wooden raft on a calm sunset sea, bobbing gently, flag fluttering, gulls gliding. The sun sinks below the horizon and the sky turns slowly from peach to deep blue as small stars come out one by one and the lanterns and bus windows light up yellow. Then the water swells and an enormous gentle blue whale rises slowly from beneath the raft, lifting raft and bus on its back, water streaming off, its tail curling up at the left, a small spout, smiling with a closed eye. Ends exactly on the last frame. One continuous shot, no cuts, no text."
+  }
+ }
+}
