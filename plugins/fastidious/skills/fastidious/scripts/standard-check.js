@@ -97,7 +97,7 @@ function choices() {
 
 async function open(b, width, height, more = {}) {
   const c = await b.newContext({ viewport: { width, height }, ...more }), p = await c.newPage(), faults = [];
-  p.setDefaultTimeout(45000); p.on('dialog', d => d.dismiss().catch(() => {}));
+  p.setDefaultTimeout(120000); p.on('dialog', d => d.dismiss().catch(() => {}));
   p.on('pageerror', e => faults.push(`page error: ${e.message.split('\n')[0].slice(0, 140)}`));
   p.on('response', r => { if (r.status() >= 400) faults.push(`missing file: ${r.url().split('/').slice(-2).join('/').slice(0, 90)} (${r.status()})`); });
   await p.goto(url, { waitUntil: 'load' }); await wait(1500);

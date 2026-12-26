@@ -82,7 +82,7 @@ async function runs(page) {
 function analyse(k1, k2, b, list) {
   const bad = [];
   for (const r of list) {
-    let n = 0, low = 0, worst = 99;
+    let n = 0, low = 0, worst = 99, at = '', box = [1e9, 1e9, 0, 0];
     for (let y = r.y; y < Math.min(r.y + r.h, b.height); y++) for (let x = r.x; x < Math.min(r.x + r.w, b.width); x++) {
       if (r.skip.some(s => x >= s[0] && x < s[2] && y >= s[1] && y < s[3])) continue;
       const i = (b.width * y + x) << 2;
@@ -91,9 +91,9 @@ function analyse(k1, k2, b, list) {
       // A partly transparent colour is seen mixed with its backdrop, so mix it here before measuring.
       const mix = k => r.c[k] * r.al + b.data[i + k] * (1 - r.al);
       const c = ratio(lum(mix(0), mix(1), mix(2)), lum(b.data[i], b.data[i + 1], b.data[i + 2]));
-      if (c < r.need) { low++; if (c < worst) worst = c; }
+      if (c < r.need) { low++; box = [Math.min(box[0], x), Math.min(box[1], y), Math.max(box[2], x), Math.max(box[3], y)]; if (c < worst) { worst = c; at = [b.data[i], b.data[i + 1], b.data[i + 2]].join(' '); } }
     }
-    if (n >= 30 && low / n > .03) bad.push(`${r.t} | ${Math.round(100 * low / n)}% of glyphs below ${r.need}:1, worst ${worst.toFixed(2)}:1`);
+    if (n >= 30 && low / n > .03) bad.push(`${r.t} | ${Math.round(100 * low / n)}% of glyphs below ${r.need}:1, worst ${worst.toFixed(2)}:1, over rgb ${at} at x ${box[0]} to ${box[2]}, y ${box[1]} to ${box[3]} of a line at y ${r.y}`);
   }
   return bad;
 }
@@ -123,7 +123,7 @@ function analyse(k1, k2, b, list) {
         let bad = await measure();
         if (bad.length) { await page.waitForTimeout(1500); bad = await measure(); }
         if (bad.length && keep) { fs.mkdirSync(keep, { recursive: true }); last.forEach((p, i) => fs.writeFileSync(`${keep}/${w}x${vh}-at-${y}-${['black', 'white', 'hidden'][i]}.png`, PNG.sync.write(p))); }
-        found.push(...bad.map(b => `${b} (at ${y} pixels down)`));
+        found.push(...bad.map(b => `${b} (${y} of ${H} pixels down)`));
       }
       const label = `${w}×${vh}${setup ? ' · ' + setup : ''}`;
       if (found.length) { failures++; console.log(`FAIL ${label}`); [...new Set(found)].slice(0, 6).forEach(f => console.log('   ' + f)); }
