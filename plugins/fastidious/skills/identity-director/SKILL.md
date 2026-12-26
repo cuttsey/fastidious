@@ -16,7 +16,7 @@ This skill works the same way. It decides the identity's idea, mark, register an
 - **Runs:** in phase 4, after `sign-system-architect` and before `colour-director`, `type-director` and `brand-system-architect`. Run it again if the positioning changes.
 - **Reads:** `FRAME.md`, `POSITIONING.md`, `SIGN-SYSTEM.md`, the voice in `BRAND-SYSTEM.md` if it exists, `COPY-DECK.md`, `REFERENCES.md`, and any existing logo or brand material.
 - **Writes:** `IDENTITY.md` (from `templates/IDENTITY.md`) and `identity/` (the category audit, mark sketches as SVG, application renders).
-- **Hands to:** `colour-director` (the register, the owned colour move and the competitors' colours), `type-director` (the register and the genre the idea suggests), `world-bible` and `asset-director` (the material and the motif), `iconography` (the motif), `brand-book` (the mark, its rules and the applications).
+- **Hands to:** `colour-director` (the register, the owned colour move and the competitors' colours), `type-director` (the register and the genre the idea suggests), `cast-director`, `world-bible` and `asset-director` (the material and the motif), `iconography` (the motif), `brand-book` (the mark, its rules and the applications).
 
 ## Working rules
 

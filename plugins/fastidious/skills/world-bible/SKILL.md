@@ -14,7 +14,7 @@ This skill writes that bible, turns the idea into scenes inside it, and then jud
 ## Where it sits in the pipeline
 
 - **Runs:** in phase 4, after `SIGN-SYSTEM.md` and `BRAND-SYSTEM.md` are locked and alongside `reference-curator`, whenever the work needs a series of pictures. Re-run the series critic every time new imagery arrives.
-- **Reads:** `FRAME.md`, `POSITIONING.md`, `SIGN-SYSTEM.md` (myth, signature signs, Imagery channel), `BRAND-SYSTEM.md` (palette and type), `BEAT-MAP.md`, `COPY-DECK.md` (the claim each scene carries), and the person's `REFERENCES.md`.
+- **Reads:** `FRAME.md`, `POSITIONING.md`, `SIGN-SYSTEM.md` (myth, signature signs, Imagery channel), `BRAND-SYSTEM.md` (palette and type), `BEAT-MAP.md`, `COPY-DECK.md` (the claim each scene carries), `CAST.md` (its model sheet and prompt core, copied into the cast section word for word) when there is one, and the person's `REFERENCES.md`.
 - **Writes:** `WORLD-BIBLE.md` from `templates/WORLD-BIBLE.md`, and `SERIES-REVIEW.md` after each critique.
 - **Hands to:** motion-director's `brief.json` (look, light, palette, never list) and shot-writer's shot list (one shot per scene card), `asset-director` (the brief every asset is checked against), `render-engineer` (scene lengths, frame counts, transitions), `detail-craft` (the overlaid devices), `copy-director` (which line lands on which scene), and `frame-critic` (the bible is its continuity reference).
 

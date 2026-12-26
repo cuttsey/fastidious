@@ -172,7 +172,7 @@ This repository is a Claude Code plugin marketplace with two plugins.
 
 **`plugins/fastidious-motion`**: generated stills and film through image and video model APIs (gpt-image-2 for frames, Seedance 2.0 or Kling for motion), driven by the Fastidious artefacts. It adds `motion-director`, `shot-writer` and `frame-critic`, a standard-library command line and a `/film` command. API keys are read from the environment only. See its [README](plugins/fastidious-motion/README.md).
 
-**The crew**: 19 skills by other people, installed at pinned commits and never edited. See [CREW.md](plugins/fastidious/skills/fastidious/CREW.md).
+**The crew**: 22 skills by other people, installed at pinned commits and never edited. See [CREW.md](plugins/fastidious/skills/fastidious/CREW.md).
 
 | Package | Skills |
 | --- | --- |
@@ -181,6 +181,9 @@ This repository is a Claude Code plugin marketplace with two plugins.
 | [Emil Kowalski's skills](https://github.com/emilkowalski/skills) | `emil-design-eng`, `animate`, `animate-expo`, `animation-performance`, `animation-vocabulary`, `apple-design`, `ask-sonner`, `break-ui`, `find-animation-opportunities`, `improve-animations`, `mobile-native`, `pick-ui-library`, `prototype`, `review-animations` |
 | [GSAP skills](https://github.com/greensock/gsap-skills) by GreenSock | `gsap-core`, `gsap-scrolltrigger` |
 | [Anatomy](https://github.com/wheresryan22/anatomy) by Ryan | `anatomy` |
+| [Antialgorithm](https://github.com/mankidev/antialgorithm) by mankidev | `antialgorithm` |
+| [Visualize](https://github.com/Aaryan1524/Visualize) by Aaryan | `visualize` |
+| [see-through](https://github.com/Mariaareadne1/see-through) by Maria Showalter | `see-through` |
 
 **The promotional film stack** (optional): HyperFrames, motionmaxxing, business-motion-film and ElevenLabs' skills, pinned the same way and directed by `showreel-director`. See [PROMO-STACK.md](plugins/fastidious/skills/fastidious/PROMO-STACK.md).
 

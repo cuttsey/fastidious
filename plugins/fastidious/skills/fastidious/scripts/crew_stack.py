@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """crew_stack: install and check the third-party skills Fastidious builds on (Impeccable, Taste, Emil Kowalski's
-skills, GreenSock's GSAP skills and Anatomy), each at the exact commit in crew.lock.json.
+skills, GreenSock's GSAP skills, Anatomy, Antialgorithm, Visualize and see-through), each at the exact commit in crew.lock.json.
 
     python3 scripts/crew_stack.py install [--dir ~/.claude/skills] [--force]
     python3 scripts/crew_stack.py check   [--dir ~/.claude/skills]
