@@ -47,7 +47,13 @@ async function runs(page) {
     const anyColour = c => { ink.clearRect(0, 0, 1, 1); ink.fillStyle = c; ink.fillRect(0, 0, 1, 1); const d = ink.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
     const bars = [...document.querySelectorAll('body *')].filter(e => { const p = getComputedStyle(e).position; return (p === 'fixed' || p === 'sticky') && e.offsetWidth; })
       // A bar that lets clicks through its gaps covers text only where its own pieces are, so test those one by one.
-      .flatMap(e => getComputedStyle(e).pointerEvents === 'none' && e.childElementCount ? [...e.children] : [e]).map(e => ({ el: e, r: e.getBoundingClientRect() }));
+      .flatMap(e => getComputedStyle(e).pointerEvents === 'none' && e.childElementCount ? [...e.children] : [e])
+      // A solid ring drawn as a shadow or an outline is part of the bar, so its box (p) reaches past the element's own (r). A soft, blurred shadow is not.
+      .map(e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); let L = 0, T = 0, R = 0, B = 0;
+        for (const one of s.boxShadow.split(/,(?![^(]*\))/)) { if (/inset|none/.test(one)) continue; const v = (one.match(/-?[\d.]+px/g) || []).map(parseFloat); if (v.length < 4 || v[2] || anyColour(one.replace(/-?[\d.]+px/g, '').trim())[3] < 1) continue;
+          L = Math.max(L, v[3] - v[0]); R = Math.max(R, v[3] + v[0]); T = Math.max(T, v[3] - v[1]); B = Math.max(B, v[3] + v[1]); }
+        const o = s.outlineStyle === 'solid' && anyColour(s.outlineColor)[3] === 1 ? parseFloat(s.outlineWidth) + Math.max(0, parseFloat(s.outlineOffset)) : 0; [L, T, R, B] = [L, T, R, B].map(n => Math.max(n, o));
+        return { el: e, r, p: { left: r.left - L, top: r.top - T, right: r.right + R, bottom: r.bottom + B } }; });
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => n.textContent.trim() ? 1 : 2 });
     let n;
     while ((n = w.nextNode())) {
@@ -69,10 +75,11 @@ async function runs(page) {
         // the bar's own text is checked as text in its own right.
         // A bar only covers the text where it is actually on top: a full-screen fixed canvas or scrim behind
         // the text is a backdrop, not a cover, so test the topmost element at the middle of the overlap.
-        const skip = bars.filter(b => !b.el.contains(el)).map(b => b.r).filter(b => b.right > r.left && b.left < r.right && b.bottom > r.top && b.top < r.bottom)
-          .filter((b, i, all) => { const cx = (Math.max(b.left, r.left) + Math.min(b.right, r.right)) / 2, cy = (Math.max(b.top, r.top) + Math.min(b.bottom, r.bottom)) / 2;
-            const top = document.elementFromPoint(cx, cy); return top && !el.contains(top) && !top.contains(el) && bars.some(x => x.r === b && x.el.contains(top)); })
-          .map(b => [b.left - 1, b.top - 1, b.right + 1, b.bottom + 1]); // and the soft pixel along the bar's edge
+        const skip = bars.filter(b => !b.el.contains(el) && b.p.right > r.left && b.p.left < r.right && b.p.bottom > r.top && b.p.top < r.bottom)
+          .filter(b => { const inside = (v, a, z) => Math.min(Math.max(v, a + 1), z - 1); // a ring cannot be hit, so ask at the nearest point of the bar itself
+            const cx = inside((Math.max(b.p.left, r.left) + Math.min(b.p.right, r.right)) / 2, b.r.left, b.r.right), cy = inside((Math.max(b.p.top, r.top) + Math.min(b.p.bottom, r.bottom)) / 2, b.r.top, b.r.bottom);
+            const top = document.elementFromPoint(cx, cy); return top && !el.contains(top) && !top.contains(el) && b.el.contains(top); })
+          .map(({ p }) => [p.left - 1, p.top - 1, p.right + 1, p.bottom + 1]); // and the soft pixel along the bar's edge
         out.push({ t: n.textContent.trim().slice(0, 48), x: Math.floor(r.left), y: Math.floor(r.top), w: Math.ceil(r.width), h: Math.ceil(r.height), c: m.slice(0, 3), al, need: big ? 3 : 4.5, skip });
       }
     }

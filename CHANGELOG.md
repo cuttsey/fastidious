@@ -58,7 +58,8 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 ### Fixed
 
 - `examples/purl` was missing its two films, because the ignore rules skipped them.
-- `legibility-check.js` counted the soft edge of a bar as text of its own, which failed the brand book on one phone size. It also misread colours written with `color-mix()` or `oklch()`.
+- `legibility-check.js` counted the edge of a solid ring drawn round a bar (a box shadow or outline) as text of its own, which failed the brand book on one phone size. It also misread colours written with `color-mix()` or `oklch()`.
+- `examples/jjan-brand-book`: with reduced motion the 3D can was redrawn on every frame although nothing moved. It now draws only when something changes, which also stops the check timing out on small machines.
 - `install.sh` left out the parts library that `direct.py`, `render-engineer` and others need. It now installs it beside the skills.
 - `supermock` could not start unless another skill sat beside it, nor inside a container. It now carries its own browser helper.
 - Five skills, `render-engineer` among them, had descriptions that strict YAML readers reject, which can hide a skill completely. `validate.py` now checks this, model pins, and that every path a skill names is in an installed copy.

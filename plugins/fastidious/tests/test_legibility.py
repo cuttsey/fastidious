@@ -63,6 +63,17 @@ class Measuring(unittest.TestCase):
         out = self.check("#fff", "#111", bar)
         self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
 
+    RING = '<div style="position:fixed;left:6px;top:40px;transform:translateY(.5px);width:500px;height:60px;border-radius:26px;background:#111;box-shadow:%s"></div>'
+
+    def test_a_solid_ring_round_a_bar_is_part_of_the_bar(self):
+        # the ring reaches four pixels past the bar's own box and crosses the feet of the letters
+        out = self.check("#fff", "#111", self.RING % "0 0 0 4px #fff")
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+
+    def test_text_beyond_the_ring_is_still_measured(self):
+        out = self.check("#bbb", "#fff", self.RING % "0 0 0 4px #fff")
+        self.assertEqual(out.returncode, 1, out.stdout + out.stderr)
+
     def test_a_mixed_colour_is_read_as_the_colour_it_paints(self):
         out = self.check("color-mix(in srgb,#fff 78%,#111)", "#111")  # computed as color(srgb .79 .79 .79)
         self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
