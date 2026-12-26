@@ -1,0 +1,18 @@
+/* Jjan colours, type and motion, version 1.0 */
+:root {
+  --sky: #70d6ff;
+  --pink: #ff70a6;
+  --butter: #ffd670;
+  --coral: #ff9770;
+  --lime: #e9ff70;
+  --cream: #fff8e1;
+  --plum: #3b1030;
+  --white: #ffffff; /* edges only, never behind words */
+  --font-loud: 'Mochiy Pop One', 'Arial Rounded MT Bold', Verdana, sans-serif;
+  --font-text: 'M PLUS Rounded 1c', 'Arial Rounded MT Bold', Verdana, sans-serif;
+  --font-korean: 'Jua', sans-serif;
+  --bounce: 350ms cubic-bezier(.3,1.7,.5,1);
+  --glide: 700ms cubic-bezier(.2,.8,.2,1);
+  --drop: 900ms cubic-bezier(.3,1.7,.5,1);
+  --squash: 517ms cubic-bezier(.3,0,.7,1);
+}

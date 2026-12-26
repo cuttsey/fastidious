@@ -15,3 +15,4 @@ motion/
 benchmark/runs/
 !plugins/fastidious/parts/*/media/*.mp4
 !examples/kestle-tern/site/media/*.mp4
+!examples/jjan-brand-book/site/media/*.mp4
