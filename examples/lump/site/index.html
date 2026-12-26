@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-clay="coral">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lump. Everyone starts as one</title><meta name="claude:search" content="A playful sample shop for a tub of soft clay, set in a glossy pink, coral and sky-blue toy world. Pull and squash a live 3D lump, choose its colour and face, press tools into a slab, cheer up six grumpy characters and pack a pretend order.">
+<meta name="description" content="Lump is a tub of soft clay that never dries out. Squash one on the page, give it a face, and have it posted to you in a tub with its name on.">
+<meta name="theme-color" content="#4abdfd">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 19C3 9 9 5 16 5s13 4 13 14c0 6-3 8-13 8S3 25 3 19Z' fill='%23ff4340'/%3E%3Cpath d='M7 14h7a3.5 3.5 0 0 1-7 0ZM18 14h7a3.5 3.5 0 0 1-7 0Z' fill='%23fff'/%3E%3Cpath d='M6.5 14h8M17.5 14h8M13 22q3-3 6 0' stroke='%232a0812' stroke-width='1.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/chango-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=5">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#shop">Skip to the shop</a>
+<header class="bar">
+  <a class="logo" href="#top">Lump</a>
+  <nav aria-label="Main"><a href="#walk">The valley</a><a href="#slab">The clay</a><a href="#residents">Residents</a><a href="#kit">In the tub</a></nav>
+  <button type="button" class="sound" id="sound" aria-pressed="false"><span class="vh">Sound</span><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
+  <a class="buy" href="#shop">Tub it <b data-total>£24</b></a>
+</header>
+
+<main>
+<section class="hero" id="top" aria-label="Make a lump">
+  <div class="worlds" aria-hidden="true">
+    <picture class="world on"><source media="(max-aspect-ratio: 4/5)" srcset="media/p-coral.webp"><img src="media/w-coral.webp" width="2880" height="1620" alt="" fetchpriority="high"></picture>
+    <picture class="world wash"><source media="(max-aspect-ratio: 4/5)"><img width="2880" height="1620" alt=""></picture>
+  </div>
+  <h1><span class="letters"><span class="vh">Lump. </span><img class="let" src="media/l-l.webp" width="661" height="786" alt=""><img class="let" src="media/l-u.webp" width="709" height="745" alt=""><img class="let" src="media/l-m.webp" width="878" height="713" alt=""><img class="let" src="media/l-p.webp" width="678" height="788" alt=""></span><span class="line">Everyone starts<br> as one.</span></h1>
+  <div class="stage" data-stage="hero"><i class="shade"></i><img class="still" src="media/loaf.webp" width="1166" height="945" alt="A round coral clay creature with its arms crossed, sulking"><div class="grip"></div></div>
+  <p class="nudge" aria-hidden="true">Go on. Squash it.</p>
+  <div class="intro"><p>Soft clay that never dries out, and never quite forgives you. Pull it, poke it, give it a face. Then we’ll post it.</p><a class="btn big" href="#shop">Put it in a tub</a></div>
+  <form class="tray" aria-label="Make your lump" onsubmit="return false">
+    <fieldset class="clays"><legend>Clay</legend><label class="r-clay"><input type="radio" name="clay" value="coral" checked><span>Rhubarb</span></label><label class="r-clay"><input type="radio" name="clay" value="custard"><span>Custard</span></label><label class="r-clay"><input type="radio" name="clay" value="moss"><span>Moss</span></label><label class="r-clay"><input type="radio" name="clay" value="puddle"><span>Puddle</span></label><label class="r-clay"><input type="radio" name="clay" value="milk"><span>Milk</span></label></fieldset>
+    <fieldset><legend>Eyes</legend><label class="r-eyes"><b class="pic one" aria-hidden="true"><i class="e"></i></b><input type="radio" name="eyes" value="one"><span>One</span></label><label class="r-eyes"><b class="pic two" aria-hidden="true"><i class="e"></i><i class="e"></i></b><input type="radio" name="eyes" value="two" checked><span>Two</span></label><label class="r-eyes"><b class="pic three" aria-hidden="true"><i class="e"></i><i class="e up"></i><i class="e"></i></b><input type="radio" name="eyes" value="three"><span>Three</span></label></fieldset>
+    <fieldset><legend>Mouth</legend><label class="r-mouth"><svg class="pic" viewBox="0 0 28 18" aria-hidden="true"><path d="M4 13Q14 3 24 13"/></svg><input type="radio" name="mouth" value="sulk" checked><span>Sulk</span></label><label class="r-mouth"><svg class="pic" viewBox="0 0 28 18" aria-hidden="true"><path d="M4 9H24"/></svg><input type="radio" name="mouth" value="flat"><span>Flat</span></label><label class="r-mouth"><svg class="pic" viewBox="0 0 28 18" aria-hidden="true"><path d="M4 8H24M13 9v5h4v-5"/></svg><input type="radio" name="mouth" value="tooth"><span>Tooth</span></label></fieldset>
+    <fieldset class="tops"><legend>On top</legend><label class="r-top"><b class="pic top-none" aria-hidden="true"></b><input type="radio" name="top" value="none" checked><span>Nothing</span></label><label class="r-top"><b class="pic top-flower" aria-hidden="true"></b><input type="radio" name="top" value="flower"><span>Flower</span></label><label class="r-top"><b class="pic top-bobble" aria-hidden="true"></b><input type="radio" name="top" value="bobble"><span>Bobble</span></label><label class="r-top"><b class="pic top-curl" aria-hidden="true"></b><input type="radio" name="top" value="curl"><span>Curl</span></label><label class="r-top"><b class="pic top-leaves" aria-hidden="true"></b><input type="radio" name="top" value="leaves"><span>Leaves</span></label></fieldset>
+    <p class="acts"><button type="button" class="btn" data-act="surprise">Surprise me</button><button type="button" class="btn pale" data-act="smooth">Roll it smooth</button></p>
+  </form>
+  <p class="vh" role="status" data-say></p>
+</section>
+
+<section class="walk" id="walk" aria-label="A walk through the valley">
+  <div class="view">
+    <div class="layer clouds" data-f=".22" aria-hidden="true"><img src="media/s-cloud.webp" width="782" height="494" alt="" loading="lazy" style="--x:8;--y:16;--s:1"><img src="media/s-cloud.webp" width="782" height="494" alt="" loading="lazy" style="--x:46;--y:8;--s:0.62"><img src="media/s-cloud.webp" width="782" height="494" alt="" loading="lazy" style="--x:84;--y:22;--s:0.8"><img src="media/s-cloud.webp" width="782" height="494" alt="" loading="lazy" style="--x:128;--y:9;--s:1.1"><img src="media/s-cloud.webp" width="782" height="494" alt="" loading="lazy" style="--x:171;--y:18;--s:0.7"></div>
+    <div class="layer hills" data-f=".42" aria-hidden="true"></div>
+    <div class="ground" aria-hidden="true"></div>
+    <div class="layer words" data-f="1">
+      <article style="--at:0"><h2>Squash it.</h2><p>Lump takes a dent and keeps it. Thumbprints too, so you’ll always know who did it.</p></article>
+      <article style="--at:1"><h2>Drop it.</h2><p>It bounces a bit, then sits there and thinks about what you’ve done.</p></article>
+      <article style="--at:2"><h2>Forget it.</h2><p>Leave it on a windowsill till spring. It won’t dry, crack or crumble. It will mention it.</p></article>
+      <article style="--at:3"><h2>Mix it up.</h2><p>Every colour blends into every other. No two lumps have come out the same, and they’re smug about it.</p></article>
+    </div>
+    <div class="layer props" data-f="1"><button type="button" class="prop tree" data-prop="tree" style="--x:62;--d:1.25;--y:0"><img src="media/s-tree.webp" width="680" height="790" alt="" loading="lazy"><span class="vh">Shake the bubble tree</span></button><button type="button" class="prop stool" data-prop="stool" style="--x:96;--d:0.62;--y:0"><img src="media/s-stool.webp" width="677" height="704" alt="" loading="lazy"><span class="vh">Bounce on the toadstool</span></button><button type="button" class="prop daisy" data-prop="daisy" style="--x:140;--d:0.95;--y:0"><img src="media/s-daisy.webp" width="643" height="784" alt="" loading="lazy"><span class="vh">Spin the daisy</span></button><button type="button" class="prop lolly" data-prop="lolly" style="--x:168;--d:1;--y:0"><img src="media/s-lolly.webp" width="507" height="707" alt="" loading="lazy"><span class="vh">Shake the lollipop tree</span></button><button type="button" class="prop bush" data-prop="bush" style="--x:196;--d:0.5;--y:0"><img src="media/s-bush.webp" width="754" height="632" alt="" loading="lazy"><span class="vh">Rustle the bush</span></button><button type="button" class="prop stool" data-prop="stool" style="--x:232;--d:0.74;--y:0"><img src="media/s-stool.webp" width="677" height="704" alt="" loading="lazy"><span class="vh">Bounce on the second toadstool</span></button><button type="button" class="prop tree" data-prop="tree" style="--x:262;--d:1.35;--y:0"><img src="media/s-tree.webp" width="680" height="790" alt="" loading="lazy"><span class="vh">Shake the second bubble tree</span></button><button type="button" class="prop daisy" data-prop="daisy" style="--x:300;--d:0.8;--y:0"><img src="media/s-daisy.webp" width="643" height="784" alt="" loading="lazy"><span class="vh">Spin the second daisy</span></button><button type="button" class="prop bush" data-prop="bush" style="--x:334;--d:0.6;--y:0"><img src="media/s-bush.webp" width="754" height="632" alt="" loading="lazy"><span class="vh">Rustle the second bush</span></button><button type="button" class="prop cloud" data-prop="cloud" style="--x:188;--d:0.8;--y:1"><img src="media/s-cloud.webp" width="782" height="494" alt="" loading="lazy"><span class="vh">Squeeze the cloud</span></button></div>
+    <div class="stage" data-stage="walk"><i class="shade"></i><img class="still" src="media/loaf.webp" width="1166" height="945" alt="" loading="lazy"><div class="grip"></div></div>
+    <div class="layer front" data-f="1.55" aria-hidden="true"><img src="media/s-bush.webp" width="754" height="632" alt="" loading="lazy" style="--x:30;--s:1"><img src="media/s-bush.webp" width="754" height="632" alt="" loading="lazy" style="--x:118;--s:1.3"><img src="media/s-bush.webp" width="754" height="632" alt="" loading="lazy" style="--x:236;--s:1"><img src="media/s-bush.webp" width="754" height="632" alt="" loading="lazy" style="--x:330;--s:1.2"><img src="media/s-bush.webp" width="754" height="632" alt="" loading="lazy" style="--x:440;--s:1"><img src="media/s-bush.webp" width="754" height="632" alt="" loading="lazy" style="--x:520;--s:1.25"></div>
+  </div>
+</section>
+
+<section class="film" id="tub" data-film="tub" aria-label="How it arrives">
+  <div class="view">
+    <img class="a" src="media/tuba.webp" width="2560" height="1440" alt="A round yellow tub with a coral lid, shut" loading="lazy"><video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><canvas aria-hidden="true"></canvas><img class="b" src="media/tubb.webp" width="2560" height="1440" alt="The same tub with its lid off and a sulking coral lump climbing out" loading="lazy">
+    <h2><span data-in="0" data-out=".34">It comes in a tub.</span><span data-in=".5" data-out="2">It doesn’t stay in a tub.</span></h2>
+  </div>
+</section>
+
+<section class="slab" id="slab" aria-labelledby="slab-h">
+  <canvas class="clay" aria-hidden="true"></canvas>
+  <h2 id="slab-h">Leave<br> a mark</h2>
+  <div class="rack">
+    <p class="rack-say">Six tools in every tub. This is the clay. Drag.</p>
+    <div class="tools" role="group" aria-label="Tools"><button type="button" data-tool="comb" aria-pressed="true"><img src="media/t-comb.webp" width="464" height="290" alt="" loading="lazy"><span>Comb</span></button><button type="button" data-tool="poker" aria-pressed="false"><img src="media/t-poker.webp" width="131" height="441" alt="" loading="lazy"><span>Poker</span></button><button type="button" data-tool="stamp" aria-pressed="false"><img src="media/t-stamp.webp" width="394" height="402" alt="" loading="lazy"><span>Flower</span></button><button type="button" data-tool="star" aria-pressed="false"><img src="media/t-star.webp" width="425" height="411" alt="" loading="lazy"><span>Star</span></button><button type="button" data-tool="eyes" aria-pressed="false"><img src="media/t-eyes.webp" width="426" height="207" alt="" loading="lazy"><span>Eyes</span></button><button type="button" data-tool="roller" aria-pressed="false"><img src="media/t-roller.webp" width="545" height="206" alt="" loading="lazy"><span>Roller</span></button></div>
+    <p class="acts"><button type="button" class="btn" data-act="press">Print it on my label</button><button type="button" class="btn pale" data-act="flat">Start again</button></p>
+    <p class="note" role="status" data-slab-say></p>
+  </div>
+</section>
+
+<section class="residents" id="residents" aria-labelledby="res-h">
+  <header><h2 id="res-h">Nobody asked to be made</h2><p>Six residents, all in a mood. Tickle each one until it cracks. <strong role="status" data-count>0 of 6 cheered up</strong></p></header>
+  <ul><li class="custard"><button type="button" data-who="snail" aria-pressed="false"><span class="fig"><img src="media/snail.webp" width="1150" height="1143" alt="" loading="lazy"><img class="glad" src="media/snail2.webp" width="1150" height="1143" alt="" loading="lazy"></span><span class="cap"><b>Gordon</b><span>Left on Tuesday. You can still see him.</span></span></button></li><li class="puddle"><button type="button" data-who="loaf" aria-pressed="false"><span class="fig"><img src="media/loaf.webp" width="1166" height="945" alt="" loading="lazy"><img class="glad" src="media/loaf2.webp" width="1166" height="945" alt="" loading="lazy"></span><span class="cap"><b>Barry</b><span>Was promised a nap in 2019.</span></span></button></li><li class="coral"><button type="button" data-who="peg" aria-pressed="false"><span class="fig"><img src="media/peg.webp" width="1165" height="1723" alt="" loading="lazy"><img class="glad" src="media/peg2.webp" width="1165" height="1723" alt="" loading="lazy"></span><span class="cap"><b>Long Sue</b><span>Can see your parting from here.</span></span></button></li><li class="milk"><button type="button" data-who="dumpling" aria-pressed="false"><span class="fig"><img src="media/dumpling.webp" width="1118" height="1149" alt="" loading="lazy"><img class="glad" src="media/dumpling2.webp" width="1118" height="1149" alt="" loading="lazy"></span><span class="cap"><b>Mo</b><span>Is not crying. It is just warm.</span></span></button></li><li class="moss"><button type="button" data-who="cherries" aria-pressed="false"><span class="fig"><img src="media/cherries.webp" width="1129" height="1127" alt="" loading="lazy"><img class="glad" src="media/cherries2.webp" width="1129" height="1127" alt="" loading="lazy"></span><span class="cap"><b>Pip and Pip</b><span>Are not speaking.</span></span></button></li><li class="pink"><button type="button" data-who="hill" aria-pressed="false"><span class="fig"><img src="media/hill.webp" width="1129" height="1163" alt="" loading="lazy"><img class="glad" src="media/hill2.webp" width="1129" height="1163" alt="" loading="lazy"></span><span class="cap"><b>Big Ken</b><span>Thought this was the front of the queue.</span></span></button></li></ul>
+</section>
+
+<section class="kit" id="kit" aria-labelledby="kit-h">
+  <figure><img src="media/room.webp" width="2560" height="1707" alt="A pink clay kitchen table under a round window: an open yellow tub, balls and sausages of clay, a small blue creature with one eye, and a yellow rolling pin" loading="lazy">
+    <button type="button" class="pin" style="--x:50;--y:52" aria-expanded="false" aria-controls="kit-say" data-pin="0"><span class="vh">The tub</span></button><button type="button" class="pin" style="--x:30;--y:67" aria-expanded="false" aria-controls="kit-say" data-pin="1"><span class="vh">The clay</span></button><button type="button" class="pin" style="--x:59;--y:71" aria-expanded="false" aria-controls="kit-say" data-pin="2"><span class="vh">The creature</span></button><button type="button" class="pin" style="--x:79;--y:78" aria-expanded="false" aria-controls="kit-say" data-pin="3"><span class="vh">The tools</span></button>
+  </figure>
+  <div class="facts"><h2 id="kit-h">What’s in it</h2><p id="kit-say" role="status">Press a spot on the table.</p>
+    <dl><div><dt>Clay</dt><dd>450 g, one colour, plus three small balls to mix in</dd></div><div><dt>Tools</dt><dd>Six, and spare eyes</dd></div><div><dt>Made of</dt><dd>Beeswax, chalk, plant oil and colour</dd></div><div><dt>Washes off</dt><dd>Hands, tables and most dogs</dd></div><div><dt>Not for</dt><dd>Under threes. The eyes are small enough to swallow. Not for eating at any age</dd></div></dl></div>
+</section>
+
+<section class="shop" id="shop" aria-labelledby="shop-h">
+  <div class="counter">
+    <div class="stage" data-stage="shop"><i class="shade"></i><img class="still" src="media/loaf.webp" width="1166" height="945" alt="" loading="lazy"><div class="grip"></div></div>
+    <div class="tubbed"><img data-tub src="media/tub-coral.webp" width="1200" height="934" alt="A round milk-white tub with a coral lid" loading="lazy"><p class="label" aria-hidden="true"><b data-name>Nobody</b><small>one lump, slightly cross</small></p></div>
+  </div>
+  <form class="order" novalidate>
+    <h2 id="shop-h">Take it home</h2>
+    <p class="field"><label for="f-name">What’s it called?</label><input id="f-name" name="lump" maxlength="12" autocomplete="off" aria-describedby="e-name"><small class="err" id="e-name"></small></p>
+    <fieldset class="clays"><legend>Clay</legend><label class="r-clay2"><input type="radio" name="clay2" value="coral" checked><span>Rhubarb</span></label><label class="r-clay2"><input type="radio" name="clay2" value="custard"><span>Custard</span></label><label class="r-clay2"><input type="radio" name="clay2" value="moss"><span>Moss</span></label><label class="r-clay2"><input type="radio" name="clay2" value="puddle"><span>Puddle</span></label><label class="r-clay2"><input type="radio" name="clay2" value="milk"><span>Milk</span></label></fieldset>
+    <div class="field count"><span id="q-l">Tubs</span><div role="group" aria-labelledby="q-l"><button type="button" data-q="-1" aria-label="One fewer">−</button><output data-q-out>1</output><button type="button" data-q="1" aria-label="One more">+</button></div><small>Six at most. They gang up.</small></div>
+    <p class="field"><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="e-email"><small class="err" id="e-email"></small></p>
+    <p class="field"><label for="f-post">Postcode</label><input id="f-post" name="postcode" autocomplete="postal-code" aria-describedby="e-post"><small class="err" id="e-post"></small></p>
+    <ul class="sum" aria-live="polite"><li><span data-s-tubs>1 tub of Rhubarb</span><b data-s-price>£24.00</b></li><li data-gift hidden><span>A cherry, for cheering everyone up</span><b>Free</b></li><li><span>Postage</span><b data-s-post>£3.50</b></li><li class="tot"><span>Total</span><b data-s-total>£27.50</b></li></ul>
+    <button class="btn big" type="submit">Post me a lump</button>
+    <p class="err sum-err" role="alert"></p>
+  </form>
+  <div class="done" role="status" tabindex="-1" hidden><h2>It’s packed</h2><p data-done></p><button type="button" class="btn pale" data-act="again">Make another</button></div>
+</section>
+</main>
+
+<footer class="film bed" id="bed" data-film="bed">
+  <div class="view">
+    <img class="a" src="media/group.webp" width="2560" height="1440" alt="All six clay residents standing in a row in the pink valley, sulking" loading="lazy"><video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><canvas aria-hidden="true"></canvas><img class="b" src="media/night.webp" width="2560" height="1440" alt="The valley at night under a pink moon, with all six fast asleep and leaning on each other" loading="lazy">
+    <div class="night"><p class="bye">Everyone ends up asleep.</p><p class="small">Lump is an invented shop, made as an example for Fastidious. Nothing is for sale and nothing you type leaves this page. The pictures and films were generated for it.</p><p class="small"><a href="#top">Back to the first lump</a> <a href="#residents">Wake them up</a></p></div>
+  </div>
+</footer>
+<script src="lump.js?v=1" defer></script>
+<script src="slab.js?v=1" defer></script>
+<script src="page.js?v=2" defer></script>
+</body>
+</html>

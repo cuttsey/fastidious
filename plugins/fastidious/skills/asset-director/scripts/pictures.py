@@ -10,6 +10,7 @@ shots.json holds what every picture shares once, then the shots:
   {"model": "google/gemini-nano-banana-3", "world": "light, lens, finish and hex colours shared by every picture",
    "shots": [{"name": "first", "prompt": "...", "resolution": "2K", "aspect_ratio": "1:1"},
              {"name": "poses", "prompt": "...", "refs": ["first"], "resolution": "4K", "aspect_ratio": "1:1"}]}
+A shot, or the whole plan, may also set quality, background ("transparent" needs no cutting out) and output_format, for models that take them.
 refs names earlier shots or files. The first design goes into every later shot, which is what keeps a product or a
 person the same. Read ../references/picture-recipes.md for the prompts that work.
 
@@ -103,7 +104,8 @@ def make(a):
             print(f"would make {name}: {size} {s.get('aspect_ratio', '1:1')}, {len(refs)} references, about ${guess:.2f}")
             continue
         body = {"model": s.get("model") or plan.get("model") or MODEL, "prompt": "\n".join(filter(None, [s["prompt"], plan.get("world")])),
-                "resolution": size, "aspect_ratio": s.get("aspect_ratio", "1:1")}
+                "resolution": size, "aspect_ratio": s.get("aspect_ratio", "1:1"),
+                **{k: s.get(k, plan.get(k)) for k in ("quality", "background", "output_format") if s.get(k, plan.get(k))}}
         if refs:
             body["input_references"] = [{"type": "image_url", "image_url": {"url": data_uri(p)}} for p in refs]
         try:
