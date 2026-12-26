@@ -109,7 +109,7 @@ svg.pic{width:30px;height:20px;fill:none;stroke:var(--ink);stroke-width:3;stroke
  .night{inset:84px 16px auto}.bye{font-size:clamp(1.7rem,8vw,3.4rem)}.night .small{max-width:30em}.film .a,.film .b{inset:auto 0 0;height:62svh;object-position:46% 100%}.bed .view{background:color-mix(in srgb,#2a0f60 calc(var(--n,1)*100%),#4cbcfd)}.bed .b{object-position:14% 100%!important}
 }
 @media(max-width:380px){.logo{font-size:1.4rem}.buy{padding-inline:.9em}.tray .acts .btn{font-size:.92rem}legend{width:48px}fieldset{gap:5px}}
-@media(max-height:760px) and (min-width:901px) and (min-aspect-ratio:1/1){.hero{min-height:620px}.tray{gap:7px;padding:14px 18px}.line{font-size:2rem}}
+@media(max-height:760px) and (min-width:901px) and (min-aspect-ratio:1/1){.hero{min-height:620px}.tray{gap:7px;padding:14px 18px}.line{font-size:2rem;bottom:calc(5svh + 13.4rem)}.intro p{background:var(--milk);padding:11px 15px;border-radius:20px;margin:0 -15px .8rem;font-size:1.05rem;line-height:1.4}}
 /* no script, or less movement: every scene is laid out whole */
 html:not(.js) .walk,.calm .walk{height:auto}html:not(.js) .walk .view,.calm .walk .view{position:relative;height:auto;padding:110px var(--gut) 30svh}html:not(.js) .words,.calm .words{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;padding-bottom:36svh}html:not(.js) .words article,.calm .words article{position:static;width:auto}html:not(.js) .words h2,.calm .words h2{font-size:clamp(2.6rem,5vw,5rem)}
 .calm .prop,html:not(.js) .prop{display:none}.calm .prop:nth-of-type(1),.calm .prop:nth-of-type(3),html:not(.js) .prop:nth-of-type(1){display:block;left:4vw}.calm .prop:nth-of-type(3){left:72vw}.calm .front,html:not(.js) .front{display:none}

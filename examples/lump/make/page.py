@@ -17,7 +17,7 @@ html = f'''<!DOCTYPE html>
 <meta name="theme-color" content="#4abdfd">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 19C3 9 9 5 16 5s13 4 13 14c0 6-3 8-13 8S3 25 3 19Z' fill='%23ff4340'/%3E%3Cpath d='M7 14h7a3.5 3.5 0 0 1-7 0ZM18 14h7a3.5 3.5 0 0 1-7 0Z' fill='%23fff'/%3E%3Cpath d='M6.5 14h8M17.5 14h8M13 22q3-3 6 0' stroke='%232a0812' stroke-width='1.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/chango-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
