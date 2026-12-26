@@ -11,7 +11,7 @@
     {
       "name": "fastidious",
       "source": "./plugins/fastidious",
-      "description": "37 design skills for Claude Code, from questioning the brief to the final accessibility gate, with an installer that pins the 19 third-party skills they work alongside.",
+      "description": "38 design skills for Claude Code, from questioning the brief to the final accessibility gate, with an installer that pins the 22 third-party skills they work alongside.",
       "version": "1.9.0",
       "license": "MIT",
       "category": "design",

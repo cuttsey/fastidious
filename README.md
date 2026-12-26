@@ -157,13 +157,13 @@ Alongside the work, a full run leaves the reasoning in the project:
 
 This repository is a Claude Code plugin marketplace with two plugins.
 
-**`plugins/fastidious`**: 37 skills.
+**`plugins/fastidious`**: 38 skills.
 
 | Group | Skills |
 | --- | --- |
 | Spine | `fastidious`, `studio-conductor`, `build-sequencer`, `option-ledger`, `model-switcher` |
 | Purpose | `frame-shifter`, `positioning-strategist`, `analogy-scout`, `narrative-architect` |
-| Identity | `sign-system-architect`, `identity-director`, `brand-system-architect`, `world-bible`, `copy-director`, `type-director`, `font-registry`, `colour-director`, `brand-book`, `iconography`, `taste-library`, `reference-curator` |
+| Identity | `sign-system-architect`, `identity-director`, `brand-system-architect`, `world-bible`, `cast-director`, `copy-director`, `type-director`, `font-registry`, `colour-director`, `brand-book`, `iconography`, `taste-library`, `reference-curator` |
 | Craft | `detail-craft`, `interaction-minimum-designer`, `interface-director`, `component-librarian`, `parts-librarian`, `motion-choreographer`, `render-engineer`, `asset-director`, `blender-build` |
 | Checks | `default-detector`, `mobile-auditor`, `scroll-verifier`, `accessibility-performance-auditor`, `recipe-compiler` |
 | Presentation | `supermock`, `showreel-director` |

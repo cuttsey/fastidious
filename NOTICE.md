@@ -13,6 +13,9 @@ These skills are fetched from their authors' repositories by `crew_stack.py` and
 | `emil-design-eng`, `animate`, `animate-expo`, `animation-performance`, `animation-vocabulary`, `apple-design`, `ask-sonner`, `break-ui`, `find-animation-opportunities`, `improve-animations`, `mobile-native`, `pick-ui-library`, `prototype`, `review-animations` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT |
 | `gsap-core`, `gsap-scrolltrigger` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | MIT |
 | `anatomy` | [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy) | MIT |
+| `antialgorithm` | [mankidev/antialgorithm](https://github.com/mankidev/antialgorithm) | MIT |
+| `visualize` | [Aaryan1524/Visualize](https://github.com/Aaryan1524/Visualize) | MIT |
+| `see-through` | [Mariaareadne1/see-through](https://github.com/Mariaareadne1/see-through) | MIT |
 | `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use` (optional film stack) | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Apache-2.0 |
 | `motionmaxxing` (optional film stack) | [Tejashmakwana/motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing) | Apache-2.0; its vendored GSAP runtime is under the GreenSock Standard License |
 | `business-motion-film` (optional film stack) | [echris6/motion-video-kit](https://github.com/echris6/motion-video-kit) | MIT |

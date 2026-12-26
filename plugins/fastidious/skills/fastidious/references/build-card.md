@@ -21,6 +21,7 @@ Reading has a price. Every file opened stays in the session and is paid for agai
 | `fastidious/references/formats.md`, one section | The job is a deck, a banner, a social post or an app screen |
 | `detail-craft/references/immersive-tier.md`, one section | The idea needs sound, film or real 3D |
 | `identity-director/SKILL.md` | The job includes a logo or identity |
+| `cast-director/SKILL.md` | A character or mascot might lead the page |
 | `iconography/SKILL.md` | The page needs four or more icons or drawn motifs |
 | `copy-director/references/devices.md` | The headline is still ordinary after three tries |
 | `motion-choreographer/SKILL.md` with `gsap-scrolltrigger/SKILL.md` | More than half the sections are scroll scenes |
@@ -61,7 +62,7 @@ The version goes after the package name: `.../npm/@fontsource/bagnard@5.3.0/400.
 
 **Shape, edge, material.** One brand shape used everywhere, and every change from one section to the next designed.
 
-**Pictures before page.** Follow `asset-director/references/picture-recipes.md`. Agree a spending limit, make the first design until it is right, make everything else from it with the palette's hex codes in the prompt, cut out with `asset-director/scripts/cutout.py`, and export at twice the size shown. `asset-director/scripts/pictures.py` keeps to the limit and records each cost. With no picture tool and no photographs, draw in code and say what a connected tool would add.
+**Pictures before page.** Follow `asset-director/references/picture-recipes.md`. Agree a spending limit, get the first design right, make the rest from it with the palette's hex codes in the prompt, cut out with `asset-director/scripts/cutout.py`, and export at twice the size shown. `asset-director/scripts/pictures.py` keeps to the limit. With no picture tool or photographs, draw in code and say so.
 
 ## 3. Write the words first
 

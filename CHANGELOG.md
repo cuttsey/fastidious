@@ -5,6 +5,9 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 ## Fastidious 1.9.0: 2026-12-26
 
 ### Added
+
+- `cast-director`: decides whether a brand needs a character or a hero object, which kind and in what style, then fixes it on a model sheet.
+- Three pinned skills join the crew: Antialgorithm, Visualize and see-through.
 - The standard is now carried by the plugin and measured. `fastidious/references/showpieces.md` has pictures of the four pages that set it and how each was made; `standard-check.js`, a new gate in `gates.py`, measures the first screen, its answer to a hand, picture sharpness, colour, lettering, the reach of a choice, repeated sections, the task, and what is left without JavaScript or WebGL. `--plain` leaves it out for working tools and documents.
 - `asset-director/references/picture-recipes.md`: the prompts behind the showpieces.
 - `asset-director/scripts/pictures.py`: makes a shot list's pictures through OpenRouter, stops before the agreed limit, never pays twice and keeps every cost. `cutout.py` cuts sheets, poses, turnarounds and labels, and finds backdrop colour left on an edge.
@@ -41,6 +44,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 - `assets/fastidious-film.mp4` and `assets/fastidious-teaser.gif`: the 56-second film is replaced by the tour as the README hero.
 
 ### Changed
+
 - `fastidious` now answers any request for a website, page or screen, whether or not it is named. `build-sequencer` no longer claims to be the way in.
 - No skill pins a model. The pins sent showpiece work to cheaper models without anyone deciding to, and `model-switcher` now keeps everything people will see on the model the person chose.
 - The build card makes the pictures before the page. The quick route narrows the number of sections, never the finish.
