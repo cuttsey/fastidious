@@ -154,8 +154,9 @@ function analyse(k1, k2, b, list) {
         let last; const measure = async () => { await frames(); const list = await runs(page); last = [await shot(BLACK), await shot(WHITE), await shot(HIDE)]; return analyse(...last, list); };
         // A failing screen may only be part way through a fade or a colour change, so let it settle and measure
         // once more. Only what still fails at rest is reported.
-        let bad = await measure();
-        if (bad.length) { await page.waitForTimeout(1500); bad = await measure(); }
+        let bad;
+        try { bad = await measure(); if (bad.length) { await page.waitForTimeout(1500); bad = await measure(); } }
+        catch (e) { if (e.name !== 'TimeoutError') throw e; found.push(`this screen could not be pictured in two minutes. Something on it may be drawing without rest (${y} of ${H} pixels down)`); break; }
         if (bad.length && keep) { fs.mkdirSync(keep, { recursive: true }); last.forEach((p, i) => fs.writeFileSync(`${keep}/${w}x${vh}-at-${y}-${['black', 'white', 'hidden'][i]}.png`, PNG.sync.write(p))); }
         found.push(...bad.map(b => `${b} (${y} of ${H} pixels down)`));
       }
