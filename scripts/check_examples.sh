@@ -16,7 +16,7 @@ STANDARD=plugins/fastidious/skills/fastidious/scripts/standard-check.js # the pa
 PORT=${PORT:-8765}
 JOBS=${JOBS:-2}
 names=("$@")
-[ ${#names[@]} -gt 0 ] || names=(kiln-and-co hollow-lane tidewater mallow-fenn tide-boat kestle-tern jjan jjan-brand-book purl ibid lump slow-bus)
+[ ${#names[@]} -gt 0 ] || names=(kiln-and-co hollow-lane tidewater mallow-fenn tide-boat kestle-tern jjan jjan-brand-book purl ibid lump slow-bus menhir)
 
 python3 -m http.server "$PORT" --bind 127.0.0.1 --directory examples >/dev/null 2>&1 &
 server=$!
@@ -106,6 +106,16 @@ for name in "${names[@]}"; do
       check slow-bus/site/index.html --motion --widths 1440 --heights 700 --setup "$(stop dawdle) ;; $(stop lanes) ;; $(stop pass) ;; $(stop sands) ;; $(stop nod)"
       TOOL=$INTERFACE check slow-bus/site/index.html
       TOOL=$STANDARD check slow-bus/site/index.html ;;
+    menhir)
+      check menhir/site/index.html --full --widths 390,820
+      check menhir/site/index.html --full --widths 1110,1440
+      suit() { echo "document.querySelector('[data-take=\"$1\"]').click()"; }
+      tab() { echo "document.getElementById('tb-$1').click()"; }
+      check menhir/site/index.html --full --widths 390 --heights 900 --setup "$(suit 2); $(tab part) ;; $(suit 3); $(tab paint) ;; $(tab mark)"
+      check menhir/site/index.html --full --widths 1440 --heights 900 --setup "$(suit 2); $(tab part) ;; $(suit 3); $(tab paint) ;; $(tab mark)"
+      check menhir/site/index.html --motion --widths 390,1440 --heights 900
+      TOOL=$INTERFACE check menhir/site/index.html
+      TOOL=$STANDARD check menhir/site/index.html ;;
     *) echo "Unknown example: $name"; exit 2 ;;
   esac
   finish
