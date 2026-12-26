@@ -58,6 +58,28 @@ class Measuring(unittest.TestCase):
         out = self.check("#111", "#fff", self.BAR)
         self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
 
+    def test_the_soft_edge_of_a_bar_over_text_is_skipped(self):
+        bar = '<div style="position:fixed;left:6px;top:28.5px;width:500px;height:60px;border-radius:14px;background:#111;border:4px solid #fff"></div>'
+        out = self.check("#fff", "#111", bar)
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+
+    RING = '<div style="position:fixed;left:6px;top:40px;transform:translateY(.5px);width:500px;height:60px;border-radius:26px;background:#111;box-shadow:%s"></div>'
+
+    def test_a_solid_ring_round_a_bar_is_part_of_the_bar(self):
+        # the ring reaches four pixels past the bar's own box and crosses the feet of the letters
+        out = self.check("#fff", "#111", self.RING % "0 0 0 4px #fff")
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+
+    def test_text_beyond_the_ring_is_still_measured(self):
+        out = self.check("#bbb", "#fff", self.RING % "0 0 0 4px #fff")
+        self.assertEqual(out.returncode, 1, out.stdout + out.stderr)
+
+    def test_a_mixed_colour_is_read_as_the_colour_it_paints(self):
+        out = self.check("color-mix(in srgb,#fff 78%,#111)", "#111")  # computed as color(srgb .79 .79 .79)
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+        out = self.check("oklch(50% 0 0)", "#444")
+        self.assertEqual(out.returncode, 1, out.stdout + out.stderr)
+
     def test_text_in_the_gap_of_a_click_through_bar_is_still_measured(self):
         out = self.check("#bbb", "#fff", self.BAR)
         self.assertEqual(out.returncode, 1, out.stdout + out.stderr)

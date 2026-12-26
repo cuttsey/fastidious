@@ -84,7 +84,7 @@ The installer copies the Fastidious skills into `~/.claude/skills`, then install
 
 ## The standard
 
-Every page that sells or shows something is held to nine points without anyone asking: an idea that changes the layout, the product large and in the hand, sharp pictures made for the page, one set of colours, lettering that belongs, a choice that changes the world, sections that differ, a real task at the end, and the same care on phones and without scripts. [The standard](plugins/fastidious/skills/fastidious/references/the-standard.md) travels inside the plugin with pictures of the four pages that set it and [how each was made](plugins/fastidious/skills/fastidious/references/showpieces.md).
+Every page that sells or shows something is held to nine points without anyone asking: an idea that changes the layout, the product large and in the hand, sharp pictures made for the page, one set of colours, lettering that belongs, a choice that changes the world, sections that differ, a real task at the end, and the same care on phones and without scripts. [The standard](plugins/fastidious/skills/fastidious/references/the-standard.md) travels inside the plugin with pictures of the five pages that set it and [how each was made](plugins/fastidious/skills/fastidious/references/showpieces.md).
 
 `gates.py` measures what can be measured of it, and a clean but dull page fails. Two things decide how close a build gets: the model you run it on, and whether it can make pictures. Connect an image tool, or set `OPENROUTER_API_KEY` in your environment; Fastidious asks for a spending limit first, and its picture maker refuses to go past it. The gates need Node, Playwright with Chromium, and `pngjs`; cutting pictures out needs Python with numpy, scipy and Pillow.
 
@@ -157,13 +157,13 @@ Alongside the work, a full run leaves the reasoning in the project:
 
 This repository is a Claude Code plugin marketplace with two plugins.
 
-**`plugins/fastidious`**: 37 skills.
+**`plugins/fastidious`**: 38 skills.
 
 | Group | Skills |
 | --- | --- |
 | Spine | `fastidious`, `studio-conductor`, `build-sequencer`, `option-ledger`, `model-switcher` |
 | Purpose | `frame-shifter`, `positioning-strategist`, `analogy-scout`, `narrative-architect` |
-| Identity | `sign-system-architect`, `identity-director`, `brand-system-architect`, `world-bible`, `copy-director`, `type-director`, `font-registry`, `colour-director`, `brand-book`, `iconography`, `taste-library`, `reference-curator` |
+| Identity | `sign-system-architect`, `identity-director`, `brand-system-architect`, `world-bible`, `cast-director`, `copy-director`, `type-director`, `font-registry`, `colour-director`, `brand-book`, `iconography`, `taste-library`, `reference-curator` |
 | Craft | `detail-craft`, `interaction-minimum-designer`, `interface-director`, `component-librarian`, `parts-librarian`, `motion-choreographer`, `render-engineer`, `asset-director`, `blender-build` |
 | Checks | `default-detector`, `mobile-auditor`, `scroll-verifier`, `accessibility-performance-auditor`, `recipe-compiler` |
 | Presentation | `supermock`, `showreel-director` |
@@ -223,6 +223,7 @@ Every example is invented. None is a real business, and nothing in them is for s
 | [Kestle Tern](examples/kestle-tern) | A website for an invented sports car. It drives while you hold the throttle, its bodywork lifts away as you scroll, eight parts open up when you point at them, and one photograph gives five paint colours. Its pictures and films are AI-generated |
 | [How to be Jjan](examples/jjan-brand-book) | The brand book for that soda, unpacked like a debut album. Fourteen tracks of rules you can try: stick the logo, turn the members round, make a poster and see it on a street screen, then pack a real zip of files. Its pictures are AI-generated |
 | [Purl](examples/purl) | A website for an invented Cornish knitwear maker, itself one piece of knitting. Type a word and it is knitted into a jumper you can stretch, turn and unravel; choosing a yarn knits the page again. Its pictures and film are AI-generated |
+| [Ibid.](examples/ibid) | A website for an invented superintelligence company that shows its sources. Each full stop is a round picture of the work behind the sentence, and you can fall through fourteen of them, from a painted cave to a black hole. Four works of art turn into a possible future as you scroll. Light and dark. The works are real; the futures are AI-generated |
 | [Jjan](examples/jjan) | A website for an invented Korean fruit soda sold as a pop group. A live 3D can spins, opens and loses its condensation where you stroke it; two cans clink; five members dance to a song you mix. Its pictures are AI-generated |
 | [Somewhere, a light](plugins/fastidious/parts/scene-stage/example.html) | One generated photograph turned into a world: a cliff cut into parallax layers, a glass lens in 3D that bends and reflects it, and a wave film that follows the scroll. To see it, run the server below with `--directory plugins/fastidious/parts/scene-stage` and open `/example.html` |
 

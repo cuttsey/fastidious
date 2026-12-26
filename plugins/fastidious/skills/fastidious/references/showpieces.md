@@ -8,11 +8,12 @@ Read one of these when you know what kind of thing you are building. They are he
 | Something with a surface: cloth, wood, food, paper | Purl | The visitor's own words made in the real material | a photograph measured stitch by stitch, drawn in WebGL |
 | Something large, or a place: a car, boat, hotel, view | Kestle Tern | Photographs that become a world, and film tied to the scroll | `render-engineer` scripts, `parts/scene-stage` |
 | A brand, a set of rules, a report, an archive | How to be Jjan | Each rule is a tool that obeys itself | `brand-book`, canvas tools that save real files |
-| Something you cannot photograph: advice, software, care | Any | The subject's own object doing the page's job | drawing in code first, pictures for warmth |
+| Knowledge, software or AI: something with no object of its own | Ibid. | One small sign made of real works, used for everything | open museum scans, a circle drawn in WebGL, film cut for scrubbing |
+| Anything else you cannot photograph: advice, care | Any | The subject's own object doing the page's job | drawing in code first, pictures for warmth |
 
 ## The order of work
 
-All four were built in this order. Changing it is the commonest way to end up with an ordinary page.
+All five were built in this order. Changing it is the commonest way to end up with an ordinary page.
 
 1. **The idea**, as one sentence about what the subject becomes.
 2. **The palette**, five to seven hex colours, each with a name and a job.
@@ -60,3 +61,13 @@ All four were built in this order. Changing it is the commonest way to end up wi
 - **Pictures.** Two sheets of six objects on blue, five turnarounds of the characters, six scenes in the street. The street screen was generated blank, so the visitor's own poster can be pinned into it in perspective.
 - **Showpiece.** Many small tools: drag the logo and it says when it is too close, type and the lettering sets itself, make a poster and save it, pack a zip of the files you need.
 - **Lesson.** The rule and the demonstration are the same object. Nothing is explained that could be tried.
+
+## Ibid.: an AI company that shows its sources
+
+![Ibid.](showpieces/ibid.jpg)
+
+- **Idea.** *Ibid.* means "from the same source", so each full stop is a small round picture of the human work the sentence came from. The same circle is the logo, the pointer, the switches and the way from one work to the next.
+- **Pictures.** Real works from open museum, NASA and Wikimedia Commons scans, cropped and never redrawn. Only four last frames and four films were generated, and they say "Imagined, not yet built". Every work's licence is on file.
+- **Showpiece.** A fall through fourteen works, each found inside a full stop in the one before: a pearl, Van Gogh's moon, the hole in Voyager's record. Four works also turn into a possible future as film tied to the scroll.
+- **Sections.** A full stop large enough to look into, an answer that strikes out what it is less sure of, the films, the fall, open questions, one dot for each pound of the price, a form that hands back a reading list. Light and dark.
+- **Lesson.** The interface stays quiet so the works carry the page. Test film where it will be shown: a host that cannot send a film in pieces leaves it on its first frame, so phones get sheets of frames and wider screens fetch the film whole.

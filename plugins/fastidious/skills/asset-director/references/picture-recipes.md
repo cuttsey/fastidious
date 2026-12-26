@@ -1,6 +1,6 @@
 # Picture recipes
 
-The prompts behind the four showpieces, with what each one is for. Change the subject, keep the structure. They were written for Nano Banana 3 at 2K and 4K; the same words work in other strong models that take a reference picture.
+The prompts behind the first four showpieces, with what each one is for. Change the subject, keep the structure. They were written for Nano Banana 3 at 2K and 4K; the same words work in other strong models that take a reference picture.
 
 ## Before the first picture
 
