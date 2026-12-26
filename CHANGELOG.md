@@ -10,7 +10,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 - Three pinned skills join the crew: Antialgorithm, Visualize and see-through.
 - The standard is now carried by the plugin and measured. `fastidious/references/showpieces.md` has pictures of the five pages that set it and how each was made; `standard-check.js`, a new gate in `gates.py`, measures the first screen, its answer to a hand, picture sharpness, colour, lettering, the reach of a choice, repeated sections, the task, and what is left without JavaScript or WebGL. `--plain` leaves it out for working tools and documents.
 - `asset-director/references/picture-recipes.md`: the prompts behind the showpieces.
-- `asset-director/scripts/pictures.py`: makes a shot list's pictures through OpenRouter, stops before the agreed limit, never pays twice and keeps every cost. `cutout.py` cuts sheets, poses, turnarounds and labels, and finds backdrop colour left on an edge.
+- `asset-director/scripts/pictures.py`: makes a shot list's pictures through OpenRouter, stops before the agreed limit, never pays twice and keeps every cost. `cutout.py` cuts sheets, poses, turnarounds and labels, and finds backdrop colour left on an edge. A shot or a whole plan can set quality, background and file format.
 - `parts/printed-can`: a 3D can to turn, wipe and open, with any label. `parts/sound-kit`: seven materials' sounds made in code.
 - `scripts/check_install.sh`, and a CI job that runs it: installs into an empty folder and uses the copy as a new person would.
 - `legibility-check.js --keep` saves pictures of any screen that fails, and CI keeps them.
@@ -30,6 +30,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 - `fastidious/scripts/catalogue.py` and its page: one sentence finds three mixes of 62 styles, 45 Coolors palettes and 54 open type pairings. The page picks one of 23 photographs to suit the sentence and draws each mix on it, full screen; each style remakes the photograph (ink, thread, stained glass, cut paper, chrome). The palette can lead or the picture can, including a picture of your own.
 - `examples/jjan-brand-book`: a brand book that behaves like an album. Its logo tester, lettering maker, member turntables, poster maker and zip packer all use the rules they explain. `make/logo.py` traces a drawn mark into clean outlines.
 - `examples/ibid`: a website for an AI company that shows its sources, with a fall through fourteen works of art, science and history, each inside a full stop in the one before; four works that turn into films of a possible future; and light and dark modes.
+- `examples/lump`: a clay toy shop with a live 3D lump to pull, colour and give a face, a slab of clay that prints your label, a parallax walk, and two films that follow the scroll.
 - `examples/purl`: a knitwear website drawn stitch by stitch from photographed wool, with a jumper that takes the visitor's word, a film that follows a thread and an order form with a drawing chart. `make/knit.py` finds every stitch in a photograph of knitting.
 - `examples/jjan`: a soda website with a live 3D can, a cast of five characters, a song the visitor mixes and a six-pack to build.
 - `examples/kestle-tern`: a sports car website with film, a photographic view of its parts, a colour chooser and a booking form.

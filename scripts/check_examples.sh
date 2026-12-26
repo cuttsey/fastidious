@@ -16,7 +16,7 @@ STANDARD=plugins/fastidious/skills/fastidious/scripts/standard-check.js # the pa
 PORT=${PORT:-8765}
 JOBS=${JOBS:-2}
 names=("$@")
-[ ${#names[@]} -gt 0 ] || names=(kiln-and-co hollow-lane tidewater mallow-fenn tide-boat kestle-tern jjan jjan-brand-book purl ibid)
+[ ${#names[@]} -gt 0 ] || names=(kiln-and-co hollow-lane tidewater mallow-fenn tide-boat kestle-tern jjan jjan-brand-book purl ibid lump)
 
 python3 -m http.server "$PORT" --bind 127.0.0.1 --directory examples >/dev/null 2>&1 &
 server=$!
@@ -90,6 +90,14 @@ for name in "${names[@]}"; do
       check ibid/site/index.html --full --widths 390,1440 --heights 900 --setup "$dark;$(pick sky) ;; $(pick body) ;; $(pick land)"
       TOOL=$INTERFACE check ibid/site/index.html
       TOOL=$STANDARD check ibid/site/index.html ;;
+    lump)
+      check lump/site/index.html --full --widths 390,820
+      check lump/site/index.html --full --widths 1110,1440
+      clay() { echo "document.querySelectorAll('.r-clay input')[$1].click()"; }
+      check lump/site/index.html --full --widths 390,1440 --heights 900 --setup "$(clay 1) ;; $(clay 2)"
+      check lump/site/index.html --full --widths 390,1440 --heights 900 --setup "$(clay 3) ;; $(clay 4)"
+      TOOL=$INTERFACE check lump/site/index.html
+      TOOL=$STANDARD check lump/site/index.html ;;
     *) echo "Unknown example: $name"; exit 2 ;;
   esac
   finish

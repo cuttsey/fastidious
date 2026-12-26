@@ -1,0 +1,352 @@
+{
+ "pictures": {
+  "model": "openai/gpt-image-2.6-sunburst",
+  "made": [
+   {
+    "name": "cherries",
+    "cost": 0.066478,
+    "refs": [
+     "g/cast_.png"
+    ],
+    "prompt": "Exactly the pair of coral cherries joined by a green stalk and leaf, bottom middle, from image 1, alone and much larger: same shape, face, colours, crossed arms and light. The whole character in frame with a small margin all round, feet included. Transparent background, no floor, no shadow."
+   },
+   {
+    "name": "cherries2",
+    "cost": 0.062462,
+    "refs": [
+     "g/cherries/cherries.png"
+    ],
+    "prompt": "Edit image 1: exactly the same clay creature. Keep the size, position in the frame, outline, colours and light identical. The change: the sulk has gone. Eyes now wide open, round and white with big ink pupils looking straight at us, no heavy eyelids, both cherries laughing, turned towards each other and holding hands. Transparent background, no floor, no shadow."
+   },
+   {
+    "name": "dumpling",
+    "cost": 0.066483,
+    "refs": [
+     "g/cast_.png"
+    ],
+    "prompt": "Exactly the round flamingo-pink creature with the curl and big cheeks, top right, from image 1, alone and much larger: same shape, face, colours, crossed arms and light. The whole character in frame with a small margin all round, feet included. Transparent background, no floor, no shadow."
+   },
+   {
+    "name": "dumpling2",
+    "cost": 0.062467,
+    "refs": [
+     "g/dumpling/dumpling.png"
+    ],
+    "prompt": "Edit image 1: exactly the same clay creature. Keep the size, position in the frame, outline, colours and light identical. The change: the sulk has gone. Eyes now wide open, round and white with big ink pupils looking straight at us, no heavy eyelids, a tiny delighted open mouth, hands clapped to its cheeks. Transparent background, no floor, no shadow."
+   },
+   {
+    "name": "group",
+    "cost": 0.056756,
+    "refs": [
+     "g/cast_.png",
+     "g/valley/valley.png"
+    ],
+    "prompt": "The valley of image 2, seen from a little further back, with the six clay creatures of image 1 standing in one loose row across the clearing, evenly spaced from left to right: yellow snail, coral loaf, tall milk-white one, pink dumpling, two cherries, big green hill. All keep their exact designs and all are sulking with crossed arms, looking sideways at each other. Bright day. The upper half is open sky with two clouds. Everyone's feet and heads inside the frame."
+   },
+   {
+    "name": "h-custard",
+    "cost": 0.023589,
+    "refs": [
+     "g/hillsfar/hillsfar.png"
+    ],
+    "prompt": "Edit image 1. Keep every shape, the outline and the transparent area identical. Change only the colours: every hill warm sun yellow to soft butter, trees and bushes hot coral. Transparent background."
+   },
+   {
+    "name": "h-milk",
+    "cost": 0.023589,
+    "refs": [
+     "g/hillsfar/hillsfar.png"
+    ],
+    "prompt": "Edit image 1. Keep every shape, the outline and the transparent area identical. Change only the colours: every hill milk white with faint blush shadows, trees and bushes hot coral. Transparent background."
+   },
+   {
+    "name": "h-moss",
+    "cost": 0.023599,
+    "refs": [
+     "g/hillsfar/hillsfar.png"
+    ],
+    "prompt": "Edit image 1. Keep every shape, the outline and the transparent area identical. Change only the colours: every hill fresh leaf green to pistachio, trees and bushes flamingo pink. Transparent background."
+   },
+   {
+    "name": "h-puddle",
+    "cost": 0.023589,
+    "refs": [
+     "g/hillsfar/hillsfar.png"
+    ],
+    "prompt": "Edit image 1. Keep every shape, the outline and the transparent area identical. Change only the colours: every hill clear sky blue to powder blue, trees and bushes hot coral. Transparent background."
+   },
+   {
+    "name": "hill",
+    "cost": 0.066473,
+    "refs": [
+     "g/cast_.png"
+    ],
+    "prompt": "Exactly the leaf-green hill creature with the flower on its head, bottom right, from image 1, alone and much larger: same shape, face, colours, crossed arms and light. The whole character in frame with a small margin all round, feet included. Transparent background, no floor, no shadow."
+   },
+   {
+    "name": "hill2",
+    "cost": 0.062502,
+    "refs": [
+     "g/hill/hill.png"
+    ],
+    "prompt": "Edit image 1: exactly the same clay creature. Keep the size, position in the frame, outline, colours and light identical. The change: the sulk has gone. Eyes now wide open, round and white with big ink pupils looking straight at us, no heavy eyelids, a broad shy smile, both arms hugging itself, the flower on its head wide open and leaning. Transparent background, no floor, no shadow."
+   },
+   {
+    "name": "hillsfar",
+    "cost": 0.028093,
+    "refs": [
+     "g/valley/valley.png"
+    ],
+    "prompt": "One very long continuous strip of smooth rounded flamingo-pink hills in the material of image 1, with a few small coral bubble trees and round bushes on the ridges, running right across from edge to edge. The hills fill the lower two thirds of the picture down to the bottom edge; everything above the ridge line is transparent. Left and right edges end at the same height. No sky, no clouds, no faces. Transparent background, no floor, no shadow."
+   },
+   {
+    "name": "letters",
+    "cost": 0.041453,
+    "refs": [
+     "g/cast_.png"
+    ],
+    "prompt": "Four separate capital letters in one row, reading L U M P, each a hugely fat, inflated, soft velvet clay letter in the material of image 1, squat and rounded like balloons, tiny counters, slightly uneven and leaning on different angles. L is hot coral, U is sun yellow, M is flamingo pink, P is leaf green. Clear gaps between them, nothing touching. No faces, no legs, no other text. Transparent background, no floor, no shadow."
+   },
+   {
+    "name": "loaf",
+    "cost": 0.066448,
+    "refs": [
+     "g/cast_.png"
+    ],
+    "prompt": "Exactly the wide coral-red loaf creature, top left, from image 1, alone and much larger: same shape, face, colours, crossed arms and light. The whole character in frame with a small margin all round, feet included. Transparent background, no floor, no shadow."
+   },
+   {
+    "name": "loaf2",
+    "cost": 0.062482,
+    "refs": [
+     "g/loaf/loaf.png"
+    ],
+    "prompt": "Edit image 1: exactly the same clay creature. Keep the size, position in the frame, outline, colours and light identical. The change: the sulk has gone. Eyes now wide open, round and white with big ink pupils looking straight at us, no heavy eyelids, a huge open laughing mouth, both stubby arms thrown up in the air. Transparent background, no floor, no shadow."
+   },
+   {
+    "name": "loaf2",
+    "cost": 0.062537,
+    "refs": [
+     "g/loaf/loaf.png"
+    ],
+    "prompt": "Edit image 1: exactly the same clay creature, same size, outline, colours and light. The sulk has gone. It has exactly ONE mouth, a huge open laughing mouth in the middle; remove the old small frown completely, there is nothing between the eyes and the big mouth. Eyes wide open, round and white with big ink pupils looking at us. Both stubby arms thrown up in the air. Transparent background, no floor, no shadow."
+   },
+   {
+    "name": "night",
+    "cost": 0.044508,
+    "refs": [
+     "g/group/group.png"
+    ],
+    "prompt": "Edit image 1. Same camera, same framing, everyone and everything in exactly the same place. It is now night: a deep plum-indigo sky #2b1a52 with a few soft round milk-white stars and one fat blush crescent moon, the land in deep raspberry and violet, the little house windows glowing sun yellow and lighting the ground, the pond dark with the moon in it. All six creatures are now fast asleep standing up: eyes closed as simple curved ink lines, small peaceful smiles, slightly slumped and leaning on each other's shoulders. Still luminous and glowing, not dull."
+   },
+   {
+    "name": "p-coral",
+    "cost": 0.044438,
+    "refs": [
+     "g/valley/valley.png"
+    ],
+    "prompt": "Repaint the toy valley of image 1 as a TALL upright picture for a phone. Same world, same materials, colours and light. Bright open sky-blue sky with three plump clouds fills the upper half. In the middle distance the pink mountain with its milk-white dripping top on the left, the tiny pink house by the round pond on the right, coral bubble trees at both sides. The lower third is a wide empty smooth pink clearing, with round bushes only in the two bottom corners. No characters, no faces."
+   },
+   {
+    "name": "p-custard",
+    "cost": 0.044248,
+    "refs": [
+     "g/p-coral/p-coral.png"
+    ],
+    "prompt": "Edit image 1. Keep the camera, framing and every shape in exactly the same place. Change only the colours of the land and the light: every hill, bush and the ground warm sun yellow to soft butter, mountain golden with milk-white top, bubble trees hot coral, sky bright sky blue fading to butter. The house stays pink."
+   },
+   {
+    "name": "p-milk",
+    "cost": 0.044293,
+    "refs": [
+     "g/p-coral/p-coral.png"
+    ],
+    "prompt": "Edit image 1. Keep the camera, framing and every shape in exactly the same place. Change only the colours of the land and the light: every hill, bush and the ground milk white like fresh snow with faint blush shadows, mountain blush with milk-white top, bubble trees hot coral, lollipop trees leaf green, sky bright sky blue fading to blush. The house stays pink."
+   },
+   {
+    "name": "p-moss",
+    "cost": 0.044288,
+    "refs": [
+     "g/p-coral/p-coral.png"
+    ],
+    "prompt": "Edit image 1. Keep the camera, framing and every shape in exactly the same place. Change only the colours of the land and the light: every hill, bush and the ground fresh leaf green to pistachio, mountain green with milk-white top, bubble trees flamingo pink, lollipop trees sun yellow, sky bright sky blue fading to mint. The house stays pink."
+   },
+   {
+    "name": "p-puddle",
+    "cost": 0.044333,
+    "refs": [
+     "g/p-coral/p-coral.png"
+    ],
+    "prompt": "Edit image 1. Keep the camera, framing and every shape in exactly the same place. Change only the colours of the land and the light: every hill, bush and the ground clear sky blue to powder blue, mountain blue with milk-white top, bubble trees hot coral, lollipop trees sun yellow, the pond flamingo pink, the sky flamingo pink fading to blush, clouds milk white. The house stays pink."
+   },
+   {
+    "name": "peg",
+    "cost": 0.054963,
+    "refs": [
+     "g/cast_.png"
+    ],
+    "prompt": "Exactly the tall milk-white creature with the pink bobble and one tooth, top middle, from image 1, alone and much larger: same shape, face, colours, crossed arms and light. The whole character in frame with a small margin all round, feet included. Transparent background, no floor, no shadow."
+   },
+   {
+    "name": "peg2",
+    "cost": 0.055073,
+    "refs": [
+     "g/peg/peg.png"
+    ],
+    "prompt": "Edit image 1: exactly the same clay creature. Keep the size, position in the frame, outline, colours and light identical. The change: the sulk has gone. Eyes now wide open, round and white with big ink pupils looking straight at us, no heavy eyelids, a wide proud grin showing the one square tooth, arms flung straight out to the sides. Transparent background, no floor, no shadow."
+   },
+   {
+    "name": "room",
+    "cost": 0.053303,
+    "refs": [
+     "g/tuba/tuba.png"
+    ],
+    "prompt": "A sunny kitchen table in a real-feeling toy-world home in the soft clay material of image 1, seen from slightly above. On the pink table: an open sun-yellow tub with a coral lid beside it, small rolled balls and sausages of coral, yellow, green and pink clay, a half-made small sky-blue creature with only one eye on, a sun-yellow rolling pin. Behind, a round window with bright sky-blue sky and a coral hill outside, a blush wall. No people, no hands, no text. The left third is calm and plain."
+   },
+   {
+    "name": "scenery",
+    "cost": 0.053488,
+    "refs": [
+     "g/valley/valley.png"
+    ],
+    "prompt": "SIX separate pieces of scenery for a toy world in the material of image 1, strict grid, 3 columns by 2 rows, wide empty gaps, nothing touching, each whole. Top row: 1. a fat coral bubble tree on a blush trunk. 2. a leaf-green lollipop tree on a milk-white trunk. 3. a giant flamingo-pink daisy with a sun-yellow middle on a green stem with two leaves. Bottom row: 4. a coral toadstool with blush spots and a fat milk-white stem. 5. a plump pink-white cloud. 6. a round flamingo-pink bush made of three balls. No faces. Transparent background, no floor, no shadow."
+   },
+   {
+    "name": "snail",
+    "cost": 0.066468,
+    "refs": [
+     "g/cast_.png"
+    ],
+    "prompt": "Exactly the yellow snail with the coral and blush spiral shell, bottom left, from image 1, alone and much larger: same shape, face, colours, crossed arms and light. The whole character in frame with a small margin all round, feet included. Transparent background, no floor, no shadow."
+   },
+   {
+    "name": "snail2",
+    "cost": 0.062482,
+    "refs": [
+     "g/snail/snail.png"
+    ],
+    "prompt": "Edit image 1: exactly the same clay creature. Keep the size, position in the frame, outline, colours and light identical. The change: the sulk has gone. Eyes now wide open, round and white with big ink pupils looking straight at us, no heavy eyelids, a big open smile, eye stalks stretched up tall and crossed in delight. Transparent background, no floor, no shadow."
+   },
+   {
+    "name": "tools",
+    "cost": 0.055413,
+    "refs": [
+     "g/cast_.png"
+    ],
+    "prompt": "SIX separate modelling tools in the soft velvet clay material and glowing light of image 1, seen from directly above, strict grid, 3 columns by 2 rows, wide empty gaps, nothing touching, each whole. Top row: 1. a fat short rolling pin, sun yellow with coral ends. 2. a round stamp with a five-petal flower face, flamingo pink. 3. a pair of googly eyes, milk white with ink pupils. Bottom row: 4. a leaf-green comb with five fat teeth. 5. a coral star-shaped cutter, a hollow ring. 6. a sky-blue poking stick with a round ball at each end. No faces. Transparent background, no floor, no shadow."
+   },
+   {
+    "name": "tub-coral",
+    "cost": 0.064578,
+    "refs": [
+     "g/tuba/tuba.png"
+    ],
+    "prompt": "The same tub as in image 1 alone, seen straight on from the front at eye level: short, round, squat, milk-white velvet clay body, completely blank, with a thick rounded hot coral #ff4a3d lid. Large in the frame, whole, centred. Transparent background, no floor, no shadow."
+   },
+   {
+    "name": "tub-custard",
+    "cost": 0.062302,
+    "refs": [
+     "g/tub-coral/tub-coral.png"
+    ],
+    "prompt": "Edit image 1. Keep everything identical: size, position, shape, milk-white body and light. Change only the lid colour to sun yellow #ffc620, still glowing velvet clay. Transparent background, no floor, no shadow."
+   },
+   {
+    "name": "tub-milk",
+    "cost": 0.062312,
+    "refs": [
+     "g/tub-coral/tub-coral.png"
+    ],
+    "prompt": "Edit image 1. Keep everything identical: size, position, shape, milk-white body and light. Change only the lid colour to milk white #fff6f2, still glowing velvet clay. Transparent background, no floor, no shadow."
+   },
+   {
+    "name": "tub-moss",
+    "cost": 0.062307,
+    "refs": [
+     "g/tub-coral/tub-coral.png"
+    ],
+    "prompt": "Edit image 1. Keep everything identical: size, position, shape, milk-white body and light. Change only the lid colour to leaf green #35a852, still glowing velvet clay. Transparent background, no floor, no shadow."
+   },
+   {
+    "name": "tub-puddle",
+    "cost": 0.062312,
+    "refs": [
+     "g/tub-coral/tub-coral.png"
+    ],
+    "prompt": "Edit image 1. Keep everything identical: size, position, shape, milk-white body and light. Change only the lid colour to sky blue #6cc4ff, still glowing velvet clay. Transparent background, no floor, no shadow."
+   },
+   {
+    "name": "tuba",
+    "cost": 0.044383,
+    "refs": [
+     "g/valley/valley.png"
+    ],
+    "prompt": "On the smooth pink ground of a toy world, in the centre, one short round squat tub, sun yellow with a thick rounded hot coral lid, made of the same soft velvet clay as image 1, completely blank, no label, closed. Behind it plain bright sky-blue sky fading to pale mint, two soft coral hills low on the horizon. The tub is large, one third of the picture height, a little below the middle, with calm empty space around it."
+   },
+   {
+    "name": "tubb",
+    "cost": 0.05259,
+    "refs": [
+     "g/tuba/tuba.png",
+     "g/loaf/loaf.png"
+    ],
+    "prompt": "Edit image 1. Same camera, same place, same light, same yellow tub in the same position. The coral lid is now off, lying flat on the ground to the left of the tub. The wide coral-red loaf creature of image 2, with its exact face and sulk, has climbed half out of the tub: its body bulges over the rim, one arm hooked over the edge, looking sideways, unimpressed."
+   },
+   {
+    "name": "v-custard",
+    "cost": 0.044318,
+    "refs": [
+     "g/valley/valley.png"
+    ],
+    "prompt": "Edit image 1. Keep the camera, framing and every shape in exactly the same place. Change only the colours of the land and the light: every hill, bush and the ground is warm sun yellow #ffc620 to soft butter, the mountain is golden with a milk-white top, bubble trees stay hot coral, house pink, pond sky blue, sky bright sky blue fading to pale butter at the horizon."
+   },
+   {
+    "name": "v-milk",
+    "cost": 0.044323,
+    "refs": [
+     "g/valley/valley.png"
+    ],
+    "prompt": "Edit image 1. Keep the camera, framing and every shape in exactly the same place. Change only the colours of the land and the light: every hill, bush and the ground is milk white like soft fresh snow with faint blush shadows, the mountain blush with a milk-white top, bubble trees hot coral, lollipop trees leaf green, house pink, pond sky blue, sky bright sky blue fading to blush."
+   },
+   {
+    "name": "v-moss",
+    "cost": 0.044338,
+    "refs": [
+     "g/valley/valley.png"
+    ],
+    "prompt": "Edit image 1. Keep the camera, framing and every shape in exactly the same place. Change only the colours of the land and the light: every hill, bush and the ground is fresh leaf green to soft pistachio, the mountain is green with a milk-white top, the bubble trees are flamingo pink, lollipop trees sun yellow, house pink, pond sky blue, sky bright sky blue fading to pale mint."
+   },
+   {
+    "name": "v-puddle",
+    "cost": 0.044358,
+    "refs": [
+     "g/valley/valley.png"
+    ],
+    "prompt": "Edit image 1. Keep the camera, framing and every shape in exactly the same place. Change only the colours of the land and the light: every hill, bush and the ground is clear sky blue to powder blue, the mountain is blue with a milk-white top, bubble trees hot coral, lollipop trees sun yellow, house pink, the pond flamingo pink, the sky a flat warm flamingo pink fading to blush, clouds milk white."
+   },
+   {
+    "name": "valley",
+    "cost": 0.044618,
+    "refs": [
+     "raw-gp/t-gp.png"
+    ],
+    "prompt": "A wide valley in a toy world, seen from a low, inviting eye level. Smooth coral and flamingo-pink rolling hills, one tall round pink mountain with a milk-white dripping top at the far left, fat bubble-shaped coral trees with blush trunks at both sides, two leaf-green lollipop trees, one tiny round pink house with a coral door far away on the right, plump pink-white clouds in a clear bright sky-blue sky that fades to pale mint at the horizon, a still round sky-blue pond at mid right. The lower middle of the picture is a wide, empty, smooth pink clearing, where something large can stand. The upper half is open sky. No characters, no faces."
+   }
+  ]
+ },
+ "films": {
+  "model": "minimax/hailuo-3",
+  "made": [
+   {
+    "name": "tub",
+    "cost": 0.91,
+    "prompt": "Fixed camera, soft clay toy animation, stop-motion charm but perfectly smooth. The closed yellow tub sits still. It trembles. The coral lid bulges upward and wobbles, pops off and rolls gently down to lie flat on the ground on the left. A smooth coral clay blob slowly swells up out of the tub like rising dough, bulging over the rim. Two eyes open on it with heavy flat lids, it crosses its arms, hooks one arm over the rim and glances sideways, unimpressed. Ends exactly on the last frame. One continuous shot, no cuts, no text."
+   },
+   {
+    "name": "bed",
+    "cost": 0.91,
+    "prompt": "Fixed camera, soft clay toy animation. Six sulking clay creatures stand in a row in daylight. The sky slowly darkens from blue through pink and violet to deep indigo night, soft stars come out, a crescent moon rises into place, the little house windows light up yellow. One by one the creatures yawn, their arms loosen, their eyes droop and close, and they shuffle sideways and slump gently against each other, falling asleep with small smiles, breathing slowly. Ends exactly on the last frame. One continuous shot, no cuts, no text."
+   }
+  ]
+ }
+}
