@@ -32,7 +32,7 @@ void main(){
   if (glass.z > 0.) { float gl = length(px - glass.xy); a = mix(a, vec3(1.), .85 * (1. - smoothstep(.8, 2.4, abs(gl - glass.z)))); }
   o = vec4(a * cover, cover);
 }`;
-export const ready = src => new Promise((ok, no) => { const i = new Image(); i.decoding = 'async'; i.onload = () => i.decode().then(() => ok(i), () => ok(i)); i.onerror = no; i.src = src; });
+export const ready = src => new Promise((ok, no) => { const i = new Image(); i.decoding = 'async'; if (location.protocol !== 'file:') i.crossOrigin = 'anonymous'; i.onload = () => i.decode().then(() => ok(i), () => ok(i)); i.onerror = no; i.src = src; });
 
 export class Lens {
   constructor(canvas) {
@@ -50,7 +50,7 @@ export class Lens {
   upload(img) { const gl = this.gl, t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); gl.generateMipmap(gl.TEXTURE_2D); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return t; }
   // The small file first, so a circle is never empty, then the large one and the close detail.
   load(key, work, small) {
-    const T = this.tex[key] ??= { work }; const put = (slot, src) => T[slot + '?'] ??= ready(src).then(i => { if (T.gone) return; T[slot] && this.gl.deleteTexture(T[slot]); T[slot] = this.upload(i); T.at = performance.now(); this.onload?.(key); });
+    const T = this.tex[key] ??= { work }; const put = (slot, src) => T[slot + '?'] ??= ready(src).then(i => { if (T.gone) return; T[slot] && this.gl.deleteTexture(T[slot]); T[slot] = this.upload(i); T.at = performance.now(); this.onload?.(key); }).catch(() => { if (slot === 'low' && !T.gone) this.onfail?.(); });   // if the first picture cannot be used, the page shows the works as pictures
     const first = put('low', `media/${key}-s.webp`); if (small) return first;
     return first.then(() => Promise.all([put('high', `media/${key}.webp`), put('fine', `media/${key}-d.webp`)]));
   }

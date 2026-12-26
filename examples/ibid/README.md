@@ -21,6 +21,8 @@ A website for an invented superintelligence company that shows its sources. The 
 
 **Fallbacks.** With reduced motion the works stand in order as pictures with captions, and the films move only when you move them. Without WebGL the first full stop is a round picture. Without JavaScript every work, question and source is still in the page.
 
+**Phones.** An upright phone gets each film as 32 frames on four picture sheets (1 to 4 MB) with the view following the subject, so it does not matter how the phone or the host treats video. Wider screens fetch the film whole, because some hosts cannot send a film in pieces and it would stay on its first frame.
+
 **Limits.** At the end of each fall the scan is enlarged past its own detail for a moment. The films are heavy: each is 5 to 8 MB, and only the chosen one is fetched, as you come near it. Frame rate has not been measured on a real graphics card or phone.
 
 **Reason on file.** The off-white behind Ada Lovelace's sentence (`#ece9e0`) is the paper of her own printed table above it.

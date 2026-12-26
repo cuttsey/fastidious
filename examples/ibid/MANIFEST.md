@@ -39,6 +39,6 @@ The stills are the last frame of each film.
 
 ## Making the files again
 
-`python3 make/prepare.py <raw folder> site/media` cuts the scans and writes `site/shapes.js`. `sh make/films.sh <raw films> site/media` prepares the films for scrubbing. `node make/static.js <address> site/index.html` writes the lists into the page.
+`python3 make/prepare.py <raw folder> site/media` cuts the scans and writes `site/shapes.js`. `sh make/films.sh <raw films> site/media` prepares the films for scrubbing. `python3 make/sheets.py <raw films> site/media` cuts the frames for phones. `node make/static.js <address> site/index.html` writes the lists into the page.
 
 Fonts are Jost and Libertinus Serif, both under the SIL Open Font Licence; the licences are in `site/fonts`.

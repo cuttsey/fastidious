@@ -60,7 +60,7 @@ function answer(fresh) {
 $$('input[name=sure]').forEach(i => i.addEventListener('change', () => { sure = +i.value; answer(false); }));
 
 /* ---------- the four futures ---------- */
-const reel = $('.reel'), film = $('[data-film]'), after = $('[data-after]'), years = $('[data-years]'); let want = 0, shown = 0, filmReady = false, near2 = false;
+const reel = $('.reel'), film = $('[data-film]'), after = $('[data-after]'), years = $('[data-years]'); let want = still.matches ? 1 : 0, shown = 0, filmReady = false, near2 = false;
 const run = make('div', { className: 'run' }); reel.before(run); run.append(reel);
 const alts = { sea: after.alt, body: 'A person with a shaved head looks up at the bone-white prosthetic arm they are raising, in the pose of the engraving', land: 'A real field of wheat and cypresses in Van Gogh’s colours, with strips of olives and flowers and a small farm machine', sky: 'A night sky with stars where al-Sufi put his red dots, a faint horse between them, and observatory domes on the hill below' };
 function futures() {
@@ -68,10 +68,26 @@ function futures() {
   $('[data-uses] dl').replaceChildren(...F.uses.map(([a, b]) => make('div', {}, make('dt', { textContent: a }), make('dd', { textContent: b }))));
   filmReady = false; reel.classList.remove('playing'); if (near2) loadFilm();
 }
-function loadFilm() { film.src = `media/${field}.mp4`; film.preload = 'auto'; film.load(); film.play?.().then(() => film.pause()).catch(() => {}); }
+// A narrow phone gets sheets of frames. A wider screen gets the film, fetched whole, since some hosts cannot send a film in pieces and it would stay on its first frame.
+const narrow = matchMedia('(max-width: 700px) and (orientation: portrait)'), frames = $('[data-frames]'), brush = frames.getContext('2d'); let sheets = [], blob = '', asked = '';
+function loadFilm() {
+  const f = asked = field; sheets = []; reel.classList.remove('sheets', 'playing');
+  if (narrow.matches) { for (const i of [0, 3, 1, 2]) { const s = new Image(); s.onload = () => { if (asked !== f) return; sheets[i] = s; reel.classList.add('sheets'); drawFrame(); }; s.src = `media/${f}-${i}.webp`; } return; }
+  const start = src => { if (asked !== f || narrow.matches) return; film.src = src; film.preload = 'auto'; film.load(); film.play?.().then(() => film.pause()).catch(() => {}); };
+  fetch(`media/${f}.mp4`).then(r => r.ok ? r.blob() : Promise.reject()).then(b => { if (asked !== f) return; URL.revokeObjectURL(blob); start(blob = URL.createObjectURL(b.type ? b : new Blob([b], { type: 'video/mp4' }))); }).catch(() => start(`media/${f}.mp4`));
+}
+function drawFrame() {
+  const w = frames.clientWidth, h = frames.clientHeight, d = Math.min(devicePixelRatio || 1, 2), at = clamp(want) * 31, a = Math.floor(at), W = Math.round(w * d), H = Math.round(h * d); if (!w) return;
+  if (frames.width !== W || frames.height !== H) { frames.width = W; frames.height = H; }
+  const put = (i, alpha) => { const s = sheets[i >> 3]; if (!s) return false; const n = i & 7, k = Math.max(W / 800, H / 1040), slip = (mix(...PAN[field], ease(at / 31)) - mix(...PAN[field], ease(i / 31))) / 100 * (1848 - 880), cw = W / k, ch = H / k; brush.globalAlpha = alpha; brush.drawImage(s, (n & 3) * 880 + clamp((880 - cw) / 2 + slip, 0, 880 - cw), (n >> 2) * 1040 + (1040 - ch) / 2, cw, ch, 0, 0, W, H); return true; };
+  if (!put(a, 1)) { const near = sheets.map((s, i) => s && i).filter(i => i != null).sort((x, y) => Math.abs(x * 8 + 4 - a) - Math.abs(y * 8 + 4 - a))[0]; if (near != null) put(near * 8 + (near * 8 > a ? 0 : 7), 1); }
+  else if (at > a) put(a + 1, at - a);
+}
+narrow.addEventListener('change', () => near2 && loadFilm());
+addEventListener('pointerdown', () => { if (filmReady && film.paused) film.play().then(() => { film.pause(); seek(); }).catch(() => {}); }, { once: true });   // some phones paint nothing until a touch
 film.addEventListener('loadeddata', () => { filmReady = true; film.pause(); shown = -1; seek(); reel.classList.add('playing'); wake(); });
-const PAN = { sea: [28, 78], body: [4, 66], land: [30, 74], sky: [62, 40] }, pan = () => reel.style.setProperty('--side', mix(...PAN[field], ease(clamp(want))) + '%');   // on a phone the film is wider than the screen, so the view crosses it
-const seek = () => { pan(); if (!filmReady || film.seeking) return; const t = clamp(want) * (film.duration - .06); if (Math.abs(t - film.currentTime) > .02) film.currentTime = t; };
+const PAN = { sea: [8, 64], body: [0, 56], land: [30, 70], sky: [5, 36] }, pan = () => reel.style.setProperty('--side', mix(...PAN[field], ease(clamp(want))) + '%');   // on a phone the film is wider than the screen, so the view crosses it
+const seek = () => { pan(); if (narrow.matches) drawFrame(); if (!filmReady || film.seeking) return; const t = clamp(want) * (film.duration - .06); if (Math.abs(t - film.currentTime) > .02) film.currentTime = t; };
 film.addEventListener('seeked', seek);
 new IntersectionObserver(([e]) => { if (e.isIntersecting && !near2) { near2 = true; loadFilm(); } }, { rootMargin: '120% 0px' }).observe(reel);
 years.addEventListener('input', () => { want = years.value / 1000; say(); if (motion) { const r = run.getBoundingClientRect(), room = r.height - innerHeight; if (room > 50) scrollTo({ top: scrollY + r.top + room * clamp(want * .84 + .06), behavior: 'instant' }); } seek(); });
@@ -86,7 +102,7 @@ $$('input[name=field]').forEach(i => { i.addEventListener('change', () => setFie
 /* ---------- first screen: one full stop, large enough to look into ---------- */
 const FRAMES = { wave: [.36, .42], vesalius: [.44, .23], wheat: [.7, .42], pegasus: [.46, .3] }, HERO = { wave: .92, vesalius: .86, wheat: .8, pegasus: .84 };   // centre, and how much of the work the circle holds
 const heroEl = $('.hero'), heroCanvas = $('#stop'); let lens, mouse = null, glassAt = 0, glassTo = 0, gx = 0, gy = 0;
-try { lens = new Lens(heroCanvas); lens.onload = () => wake(); lens.load('wave', WORKS.wave).then(() => { root.classList.add('live'); wake(); }); } catch { root.classList.add('no-lens'); }
+try { lens = new Lens(heroCanvas); lens.onfail = () => { lens = null; root.classList.remove('live'); root.classList.add('no-lens'); }; lens.onload = () => wake(); lens.load('wave', WORKS.wave).then(() => { if (lens) root.classList.add('live'); wake(); }); } catch { root.classList.add('no-lens'); }
 heroCanvas.addEventListener('webglcontextlost', () => { root.classList.remove('live', 'falling'); root.classList.add('no-lens'); lens = null; });
 const hole = () => { const cs = getComputedStyle($('.stage')), t = $('.hero .still'), w = t.offsetWidth; return { x: t.offsetLeft + w / 2, y: t.offsetTop + w / 2, r: w / 2 }; };
 let home = hole();
@@ -113,12 +129,12 @@ const list = $('[data-works]'), rail = $('[data-rail]'), well = $('.well'), you 
 FALL.forEach((k, i) => { const s = SOURCES[k], w = WORKS[k]; const im = make('img', { src: `media/${k}-s.webp`, alt: s.alt, loading: 'lazy', width: w.w, height: w.h });
   list.append(make('li', { id: 'work-' + k }, make('figure', {}, im, make('figcaption', {}, make('b', { textContent: `${s.title}` }), make('i', { textContent: `${s.by}, ${s.date}` }), s.say))));
   const b = make('button', { type: 'button', textContent: s.year }); b.style.setProperty('--at', dotOf(k)); b.setAttribute('aria-label', `${s.title}, ${s.date}`); b.addEventListener('click', () => scrollTo({ top: well.offsetTop + (i + .001) / FALL.length * (well.offsetHeight - innerHeight) })); rail.append(b); });
-if (lens && motion) { try { fall = new Lens($('#well')); fall.onload = () => wake(); root.classList.add('falling'); $('#well').addEventListener('webglcontextlost', () => { fall = null; root.classList.remove('falling'); }); } catch { fall = null; } }
+if (lens && motion) { try { fall = new Lens($('#well')); fall.onfail = () => { fall = null; root.classList.remove('falling'); }; fall.onload = () => wake(); root.classList.add('falling'); $('#well').addEventListener('webglcontextlost', () => { fall = null; root.classList.remove('falling'); }); } catch { fall = null; } }
 const GAP = 13;                                  // each work is this many times smaller than the one it sits in
 function drawFall() {
   const box = well.getBoundingClientRect(), room = box.height - innerHeight, raw = clamp(-box.top / room) * FALL.length; if (box.top > innerHeight * 1.5 || box.bottom < -innerHeight) return;
   const i = Math.min(FALL.length - 1, Math.floor(raw)), t = raw - i, z = t < .2 ? 0 : (t - .2) / .8, e = z * z * (1.6 - .6 * z), W = fall.w, H = fall.h, tall = W < 760;
-  for (const j of [i, i + 1, i + 2]) if (FALL[j]) fall.load(FALL[j], WORKS[FALL[j]], j === i + 2); FALL.forEach((k, j) => { if (Math.abs(j - i) > 3) fall.drop(k); });
+  for (const j of [i, i + 1, i + 2]) if (FALL[j]) fall.load(FALL[j], WORKS[FALL[j]], j === i + 2); FALL.forEach((k, j) => { if (j < i - 1 || j > i + 2) fall.drop(k); });
   fall.clear(); const key = FALL[i], w = WORKS[key], cover = Math.min(1 / W, w.h / w.w / H), big = Math.pow(GAP, e), k = cover / big, R = Math.hypot(W, H) * .56;
   // aim: the middle of the work at rest, sliding to the full stop within it as the fall begins; the point moves to the middle of the screen
   const hx = clamp(w.f[0], .5 * cover * W, 1 - .5 * cover * W), hy = clamp(w.f[1], .5 * cover * H * w.w / w.h, 1 - .5 * cover * H * w.w / w.h);
@@ -197,7 +213,7 @@ function frame(now) {
 }
 function wake() { raf ||= requestAnimationFrame(frame); }
 addEventListener('scroll', wake, { passive: true }); document.addEventListener('visibilitychange', wake);
-new ResizeObserver(() => { lens?.fit(); fall?.fit(); home = hole(); wake(); }).observe(stage);
+new ResizeObserver(() => { if (narrow.matches) drawFrame(); lens?.fit(); fall?.fit(); home = hole(); wake(); }).observe(stage);
 still.addEventListener('change', () => location.reload());
-setLight(root.dataset.theme); answer(false); plan(true); heroStill('wave'); say(); wake();
+years.value = want * 1000; setLight(root.dataset.theme); answer(false); plan(true); heroStill('wave'); say(); wake();
 root.dataset.ready = 'true';
