@@ -5,6 +5,7 @@ One line per part; variants listed under their concept. Read the part's `PART.md
 | Part | Job | Intents | Rung | Role | Cost | Licence |
 |---|---|---|---|---|---|---|
 | [`scene-stage`](scene-stage/PART.md) | Combines parallax worlds, scrubbed film, 3D objects and shaders on one canvas, with shader changes between scenes | depth, manipulate, reveal, hold | 3–4 | signature | high | MIT (Fastidious) |
+| [`printed-can`](printed-can/PART.md) | Puts a drinks can in the visitor's hand to turn, wipe and open; a new label washes over it | manipulate, hold | 4 | signature | high | MIT (Fastidious) |
 | [`travelling-object`](travelling-object/PART.md) | Carries one object through the page as the visitor scrolls | manipulate, hold | 2 | signature | low | MIT (Codrops) |
 | [`inline-image-expand`](inline-image-expand/PART.md) | Opens a window of imagery inside a headline, pushing the last words aside | reveal, manipulate | 2 | supporting | low | MIT (Codrops) |
 | **[`text-emphasis`](text-emphasis/CONCEPT.md)** (concept) | Makes the words that matter land as they are read | | | | | |
@@ -22,6 +23,7 @@ One line per part; variants listed under their concept. Read the part's `PART.md
 | [`hero-slideshow`](hero-slideshow/PART.md) | Full-bleed objects one at a time; four transitions with distinct characters | hold, manipulate | 2 | signature | low | MIT (Codrops) |
 | [`process-curve`](process-curve/PART.md) | A real process curve draws on scroll with a big live readout | manipulate, reveal | 2 | signature | low | MIT (Fastidious) |
 | [`grain-light`](grain-light/PART.md) | Film grain and a drifting soft light: depth without 3D | depth, rest | 1 | supporting | very low | MIT (Fastidious) |
+| [`sound-kit`](sound-kit/PART.md) | Gives everything the sound of what it is made of, silent until asked | manipulate | 1 | supporting | very low | MIT (Fastidious) |
 | [`live-status`](live-status/PART.md) | One honest line about now: open, closing soon, closed until… | rest | 1 | supporting | very low | MIT (Fastidious) |
 
 | **[`view-change`](view-change/CONCEPT.md)** (concept) | Turns a change of view into a moment and hides the swap | | | | | |

@@ -2,10 +2,16 @@
 
 All notable changes to this repository. Versions follow [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## Fastidious 1.9.0: 2026-12-26
 
 ### Added
 
+- The standard is now carried by the plugin and measured. `fastidious/references/showpieces.md` has pictures of the four pages that set it and how each was made; `standard-check.js`, a new gate in `gates.py`, measures the first screen, its answer to a hand, picture sharpness, colour, lettering, the reach of a choice, repeated sections, the task, and what is left without JavaScript or WebGL. `--plain` leaves it out for working tools and documents.
+- `asset-director/references/picture-recipes.md`: the prompts behind the showpieces.
+- `asset-director/scripts/pictures.py`: makes a shot list's pictures through OpenRouter, stops before the agreed limit, never pays twice and keeps every cost. `cutout.py` cuts sheets, poses, turnarounds and labels, and finds backdrop colour left on an edge.
+- `parts/printed-can`: a 3D can to turn, wipe and open, with any label. `parts/sound-kit`: seven materials' sounds made in code.
+- `scripts/check_install.sh`, and a CI job that runs it: installs into an empty folder and uses the copy as a new person would.
+- `legibility-check.js --keep` saves pictures of any screen that fails, and CI keeps them.
 - `assets/fastidious-intro.mp4`: an 87-second silent tour with captions, and its poster frame. It covers what Fastidious is, the problem it solves, why it starts from great taste, what it works with, examples of output, the prompt builder, sources, where to get it and how to start.
 - `examples/kiln-and-co`: an invented pottery school, as a one-page site and a fifteen-section brand book (version 2.0). Its people and pictures are AI-generated through the Higgsfield connector, and the example says so.
 - `interface-director`: a skill for screens people do something with. It settles the task, the worst-case data and every state, chooses between a form, a table and a chart, and carries the brand into the working parts. Its `interface-check.js` uses the rendered page with a keyboard, an empty form, a hurried click and a 320-pixel window, and checks fields, tables, tap targets and chart colours.
@@ -20,6 +26,8 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 - `render-engineer/scripts/make_scrub.sh`: encodes film that follows the scroll without stutter, with a sharp upright crop for phones.
 - `colour-director/scripts/picture.py`: the page and its pictures share one set of colours. It reads a palette from a picture, regrades a picture or film into a palette, and checks that the two agree.
 - `fastidious/scripts/catalogue.py` and its page: one sentence finds three mixes of 62 styles, 45 Coolors palettes and 54 open type pairings. The page picks one of 23 photographs to suit the sentence and draws each mix on it, full screen; each style remakes the photograph (ink, thread, stained glass, cut paper, chrome). The palette can lead or the picture can, including a picture of your own.
+- `examples/jjan-brand-book`: a brand book that behaves like an album. Its logo tester, lettering maker, member turntables, poster maker and zip packer all use the rules they explain. `make/logo.py` traces a drawn mark into clean outlines.
+- `examples/purl`: a knitwear website drawn stitch by stitch from photographed wool, with a jumper that takes the visitor's word, a film that follows a thread and an order form with a drawing chart. `make/knit.py` finds every stitch in a photograph of knitting.
 - `examples/jjan`: a soda website with a live 3D can, a cast of five characters, a song the visitor mixes and a six-pack to build.
 - `examples/kestle-tern`: a sports car website with film, a photographic view of its parts, a colour chooser and a booking form.
 - `render-engineer/scripts/loop_film.py`, `part_masks.py` and `repaint.py`: endless tracking shots, parts of a photograph people can point at, and new paint under the same light.
@@ -35,6 +43,10 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ### Changed
 
+- `fastidious` now answers any request for a website, page or screen, whether or not it is named. `build-sequencer` no longer claims to be the way in.
+- No skill pins a model. The pins sent showpiece work to cheaper models without anyone deciding to, and `model-switcher` now keeps everything people will see on the model the person chose.
+- The build card makes the pictures before the page. The quick route narrows the number of sections, never the finish.
+- `examples/purl`: the sheep and the headland film's still are sharper.
 - `render-engineer` starts from the richest scene the subject deserves. It no longer begins by asking whether it is needed.
 - `detail-craft`: its recipes and immersive tier are now separate reference files, which nearly halves what a build reads.
 - `interface-check.js` checks its widths side by side and takes about half the time.
@@ -42,6 +54,10 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ### Fixed
 
+- `examples/purl` was missing its two films, because the ignore rules skipped them.
+- `install.sh` left out the parts library that `direct.py`, `render-engineer` and others need. It now installs it beside the skills.
+- `supermock` could not start unless another skill sat beside it, nor inside a container. It now carries its own browser helper.
+- Five skills, `render-engineer` among them, had descriptions that strict YAML readers reject, which can hide a skill completely. `validate.py` now checks this, model pins, and that every path a skill names is in an installed copy.
 - `interface-check.js` now fails a control whose spoken name leaves out the words it shows (WCAG 2.5.3). The benchmark's first practice run found nine such controls that it had missed.
 - The number of reference sources was given as 85, 97 and 110 in different places. It is 116, and `validate.py` now checks it.
 - `examples/kiln-and-co`: text over pictures now meets WCAG 2.2 AA contrast. The hero's shade belongs to the copy and follows it at every size, the header is solid behind its own links as the page scrolls, photo captions sit on a deeper shade, and the throwing steps keep their words off the wheel. The preview and brand book hero shots are retaken.

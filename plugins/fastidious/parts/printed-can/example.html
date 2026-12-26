@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>printed-can, restyled for an invented cold brew</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/oranienbaum@5.3.0/400.css">
+<style>
+*{box-sizing:border-box;margin:0}body{min-height:100svh;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;background:#1f6f63;color:#fbeed3;font:400 18px/1.5 Oranienbaum,serif;transition:background .8s}
+.words{padding:6vw 0 6vw 7vw;z-index:1}h1{font-size:clamp(3.4rem,8.6vw,9rem);line-height:.86;font-weight:400;letter-spacing:-.02em}p{max-width:24em;margin:1.4em 0;font-size:1.3rem}
+.can{height:100svh;display:grid;place-items:center;border-radius:40px}.can:focus-visible{outline:4px solid #fbeed3;outline-offset:-14px}.can img{height:80%}
+fieldset{border:0;padding:0;display:flex;gap:12px}label{cursor:pointer}input{position:absolute;opacity:0}label span{display:block;padding:12px 22px;border:2px solid #fbeed3;font-size:1.15rem}input:checked+span{background:#fbeed3;color:#26130c}input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:760px){body{grid-template-columns:1fr;align-content:start}.can{height:62svh}.words{padding:26px 22px 40px;order:2}p{margin:.8em 0}}
+</style>
+<div class="words"><h1>Still<br>Water<br>Coffee</h1><p>Steeped for nineteen hours. Turn the can, rub off the cold, press to open it. Invented for this example.</p>
+<fieldset><legend hidden>Choose a brew</legend><label><input type="radio" name="b" value="0" checked><span>River</span></label><label><input type="radio" name="b" value="1"><span>Ember</span></label></fieldset></div>
+<div class="can" id="can" aria-label="Open the can"><img id="still" src="media/still.webp" alt="A can of cold brew coffee, beaded with cold"></div>
+<script type="module">
+import { mountPrintedCan } from './dist/printed-can.js';
+await document.fonts.load('400 40px Oranienbaum');
+/* a label drawn in code; a real page wraps a printed picture (asset-director/scripts/cutout.py wrap) */
+function label(ground, ink, sun, name) { const W = 2304, H = 1536, k = Object.assign(document.createElement('canvas'), { width: W, height: H }), c = k.getContext('2d'); c.fillStyle = ground; c.fillRect(0, 0, W, H);
+  for (let i = 0; i < 26; i++) { c.beginPath(); for (let x = 0; x <= W; x += 16) c.lineTo(x, 900 + i * 27 + Math.sin(x / W * Math.PI * 6 + i * .5) * (34 - i)); c.lineWidth = 9; c.strokeStyle = i % 5 ? ink : sun; c.stroke(); }
+  c.fillStyle = sun; c.beginPath(); c.arc(W / 2, 600, 250, 0, 7); c.fill(); c.fillStyle = ink; c.textAlign = 'center'; c.font = '260px Oranienbaum'; c.fillText('Still', W / 2, 560); c.fillText('Water', W / 2, 770); c.font = '78px Oranienbaum'; c.fillText(name, W / 2, 300); return k.toDataURL('image/png'); }
+const brews = [['#1f6f63', label('#f3dfb8', '#1c3a34', '#ff8f5a', 'river brew')], ['#c4502b', label('#ffd9a0', '#5a1420', '#f7f0df', 'ember brew')]];
+const can = await mountPrintedCan(document.querySelector('#can'), { label: brews[0][1], dew: 'media/dew.webp', set: { ground: '#cfe3d6', sky: '#e8f3ee', floor: '#7fb0a2', line: '#0f2f29', left: '#9fd2c4', right: '#ffb487' } });
+document.querySelectorAll('input').forEach(i => i.addEventListener('change', () => { const [g, l] = brews[i.value]; document.body.style.background = g; can?.wear(l); }));
+window.__can = can;
+</script></html>

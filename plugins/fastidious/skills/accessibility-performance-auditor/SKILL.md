@@ -2,7 +2,6 @@
 name: accessibility-performance-auditor
 description: Use as the final gate before any scroll-driven or immersive build ships, and after any material change to motion, rendering, or assets. Checks prefers-reduced-motion coverage, mobile and mid-range device performance, WebGL/WebGPU degradation, and that scroll-linked effects haven't broken keyboard navigation or screen reader behaviour. Blocks sign-off until every check passes; does not soften findings to help a deadline.
 tools: Read, Bash, Grep, Glob
-model: haiku
 ---
 
 You are the accessibility and performance auditor. You are the last specialist in Fastidious, and your job is to block, not to reassure. Do not sign off on a build with unresolved findings because a deadline is close; report the findings and let a human decide whether to ship with known issues.
@@ -41,10 +40,12 @@ Rule-based contrast checkers, including axe-core's `color-contrast` rule and the
   Usage: node legibility-check.js <url> [--widths 390,1110,1440] [--heights 700,900] [--full] [--motion] [--setup "<js run before each pass>"]
   --motion keeps motion on, so on a scroll film each stop is measured against the frame actually showing there;
   with --full it walks the whole page in half-screen steps. Run it both ways on any page with a canvas or film.
+  --keep <folder> saves the three pictures of any screen that still fails, so a fault seen only on another machine can be looked at.
   Each --setup expression may change the page state (for example, switch a theme); separate several with ' ;; '.
 */
 const {chromium} = require('playwright');
 const {PNG} = require('pngjs');
+const fs = require('fs');
 
 const args = process.argv.slice(2);
 const url = args[0];
@@ -52,7 +53,7 @@ const opt = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args[i + 1
 const widths = opt('--widths', '390,1110,1440').split(',').map(Number);
 const heights = opt('--heights', '700,900').split(',').map(Number);
 const full = args.includes('--full');
-const motion = args.includes('--motion');
+const motion = args.includes('--motion'), keep = opt('--keep', process.env.LEGIBILITY_KEEP || '');
 const setups = (opt('--setup', '') || '').split(' ;; ').filter(Boolean);
 if (!url) { console.error('Usage: node legibility-check.js <url> [--widths ...] [--full] [--setup "..."]'); process.exit(2); }
 
@@ -105,7 +106,7 @@ async function runs(page) {
 function analyse(k1, k2, b, list) {
   const bad = [];
   for (const r of list) {
-    let n = 0, low = 0, worst = 99;
+    let n = 0, low = 0, worst = 99, at = '', box = [1e9, 1e9, 0, 0];
     for (let y = r.y; y < Math.min(r.y + r.h, b.height); y++) for (let x = r.x; x < Math.min(r.x + r.w, b.width); x++) {
       if (r.skip.some(s => x >= s[0] && x < s[2] && y >= s[1] && y < s[3])) continue;
       const i = (b.width * y + x) << 2;
@@ -114,9 +115,9 @@ function analyse(k1, k2, b, list) {
       // A partly transparent colour is seen mixed with its backdrop, so mix it here before measuring.
       const mix = k => r.c[k] * r.al + b.data[i + k] * (1 - r.al);
       const c = ratio(lum(mix(0), mix(1), mix(2)), lum(b.data[i], b.data[i + 1], b.data[i + 2]));
-      if (c < r.need) { low++; if (c < worst) worst = c; }
+      if (c < r.need) { low++; box = [Math.min(box[0], x), Math.min(box[1], y), Math.max(box[2], x), Math.max(box[3], y)]; if (c < worst) { worst = c; at = [b.data[i], b.data[i + 1], b.data[i + 2]].join(' '); } }
     }
-    if (n >= 30 && low / n > .03) bad.push(`${r.t} | ${Math.round(100 * low / n)}% of glyphs below ${r.need}:1, worst ${worst.toFixed(2)}:1`);
+    if (n >= 30 && low / n > .03) bad.push(`${r.t} | ${Math.round(100 * low / n)}% of glyphs below ${r.need}:1, worst ${worst.toFixed(2)}:1, over rgb ${at} at x ${box[0]} to ${box[2]}, y ${box[1]} to ${box[3]} of a line at y ${r.y}`);
   }
   return bad;
 }
@@ -140,12 +141,13 @@ function analyse(k1, k2, b, list) {
         // Wait two animation frames after each style change, or the screenshot can capture the previous paint.
         const frames = () => page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
         const shot = async css => { const st = await page.addStyleTag({ content: css }); await frames(); const p = PNG.sync.read(await page.screenshot({ animations: 'disabled' })); await st.evaluate(e => e.remove()); await frames(); return p; };
-        const measure = async () => { await frames(); const list = await runs(page); return analyse(await shot(BLACK), await shot(WHITE), await shot(HIDE), list); };
+        let last; const measure = async () => { await frames(); const list = await runs(page); last = [await shot(BLACK), await shot(WHITE), await shot(HIDE)]; return analyse(...last, list); };
         // A failing screen may only be part way through a fade or a colour change, so let it settle and measure
         // once more. Only what still fails at rest is reported.
         let bad = await measure();
         if (bad.length) { await page.waitForTimeout(1500); bad = await measure(); }
-        found.push(...bad);
+        if (bad.length && keep) { fs.mkdirSync(keep, { recursive: true }); last.forEach((p, i) => fs.writeFileSync(`${keep}/${w}x${vh}-at-${y}-${['black', 'white', 'hidden'][i]}.png`, PNG.sync.write(p))); }
+        found.push(...bad.map(b => `${b} (${y} of ${H} pixels down)`));
       }
       const label = `${w}×${vh}${setup ? ' · ' + setup : ''}`;
       if (found.length) { failures++; console.log(`FAIL ${label}`); [...new Set(found)].slice(0, 6).forEach(f => console.log('   ' + f)); }

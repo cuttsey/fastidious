@@ -9,7 +9,7 @@
 // --scroll records frames while scrolling (scroll-linked animation plays, as a visitor would see it).
 // --still saves one fold screenshot; --full saves a full-page image (for a long scroll inside a device).
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { Browser, sleep } from '../../design-taste-frontend/scripts/lib/cdp.mjs';
+import { Browser, sleep } from './lib/cdp.mjs';
 const a = process.argv.slice(2), url = a[0];
 const opt = (k, d) => { const i = a.indexOf('--' + k); return i < 0 ? d : (a[i + 1] && !a[i + 1].startsWith('--') ? a[i + 1] : true); };
 const DEV = { phone: [390, 844, 3, true], tablet: [834, 1194, 2, true], laptop: [1440, 900, 2, false], desktop: [1920, 1080, 1, false] };

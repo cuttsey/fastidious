@@ -1,6 +1,6 @@
 ---
 name: type-director
-description: Chooses and sets the typography of a site, film or brand: finds typefaces whose history matches the work's meaning, checks them live against Google Fonts, renders specimens of three pairings with the project's real copy, and writes the type system (faces, scale, measure, leading, tracking, figures, loading). Use whenever a project needs typefaces chosen or its typography judged, before brand-system-architect locks the type tokens.
+description: Chooses and sets the typography of a site, film or brand. Finds typefaces whose history matches the work's meaning, checks them live against Google Fonts, renders specimens of three pairings with the project's real copy, and writes the type system (faces, scale, measure, leading, tracking, figures, loading). Use whenever a project needs typefaces chosen or its typography judged, before brand-system-architect locks the type tokens.
 ---
 
 # Type director
