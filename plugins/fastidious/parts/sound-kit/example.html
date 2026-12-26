@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>sound-kit, restyled for an invented repair shop</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/norwester@5.3.0/400.css">
+<style>
+*{box-sizing:border-box;margin:0}body{min-height:100svh;background:#f2b632;color:#1b1d3a;font:400 20px/1.4 Norwester,sans-serif;padding:5vw}
+h1{font-size:clamp(3rem,9vw,8.4rem);line-height:.9;font-weight:400;max-width:9em}p{max-width:30em;margin:1em 0 2em}
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border-top:14px solid #1b1d3a}
+.shelf button,#sound{all:unset;cursor:pointer;box-sizing:border-box;text-align:center}.shelf button{height:210px;display:grid;align-content:start;justify-items:center;gap:16px;transform-origin:50% 0}
+.shelf svg{width:110px;height:140px;fill:#1b1d3a}.shelf button:hover svg{fill:#d7432f}.shelf button.hit{animation:hit .7s cubic-bezier(.2,1.4,.4,1)}@keyframes hit{20%{transform:rotate(7deg)}55%{transform:rotate(-4deg)}}
+#sound{border:4px solid #1b1d3a;padding:10px 20px}#sound[aria-pressed=true]{background:#1b1d3a;color:#f2b632}button:focus-visible{outline:4px solid #d7432f;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.shelf button.hit{animation:none}}
+</style>
+<h1>Tap it and tell us what is wrong</h1><p>A repair shop listens first. Sound is off until you ask for it. Invented for this example.</p>
+<button id="sound" type="button">Sound: <b>off</b></button>
+<div class="shelf" style="margin-top:3vw"></div>
+<script type="module">
+import { soundKit } from './src/sound-kit.js';
+const b = document.querySelector('#sound'), kit = soundKit({ button: b, changed: v => { b.querySelector('b').textContent = v ? 'on' : 'off'; } });
+const shapes = { glass: 'M30 0h50v40l15 25v75H15V65l15-25z', metal: 'M15 0h80v24H67v116H43V24H15z', bell: 'M50 0h10v12c26 6 30 30 32 76l14 24H4l14-24c2-46 6-70 32-76zM43 120h24v20H43z', wood: 'M42 0h26v52h36v88H6V52h36z', stone: 'M26 14 70 0l36 44-10 78-54 18L4 92z', drop: 'M55 0c30 48 44 66 44 92a44 44 0 0 1-88 0C11 66 25 48 55 0z', card: 'M10 0h90v140H10z' };
+for (const [name, d] of Object.entries(shapes)) { const e = document.createElement('button'); e.type = 'button'; e.innerHTML = `<svg viewBox="0 0 110 140" aria-hidden="true"><path d="${d}"/></svg><span>${name}</span>`; e.onclick = () => { if (!kit.on) kit.set(true); kit.strike(name); e.classList.remove('hit'); void e.offsetWidth; e.classList.add('hit'); }; document.querySelector('.shelf').append(e); }
+window.__kit = kit;
+</script></html>

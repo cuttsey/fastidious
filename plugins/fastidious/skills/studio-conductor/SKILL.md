@@ -17,7 +17,9 @@ The process follows the Design Council's double diamond, alternating divergence 
 - Resuming a project: read `STUDIO-STATE.md` first and continue from there.
 - Steering: when the person asks "what next?", when the work feels off, or when evidence contradicts an earlier decision.
 
-For a single, self-contained task (one critique, one copy review), call the specialist skill directly; the conductor is not needed.
+For a single, self-contained task (one critique, one copy review), call the specialist skill directly; the conductor is not needed. For one page or one screen, use `fastidious/references/build-card.md`, which holds this process in brief.
+
+Open each skill when its phase begins, one file at a time. Once the first build stands, run `fastidious/references/enhance-loop.md` until its stop test passes. Reading them all first fills the session with instructions that every later turn pays for, and crowds out the work.
 
 ## Working rules
 
@@ -96,6 +98,7 @@ When more than one skill could take a request, this table decides who leads.
 | Brand tokens (colour, type, spacing, motion vocabulary, voice) | brand-system-architect, translating `SIGN-SYSTEM.md` | | |
 | The problem and the frame | frame-shifter | | |
 | The person, pain and promise | positioning-strategist, inside `FRAME.md` | | |
+| Forms, tables, charts, dashboards and app screens: structure, states and behaviour | interface-director (`INTERFACE-SPEC.md`) | impeccable for art direction, copy-director for the words | the stock dashboard |
 | Interaction for conventional builds | interaction-minimum-designer | emil-design-eng | motion-choreographer |
 | Structure borrowed from elsewhere | analogy-scout (public brief only) | | |
 | Promotional film: direction, from brief to delivery | showreel-director | business-motion-film's brief and storyboard rules | |

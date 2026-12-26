@@ -29,8 +29,8 @@ Most AI design tools are strong at one thing, usually the build. Fastidious cove
 | Discipline | What it settles | Skills | Grounded in |
 | --- | --- | --- | --- |
 | **Purpose** | Why the work exists, who it is for, and the one idea it defends | `frame-shifter`, `positioning-strategist`, `analogy-scout`, `narrative-architect` | Problem framing (Rittel and Webber, 1973; Schön, 1983; Dorst, 2015) and analogical transfer (Gentner, 1983) |
-| **Identity** | What the work signifies, its mark and personality, its character or hero object, the world its pictures live in, the words it speaks, and the tokens that hold it | `sign-system-architect`, `identity-director`, `brand-system-architect`, `cast-director`, `world-bible`, `copy-director`, `type-director`, `font-registry`, `colour-director`, `brand-book`, `iconography`, `taste-library`, `reference-curator` | Semiotics (Barthes, 1977; Chandler, 2017; Kress and van Leeuwen, 2021), iconology (Panofsky, 1939), distinctive brand assets (Romaniuk, 2018) and rhetoric, with fourteen startup identities studied for fit, 235 production design systems and 97 ranked sources on file |
-| **Craft** | The dozens of small loops that move a product from good to great | `detail-craft`, `interaction-minimum-designer`, `component-librarian`, `parts-librarian`, `motion-choreographer`, `render-engineer`, `asset-director`, `blender-build`, then `default-detector`, `mobile-auditor`, `scroll-verifier` and `accessibility-performance-auditor` | Exemplar sites taken apart in a real browser, and [WCAG 2.2](https://www.w3.org/TR/WCAG22/) measured against rendered pixels |
+| **Identity** | What the work signifies, its mark and personality, the world its pictures live in, the words it speaks, and the tokens that hold it | `sign-system-architect`, `identity-director`, `brand-system-architect`, `world-bible`, `copy-director`, `type-director`, `font-registry`, `colour-director`, `brand-book`, `iconography`, `taste-library`, `reference-curator` | Semiotics (Barthes, 1977; Chandler, 2017; Kress and van Leeuwen, 2021), iconology (Panofsky, 1939), distinctive brand assets (Romaniuk, 2018) and rhetoric, with fourteen startup identities studied for fit, 235 production design systems and 116 ranked sources on file |
+| **Craft** | The dozens of small loops that move a product from good to great | `detail-craft`, `interaction-minimum-designer`, `interface-director`, `component-librarian`, `parts-librarian`, `motion-choreographer`, `render-engineer`, `asset-director`, `blender-build`, then `default-detector`, `mobile-auditor`, `scroll-verifier` and `accessibility-performance-auditor` | Exemplar sites taken apart in a real browser, and [WCAG 2.2](https://www.w3.org/TR/WCAG22/) measured against rendered pixels |
 | **Presentation** | Showing the work as it will live: in place, in motion, in public | `supermock`, `showreel-director`, and the separate `fastidious-motion` plugin | Frame-exact capture, an independent critic for every film, and a [WCAG 2.3.1](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html) flash screen |
 
 A spine of five skills runs through all four. `fastidious` holds the house rules, `studio-conductor` sequences the work through the [Design Council's double diamond](https://www.designcouncil.org.uk/our-resources/framework-for-innovation/) and logs every decision with its options and criteria (MacLean et al., 1991), `build-sequencer` runs the build stages, `option-ledger` gives every option and decision a permanent ID, and `model-switcher` keeps each step on the cheapest model that does it well.
@@ -82,6 +82,12 @@ cd fastidious
 
 The installer copies the Fastidious skills into `~/.claude/skills`, then installs the third-party crew at the exact commits in [`crew.lock.json`](plugins/fastidious/skills/fastidious/crew.lock.json). It never overwrites a skill you already have; `./install.sh --force` replaces them after moving yours to a backup. Add `--with-film` for the pinned promotional film stack. Restart Claude Code afterwards.
 
+## The standard
+
+Every page that sells or shows something is held to nine points without anyone asking: an idea that changes the layout, the product large and in the hand, sharp pictures made for the page, one set of colours, lettering that belongs, a choice that changes the world, sections that differ, a real task at the end, and the same care on phones and without scripts. [The standard](plugins/fastidious/skills/fastidious/references/the-standard.md) travels inside the plugin with pictures of the four pages that set it and [how each was made](plugins/fastidious/skills/fastidious/references/showpieces.md).
+
+`gates.py` measures what can be measured of it, and a clean but dull page fails. Two things decide how close a build gets: the model you run it on, and whether it can make pictures. Connect an image tool, or set `OPENROUTER_API_KEY` in your environment; Fastidious asks for a spending limit first, and its picture maker refuses to go past it. The gates need Node, Playwright with Chromium, and `pngjs`; cutting pictures out needs Python with numpy, scipy and Pillow.
+
 ## Use it
 
 Start in an empty folder:
@@ -92,11 +98,18 @@ Start in an empty folder:
 
 As a plugin, the same command is `/fastidious:fastidious`. It asks you to choose at each fork and writes its working files into the project as it goes. Run it again in the same folder to resume from `STUDIO-STATE.md`.
 
+For a checked first version in one sitting, ask for the quick route. It asks one set of questions, offers three directions, builds the one you choose and still runs the gates:
+
+```text
+/fastidious quick, a booking page for a small ferry that only runs when the tide allows
+```
+
 For one job, call a specialist directly:
 
 ```text
 /impeccable critique this page
 /detail-craft plan the signature moments for this site
+/interface-director design the booking form and the timetable
 /supermock put this site on a phone and a billboard
 /showreel-director a 30-second launch film for this product
 ```
@@ -117,7 +130,7 @@ That creates `~/.claude/fastidious/REFERENCES.md`, with a `references/` folder b
 /fastidious:taste-library add these to my library: https://example.com, https://example.org and the three screenshots attached. For each, note what to borrow and what to reject.
 ```
 
-Every reference gets a permanent number and two notes: what to borrow and what to reject. A link without both is not yet a reference. On each project, `taste-library` proposes the entries that fit the brief, copies the ones you choose into the project with their numbers unchanged, and `reference-curator` builds the reference board from them first, reaching into the 235 design systems and 97 ranked sources only to fill the gaps. At the end it offers to add the project's best finds back to your library, and only you decide what goes in. `library.py check` confirms every entry has its notes and every image is where its number says.
+Every reference gets a permanent number and two notes: what to borrow and what to reject. A link without both is not yet a reference. On each project, `taste-library` proposes the entries that fit the brief, copies the ones you choose into the project with their numbers unchanged, and `reference-curator` builds the reference board from them first, reaching into the 235 design systems and 116 ranked sources only to fill the gaps. At the end it offers to add the project's best finds back to your library, and only you decide what goes in. `library.py check` confirms every entry has its notes and every image is where its number says.
 
 Images you want used in the work itself, such as a logo, photography or product shots, belong in the project's assets, where `asset-director` handles them. The library is for learning from.
 
@@ -150,12 +163,12 @@ This repository is a Claude Code plugin marketplace with two plugins.
 | --- | --- |
 | Spine | `fastidious`, `studio-conductor`, `build-sequencer`, `option-ledger`, `model-switcher` |
 | Purpose | `frame-shifter`, `positioning-strategist`, `analogy-scout`, `narrative-architect` |
-| Identity | `sign-system-architect`, `identity-director`, `brand-system-architect`, `cast-director`, `world-bible`, `copy-director`, `type-director`, `font-registry`, `colour-director`, `brand-book`, `iconography`, `taste-library`, `reference-curator` |
-| Craft | `detail-craft`, `interaction-minimum-designer`, `component-librarian`, `parts-librarian`, `motion-choreographer`, `render-engineer`, `asset-director`, `blender-build` |
+| Identity | `sign-system-architect`, `identity-director`, `brand-system-architect`, `world-bible`, `copy-director`, `type-director`, `font-registry`, `colour-director`, `brand-book`, `iconography`, `taste-library`, `reference-curator` |
+| Craft | `detail-craft`, `interaction-minimum-designer`, `interface-director`, `component-librarian`, `parts-librarian`, `motion-choreographer`, `render-engineer`, `asset-director`, `blender-build` |
 | Checks | `default-detector`, `mobile-auditor`, `scroll-verifier`, `accessibility-performance-auditor`, `recipe-compiler` |
 | Presentation | `supermock`, `showreel-director` |
 
-**The parts library** ([`plugins/fastidious/parts`](plugins/fastidious/parts/INDEX.md)): 21 vetted interaction and experience parts in 25 modules (scroll effects, text effects, index-to-detail moves, view and page transitions), each normalised to tokens, measured, licence-checked and proven on a made-up brand, with two whole sites built from them as composition tests in [`examples`](examples). `parts-librarian` admits parts; `motion-choreographer` chooses them. The [font registry](plugins/fastidious/parts/fonts/README.md) catalogues the Awwwards free fonts collection; every build takes its type from it by reference, and never uses a basic or generic face.
+**The parts library** ([`plugins/fastidious/parts`](plugins/fastidious/parts/INDEX.md)): 24 vetted interaction and experience parts in 28 modules (`scene-stage` for parallax, scrubbed film, 3D and shaders in one scene; scroll effects, text effects, index-to-detail moves, view and page transitions), each normalised to tokens, measured, licence-checked and proven on a made-up brand, with two whole sites built from them as composition tests in [`examples`](examples). `parts-librarian` admits parts; `motion-choreographer` chooses them. The [font registry](plugins/fastidious/parts/fonts/README.md) catalogues the Awwwards free fonts collection; every build takes its type from it by reference, and never uses a basic or generic face.
 
 **`plugins/fastidious-motion`**: generated stills and film through image and video model APIs (gpt-image-2 for frames, Seedance 2.0 or Kling for motion), driven by the Fastidious artefacts. It adds `motion-director`, `shot-writer` and `frame-critic`, a standard-library command line and a `/film` command. API keys are read from the environment only. See its [README](plugins/fastidious-motion/README.md).
 
@@ -180,17 +193,20 @@ This repository is a Claude Code plugin marketplace with two plugins.
 | --- | --- | --- |
 | `crew_stack.py` | Installs and checks the crew at its pinned commits | git |
 | `promo_stack.py` | Installs, checks and smoke-tests the film stack | git, Node 22, ffmpeg |
+| `catalogue.py` | One sentence in, three looks out. Searches 62 styles, 45 Coolors palettes and 54 open type pairings, prints the CSS, and makes a full-screen, picture-led page with `--page` | Python 3 |
 | `legibility-check.js` | Renders each screen with text forced black, forced white and transparent, then measures WCAG contrast against the real backdrop. Exit code 1 on failure, so it can gate a hook or CI | `playwright`, `pngjs` |
 | `reel-capture.js` | Films a live page frame by frame by taking over its clock, so scroll reveals and animation are captured without dropped frames | `playwright`, `ffmpeg` |
 | `flash-check.py` | Screens a rendered video against WCAG 2.3.1. A screening check, not a certified test | `numpy`, `ffmpeg` |
 
 They live in [`plugins/fastidious/skills/fastidious/scripts`](plugins/fastidious/skills/fastidious/scripts).
 
-Three more travel with the skills that use them:
+Five more travel with the skills that use them:
 
 | Script | What it does | Needs |
 | --- | --- | --- |
+| `colour-director/scripts/picture.py` | Keeps page and picture in one set of colours: reads a palette from a picture, regrades a picture or film into a palette, and fails a page whose colours are nowhere in its picture | `ffmpeg` |
 | `copy-director/scripts/copy_lint.py` | Fails copy on em dashes, the "not X, it's Y" shape and a shared cliche list; warns on long sentences and Title Case | Python 3 |
+| `interface-director/scripts/interface-check.js` | Uses a page as a person would: tabs through it to see whether focus shows, sends empty forms, clicks submit straight after a mistake, narrows the window to 320 pixels, and checks fields, tables, tap targets and chart colours. Exit code 1 on a WCAG 2.2 A or AA fault | `playwright` |
 | `world-bible/scripts/series_check.py` | Measures a series of images and films against the world bible and each other, and draws a contact sheet | `ffmpeg` |
 | `render-engineer/scripts/make_sequence.py` and `assets/scroll-film.js` | Turn a film or rendered frames into WebP sequences, then play them on one WebGL canvas as the page scrolls, with an iris, grain dissolve, push, fade or cut between scenes. Native scrolling is never intercepted | `ffmpeg` with libwebp |
 
@@ -203,13 +219,23 @@ Every example is invented. None is a real business, and nothing in them is for s
 | [Kiln & Co.](examples/kiln-and-co) | One brief taken to a one-page site and a fifteen-section brand book for an invented pottery school. The second version put a teacher, Tamsin Hext, at the centre in place of a product showcase. Its people and pictures are AI-generated, through the Higgsfield connector |
 | [Hollow Lane](examples/hollow-lane) | An invented cider maker, built end to end to prove the copy director, the world bible and the scroll film together. Its imagery is a miniature orchard rendered in code with Blender, and its page plays the world as a film while keeping native scrolling, posters and copy in the HTML, and a still version for reduced motion |
 | [Tidewater](examples/parts-showcase-tidewater) and [Mallow Fenn](examples/parts-showcase-mallow-fenn) | Two whole sites built from the parts library as composition tests, each under its own sign system |
+| [The Oda boat](examples/tide-boat) | A working product screen: a form, a table and a chart for a ferry that crosses only when the tide allows, with the tide curve as the timetable |
+| [Kestle Tern](examples/kestle-tern) | A website for an invented sports car. It drives while you hold the throttle, its bodywork lifts away as you scroll, eight parts open up when you point at them, and one photograph gives five paint colours. Its pictures and films are AI-generated |
+| [How to be Jjan](examples/jjan-brand-book) | The brand book for that soda, unpacked like a debut album. Fourteen tracks of rules you can try: stick the logo, turn the members round, make a poster and see it on a street screen, then pack a real zip of files. Its pictures are AI-generated |
+| [Purl](examples/purl) | A website for an invented Cornish knitwear maker, itself one piece of knitting. Type a word and it is knitted into a jumper you can stretch, turn and unravel; choosing a yarn knits the page again. Its pictures and film are AI-generated |
+| [Jjan](examples/jjan) | A website for an invented Korean fruit soda sold as a pop group. A live 3D can spins, opens and loses its condensation where you stroke it; two cans clink; five members dance to a song you mix. Its pictures are AI-generated |
+| [Somewhere, a light](plugins/fastidious/parts/scene-stage/example.html) | One generated photograph turned into a world: a cliff cut into parallax layers, a glass lens in 3D that bends and reflects it, and a wave film that follows the scroll. To see it, run the server below with `--directory plugins/fastidious/parts/scene-stage` and open `/example.html` |
 
 <p>
   <a href="examples/kiln-and-co"><img src="examples/kiln-and-co/preview-site.jpg" alt="The Kiln and Co. site, with Tamsin Hext at the wheel." width="49%"></a>
   <a href="examples/kiln-and-co"><img src="examples/kiln-and-co/preview-brand-book.jpg" alt="The Kiln and Co. brand book 2.0." width="49%"></a>
 </p>
 
-The examples are plain HTML. Clone the repository and open an `index.html` in a browser, because GitHub shows the source of an HTML file, not the page.
+The examples are plain HTML. Clone the repository, run `python3 -m http.server --directory examples` and open `http://localhost:8000`, because GitHub shows the source of an HTML file, not the page. Tidewater and Mallow Fenn need the server: browsers block script modules on a page opened as a file. CI measures the text contrast of all five, and uses the booking screen as a person would, with [`scripts/check_examples.sh`](scripts/check_examples.sh).
+
+## The benchmark
+
+Fastidious means to be the best design harness there is, and that has to be tested where it can lose. [`benchmark`](benchmark/README.md) sets six fixed briefs, rivals pinned to exact versions (plain Claude with no skill among them), blind judging, and the results a claim would need. Two practice runs are complete, [the first against its rivals](benchmark/results/practice-1.md) and [the second against its own earlier version](benchmark/results/practice-2.md). No final run is, so there is no claim to make.
 
 ## Fair questions
 

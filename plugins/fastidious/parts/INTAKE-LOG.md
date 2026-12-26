@@ -160,3 +160,12 @@ Added the `fonts/` registry, cataloguing all 287 entries of the Awwwards free fo
 | 5 to 10 | TextCharacterAnimations, LineTextHoverAnimations, HoverPreviewMiniMap, SlicedTextEffect, IntroGridMotionTransition, Codrops-GSAP-Scroll | 1 | Queued | Licences read (MIT); gating in run 007. |
 
 **Result.** 4 parts added (3 admitted, 1 original). The library now holds 21 parts in 25 modules.
+
+## 26 December 2026: parts lifted from the showpieces
+
+| # | Candidate | Gate reached | Verdict | Reason |
+|---|---|---|---|---|
+| 1 | The can in `examples/jjan` | 5 | **Admitted** as `printed-can` | The only part that puts a product in the hand. Room colours, label and drops became inputs. Proven on an invented cold brew. The label first turned out of sight at rest, so it now sways around its front. |
+| 2 | The sounds in `examples/jjan` and `examples/jjan-brand-book` | 5 | **Admitted** as `sound-kit` | Every page with sound was writing the same helpers again. Seven materials, no files. |
+
+**Result.** 2 parts added. The library now holds 24 parts in 28 modules.

@@ -6,7 +6,7 @@ import { mkdirSync, readFileSync, rmSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { resolve, dirname } from 'node:path';
-import { Browser } from '../../design-taste-frontend/scripts/lib/cdp.mjs';
+import { Browser } from './lib/cdp.mjs';
 const a = process.argv.slice(2), scene = resolve(a[0]);
 const opt = (k, d) => { const i = a.indexOf('--' + k); return i < 0 ? d : (a[i + 1] && !a[i + 1].startsWith('--') ? a[i + 1] : true); };
 const cfgPath = opt('config'); const cfg = cfgPath ? JSON.parse(readFileSync(cfgPath, 'utf8')) : {};

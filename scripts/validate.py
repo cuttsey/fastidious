@@ -82,6 +82,47 @@ for name, src in plugins.items():
             fail(f"{name}/{d}: description is {len(desc)} characters (limit 1,024)")
         ours.append(d)
 
+# Descriptions must be plain YAML: ": " inside an unquoted value makes a strict reader drop the whole skill
+for name, src in plugins.items():
+    for d in sorted(os.listdir(os.path.join(src, "skills"))):
+        head = open(os.path.join(src, "skills", d, "SKILL.md"), encoding="utf-8").read().split("\n---", 1)[0]
+        for line in head.splitlines()[1:]:
+            value = line.split(": ", 1)[1] if ": " in line else ""
+            if value and value[0] not in "\"'>|[{" and (": " in value or " #" in value):
+                fail(f"{name}/{d}: {line.split(':')[0]} has a colon or hash that breaks YAML. Reword it")
+        if re.search(r"^model:", head, re.M):
+            fail(f"{name}/{d}: pins a model, which lowers the whole turn without anyone deciding to")
+
+# An installed copy is all a session has: every path a skill names, and every file its code loads, is inside the plugin
+SKILLDIR = os.path.join(plugins["fastidious"], "skills")
+PROJECT = {"assets", "colour", "identity", "type", "taste", "recipes", "supermock", "env", "tools", "site", "media", "raw", "frames", "world"}  # folders a build makes for itself
+THIRD = {s["as"] for lock in ("crew.lock.json", "promo-stack.lock.json") for pkg in json.load(open(os.path.join(SKILLDIR, "fastidious", lock)))["packages"] for s in pkg["skills"]}
+PATHS = re.compile(r"(?<![\w./<>~$-])((?:\.\./)*(?:[a-z0-9_-]+/)+[A-Za-z0-9_.-]+\.(?:md|py|js|mjs|sh|json|html|css|jpg|webp))(?![\w/])")
+for dirpath, _, files in os.walk(SKILLDIR):
+    own = os.path.join(SKILLDIR, os.path.relpath(dirpath, SKILLDIR).split(os.sep)[0])
+    for f in files:
+        p = os.path.join(dirpath, f)
+        rel = os.path.relpath(p, ROOT)
+        if f.endswith((".js", ".mjs")):
+            if "stage-starter" in dirpath:
+                continue  # direct.py --start copies these beside the engine they load
+            for target in re.findall(r"""(?:from|import|require\()\s*['"](\.[^'"]+)['"]""", open(p, encoding="utf-8").read()):
+                real = os.path.normpath(os.path.join(dirpath, target))
+                if not real.startswith(plugins["fastidious"]) or not (os.path.exists(real) or os.path.exists(real + ".js")):
+                    fail(f"{rel}: loads {target}, which is not in the plugin")
+        if not f.endswith(".md"):
+            continue
+        for para in open(p, encoding="utf-8").read().split("\n\n"):
+            for named in set(PATHS.findall(para)):
+                first = named.split("/")[0]
+                if any(os.path.exists(os.path.join(b, named)) for b in (dirpath, own, SKILLDIR, os.path.join(SKILLDIR, "fastidious"), plugins["fastidious"], os.path.join(plugins["fastidious"], "parts"))):
+                    continue
+                if first in PROJECT or first in THIRD or os.path.exists(os.path.join(ROOT, named)) and "Fastidious repository" in para:
+                    continue
+                if os.path.basename(own) == "showreel-director" or f == "PROMO-STACK.md":
+                    continue  # these name files inside the pinned film stack
+                fail(f"{rel}: names {named}, which an installed copy does not have")
+
 # Locks and roster
 home = os.path.join(plugins["fastidious"], "skills", "fastidious")
 pinned = []
@@ -107,6 +148,13 @@ for doc in ("README.md", os.path.join("plugins", "fastidious", ".claude-plugin",
             fail(f"{os.path.relpath(doc, ROOT) if os.path.isabs(doc) else doc}: claims {claim} skills; the plugin has {count}, the crew {len(crew)}")
 if len(set(ours) & set(crew)):
     fail(f"pinned skills share names with ours: {set(ours) & set(crew)}")
+
+# The reference registry: every count of it matches the file
+sources = len(json.loads(read("plugins", "fastidious", "skills", "reference-curator", "source-registry.json"))["sources"])
+for doc in ("README.md", "PRFAQ.md", "plugins/fastidious/skills/reference-curator/SKILL.md"):
+    for claim in re.findall(r"\b(\d+)(?:-source registry| ranked (?:design )?sources| sources across)", read(doc)):
+        if int(claim) != sources:
+            fail(f"{doc}: claims {claim} sources; the registry has {sources}")
 
 # Whole-tree scans
 SECRET = re.compile(r"(sk-(?=[A-Za-z0-9_-]*[0-9])[A-Za-z0-9_-]{20,}|sk_[A-Za-z0-9]{24,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|xox[bp]-[A-Za-z0-9-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)")

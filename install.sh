@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Installs Fastidious as plain skills in ~/.claude/skills (or $CLAUDE_SKILLS_DIR), for anyone not using the
-# plugin marketplace. Copies the Fastidious skills, then installs the third-party crew at its pinned commits.
+# plugin marketplace. Copies the Fastidious skills and the parts library they use, then installs the third-party crew at its pinned commits.
 #
 #   ./install.sh               add what is missing; never touch a skill you already have
 #   ./install.sh --force       replace existing copies, moving yours to a timestamped backup first
@@ -32,6 +32,15 @@ for dir in "$src"/*/; do
   cp -R "$dir" "$dest/$name"; added=$((added+1))
 done
 echo "Installed $added Fastidious skills to $dest"
+
+# The parts library sits beside the skills folder, where the skills look for it (../../parts from any skill).
+parts="$(cd "$dest/.." && pwd)/parts"
+if [ -e "$parts" ] && [ ! -e "$parts/.fastidious" ]; then
+  echo "Left $parts alone because it is not a Fastidious folder. Skills that need the parts library will not find it." >&2
+else
+  mkdir -p "$parts"; cp -R "$here/plugins/fastidious/parts/." "$parts/"; touch "$parts/.fastidious"
+  echo "Installed the parts library to $parts"
+fi
 
 # The crew: with --force, any copy not installed by Fastidious (an older bundled one, say) is backed up first.
 crew="$dest/fastidious/scripts/crew_stack.py"

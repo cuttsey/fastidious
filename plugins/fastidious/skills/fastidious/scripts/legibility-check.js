@@ -16,10 +16,12 @@
   Usage: node legibility-check.js <url> [--widths 390,1110,1440] [--heights 700,900] [--full] [--motion] [--setup "<js run before each pass>"]
   --motion keeps motion on, so on a scroll film each stop is measured against the frame actually showing there;
   with --full it walks the whole page in half-screen steps. Run it both ways on any page with a canvas or film.
+  --keep <folder> saves the three pictures of any screen that still fails, so a fault seen only on another machine can be looked at.
   Each --setup expression may change the page state (for example, switch a theme); separate several with ' ;; '.
 */
 const {chromium} = require('playwright');
 const {PNG} = require('pngjs');
+const fs = require('fs');
 
 const args = process.argv.slice(2);
 const url = args[0];
@@ -27,7 +29,7 @@ const opt = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args[i + 1
 const widths = opt('--widths', '390,1110,1440').split(',').map(Number);
 const heights = opt('--heights', '700,900').split(',').map(Number);
 const full = args.includes('--full');
-const motion = args.includes('--motion');
+const motion = args.includes('--motion'), keep = opt('--keep', process.env.LEGIBILITY_KEEP || '');
 const setups = (opt('--setup', '') || '').split(' ;; ').filter(Boolean);
 if (!url) { console.error('Usage: node legibility-check.js <url> [--widths ...] [--full] [--setup "..."]'); process.exit(2); }
 
@@ -40,16 +42,22 @@ function ratio(a, b) { return (Math.max(a, b) + .05) / (Math.min(a, b) + .05); }
 async function runs(page) {
   return page.evaluate(() => {
     const out = [], vw = innerWidth, vh = innerHeight;
-    const bars = [...document.querySelectorAll('body *')].filter(e => { const p = getComputedStyle(e).position; return (p === 'fixed' || p === 'sticky') && e.offsetWidth; }).map(e => ({ el: e, r: e.getBoundingClientRect() }));
+    const bars = [...document.querySelectorAll('body *')].filter(e => { const p = getComputedStyle(e).position; return (p === 'fixed' || p === 'sticky') && e.offsetWidth; })
+      // A bar that lets clicks through its gaps covers text only where its own pieces are, so test those one by one.
+      .flatMap(e => getComputedStyle(e).pointerEvents === 'none' && e.childElementCount ? [...e.children] : [e]).map(e => ({ el: e, r: e.getBoundingClientRect() }));
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => n.textContent.trim() ? 1 : 2 });
     let n;
     while ((n = w.nextNode())) {
       const el = n.parentElement; if (!el || el.closest('script,style,noscript,[hidden]')) continue;
       const cs = getComputedStyle(el); if (cs.visibility === 'hidden') continue;
-      // Text inside an ancestor at zero opacity is not on screen (a closed panel, a card's hidden back).
-      let seen = true; for (let a = el; a && a !== document.body; a = a.parentElement) if (+getComputedStyle(a).opacity === 0) { seen = false; break; }
+      // Text inside an ancestor at zero opacity is not on screen (a closed panel, a card's hidden back), and
+      // neither is text clipped away for screen readers only (a box of a pixel or less, or an empty clip).
+      let seen = true; for (let a = el; a && a !== document.body; a = a.parentElement) {
+        const s = getComputedStyle(a), box = a.getBoundingClientRect();
+        if (+s.opacity === 0 || /^rect\(0px,? 0px,? 0px,? 0px\)$/.test(s.clip) || /^inset\((50|100)%/.test(s.clipPath) || (/hidden|clip/.test(s.overflow) && (box.width <= 1 || box.height <= 1))) { seen = false; break; }
+      }
       if (!seen) continue;
-      const m = cs.color.match(/[\d.]+/g).map(Number); if (m.length > 3 && m[3] < .99) continue;
+      const m = cs.color.match(/[\d.]+/g).map(Number); const al = m.length > 3 ? m[3] : 1; if (al < .05) continue; // unpainted, such as gradient text clipped to its background
       const fs = parseFloat(cs.fontSize), big = fs >= 24 || (fs >= 18.66 && +cs.fontWeight >= 700);
       const rg = document.createRange(); rg.selectNodeContents(n);
       for (const r of rg.getClientRects()) {
@@ -62,7 +70,7 @@ async function runs(page) {
           .filter((b, i, all) => { const cx = (Math.max(b.left, r.left) + Math.min(b.right, r.right)) / 2, cy = (Math.max(b.top, r.top) + Math.min(b.bottom, r.bottom)) / 2;
             const top = document.elementFromPoint(cx, cy); return top && !el.contains(top) && !top.contains(el) && bars.some(x => x.r === b && x.el.contains(top)); })
           .map(b => [b.left, b.top, b.right, b.bottom]);
-        out.push({ t: n.textContent.trim().slice(0, 48), x: Math.floor(r.left), y: Math.floor(r.top), w: Math.ceil(r.width), h: Math.ceil(r.height), c: m.slice(0, 3), need: big ? 3 : 4.5, skip });
+        out.push({ t: n.textContent.trim().slice(0, 48), x: Math.floor(r.left), y: Math.floor(r.top), w: Math.ceil(r.width), h: Math.ceil(r.height), c: m.slice(0, 3), al, need: big ? 3 : 4.5, skip });
       }
     }
     return out;
@@ -74,15 +82,18 @@ async function runs(page) {
 function analyse(k1, k2, b, list) {
   const bad = [];
   for (const r of list) {
-    const L = lum(...r.c); let n = 0, low = 0, worst = 99;
+    let n = 0, low = 0, worst = 99, at = '', box = [1e9, 1e9, 0, 0];
     for (let y = r.y; y < Math.min(r.y + r.h, b.height); y++) for (let x = r.x; x < Math.min(r.x + r.w, b.width); x++) {
       if (r.skip.some(s => x >= s[0] && x < s[2] && y >= s[1] && y < s[3])) continue;
       const i = (b.width * y + x) << 2;
       if (Math.abs(k1.data[i] - k2.data[i]) + Math.abs(k1.data[i + 1] - k2.data[i + 1]) + Math.abs(k1.data[i + 2] - k2.data[i + 2]) < 240) continue;
-      n++; const c = ratio(L, lum(b.data[i], b.data[i + 1], b.data[i + 2]));
-      if (c < r.need) { low++; if (c < worst) worst = c; }
+      n++;
+      // A partly transparent colour is seen mixed with its backdrop, so mix it here before measuring.
+      const mix = k => r.c[k] * r.al + b.data[i + k] * (1 - r.al);
+      const c = ratio(lum(mix(0), mix(1), mix(2)), lum(b.data[i], b.data[i + 1], b.data[i + 2]));
+      if (c < r.need) { low++; box = [Math.min(box[0], x), Math.min(box[1], y), Math.max(box[2], x), Math.max(box[3], y)]; if (c < worst) { worst = c; at = [b.data[i], b.data[i + 1], b.data[i + 2]].join(' '); } }
     }
-    if (n >= 30 && low / n > .03) bad.push(`${r.t} | ${Math.round(100 * low / n)}% of glyphs below ${r.need}:1, worst ${worst.toFixed(2)}:1`);
+    if (n >= 30 && low / n > .03) bad.push(`${r.t} | ${Math.round(100 * low / n)}% of glyphs below ${r.need}:1, worst ${worst.toFixed(2)}:1, over rgb ${at} at x ${box[0]} to ${box[2]}, y ${box[1]} to ${box[3]} of a line at y ${r.y}`);
   }
   return bad;
 }
@@ -92,6 +103,7 @@ function analyse(k1, k2, b, list) {
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); let failures = 0, passes = 0;
   for (const w of widths) for (const vh of heights) {
     const page = await browser.newPage({ viewport: { width: w, height: vh }, reducedMotion: motion ? 'no-preference' : 'reduce' });
+    page.setDefaultTimeout(120000); // a WebGL page drawn in software can take over 30 seconds to picture on a small CI machine
     await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(1200);
     for (const setup of (setups.length ? setups : [''])) {
       if (setup) { await page.evaluate(setup); await page.waitForTimeout(900); }
@@ -102,12 +114,16 @@ function analyse(k1, k2, b, list) {
       for (const y of stops) {
         await page.evaluate(y => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, y); }, y);
         await page.waitForTimeout(motion ? 1500 : 250);
-        const list = await runs(page);
         // Wait two animation frames after each style change, or the screenshot can capture the previous paint.
         const frames = () => page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
         const shot = async css => { const st = await page.addStyleTag({ content: css }); await frames(); const p = PNG.sync.read(await page.screenshot({ animations: 'disabled' })); await st.evaluate(e => e.remove()); await frames(); return p; };
-        const k1 = await shot(BLACK), k2 = await shot(WHITE), b = await shot(HIDE);
-        found.push(...analyse(k1, k2, b, list));
+        let last; const measure = async () => { await frames(); const list = await runs(page); last = [await shot(BLACK), await shot(WHITE), await shot(HIDE)]; return analyse(...last, list); };
+        // A failing screen may only be part way through a fade or a colour change, so let it settle and measure
+        // once more. Only what still fails at rest is reported.
+        let bad = await measure();
+        if (bad.length) { await page.waitForTimeout(1500); bad = await measure(); }
+        if (bad.length && keep) { fs.mkdirSync(keep, { recursive: true }); last.forEach((p, i) => fs.writeFileSync(`${keep}/${w}x${vh}-at-${y}-${['black', 'white', 'hidden'][i]}.png`, PNG.sync.write(p))); }
+        found.push(...bad.map(b => `${b} (${y} of ${H} pixels down)`));
       }
       const label = `${w}×${vh}${setup ? ' · ' + setup : ''}`;
       if (found.length) { failures++; console.log(`FAIL ${label}`); [...new Set(found)].slice(0, 6).forEach(f => console.log('   ' + f)); }

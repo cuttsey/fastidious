@@ -1,6 +1,6 @@
 ---
 name: font-registry
-description: Use whenever Fastidious chooses or sets type: any build, page, part example, mock-up, test page or showcase. Picks fonts only from the registry and never uses basic or generic faces.
+description: Use whenever Fastidious chooses or sets type, on any build, page, part example, mock-up, test page or showcase. Picks fonts only from the registry and never uses basic or generic faces.
 ---
 
 # Font registry
@@ -53,6 +53,10 @@ Three open fonts are not on Fontsource; write an `@font-face` that points at the
 | 'Junicode VF' | wght 300–700, wdth 75–125 | `https://cdn.jsdelivr.net/gh/psb1558/Junicode-font@6978714c2bb053861a68489c052b1c88e7596bfb/webfiles/JunicodeVF-{Roman,Italic}.woff2` (about 1 MB each: use for display only) |
 
 Width axes, for type that changes shape (`text-emphasis/axis-ramp`): Archivo, Trispace, Junicode.
+
+## Faces in the pairing catalogue
+
+The 54 pairings in `fastidious/references/catalogue.json` are part of this registry. Every face in them is under the SIL Open Font Licence or Apache 2.0, read from its Fontsource package, and loads from jsDelivr at a pinned version. Search them with `python3 fastidious/scripts/catalogue.py "<voice or subject>" --kind pairings`. The rules above still apply.
 
 ## Fontshare fonts (load through the Fontshare API only)
 

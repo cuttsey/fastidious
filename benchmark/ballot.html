@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blind design vote</title>
+<meta name="claude:search" content="A blind voting page. It shows two unnamed web pages made for the same brief, side by side, and asks which is better. The voter can view each at phone or desktop size, open it and use it, then pick left, right or a tie. A ballot or A/B comparison tool with plain grey surroundings.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e4e4e4,#1b1b1b);--ink:light-dark(#111,#f2f2f2);--soft:light-dark(#4c4c4c,#bdbdbd);--card:light-dark(#fff,#2a2a2a);--line:light-dark(#767676,#8a8a8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;display:flex;flex-direction:column}
+header,footer{padding:10px max(16px,2vw);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+h1{font-size:19px;line-height:1.25;margin:0;flex:1 1 220px}
+button{font:600 16px/1.2 system-ui,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid #2f6fed;outline-offset:2px}
+details{padding:0 max(16px,2vw) 8px}details p{white-space:pre-line;max-width:75ch;margin:6px 0;max-height:32vh;overflow:auto}summary{cursor:pointer;min-height:32px}
+main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 max(16px,2vw)}
+section{display:flex;flex-direction:column;min-height:0}
+section>div{display:flex;justify-content:space-between;align-items:center;padding-bottom:6px}h2{font-size:17px;margin:0}
+.view{flex:1;min-height:0;overflow:auto;background:var(--card);border:1px solid var(--line)}.view img{display:block;width:100%;height:auto;margin:auto}.phone .view img{max-width:390px}
+.pick{flex:1 1 90px}.sides{display:none;flex:1 1 100%;gap:8px}.sides button{flex:1}
+input,textarea{font:16px/1.4 system-ui,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:6px;min-height:44px;padding:8px 12px;width:100%}
+label{flex:3 1 240px;font-size:14px;color:var(--soft)}
+#live{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;z-index:9}#live div{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px 16px}#live b{flex:1}#live iframe{flex:1;width:100%;border:0;background:#fff;margin:auto}#live.phone iframe{max-width:390px;border-inline:1px solid var(--line)}
+#done{max-width:680px;margin:auto;padding:24px 16px;width:100%}#done h1{font-size:32px;line-height:1.1}#done textarea{min-height:150px;margin:12px 0}
+@media(max-width:720px){main{grid-template-columns:1fr}.sides{display:flex}main[data-side=left] section+section,main[data-side=right] section:first-child{display:none}footer{gap:8px}label{flex-basis:100%}}
+</style>
+</head>
+<body>
+<div id="vote" style="display:contents">
+<header><h1 id="q"></h1><button id="phone" aria-pressed="false">Phone</button><button id="desk" aria-pressed="true">Desktop</button>
+<span class="sides"><button id="sl" aria-pressed="true">See left</button><button id="sr" aria-pressed="false">See right</button></span></header>
+<details><summary>Read the brief</summary><p id="brief"></p></details>
+<main id="m" data-side="left"><section><div><h2>Left</h2><button id="ul">Use it</button></div><div class="view" id="vl" tabindex="0" role="region" aria-label="Left page"><img alt="The left page"></div></section>
+<section><div><h2>Right</h2><button id="ur">Use it</button></div><div class="view" id="vr" tabindex="0" role="region" aria-label="Right page"><img alt="The right page"></div></section></main>
+<footer><label for="why">What decided it? (optional)<input id="why" autocomplete="off"></label>
+<button class="pick" data-w="left">Left is better</button><button class="pick" data-w="tie">Tie</button><button class="pick" data-w="right">Right is better</button><button id="back">Back</button></footer>
+</div>
+<div id="live" hidden role="dialog" aria-modal="true" aria-label="Use the page"><div><b id="lt"></b><button id="lsize">Phone width</button><button id="close">Close</button></div><iframe id="f" title="The page being judged"></iframe></div>
+<div id="done" hidden><h1>All pairs judged</h1><p>Copy these votes and paste them into the chat. They are kept in this browser until then.</p><textarea id="out" readonly aria-label="Your votes"></textarea><button id="copy">Copy votes</button> <button id="again">Change a vote</button><p id="said" role="status"></p></div>
+<script id="data" type="application/json">{{DATA}}</script>
+<script>
+{
+  const $ = i => document.getElementById(i), D = JSON.parse($('data').textContent), KEY = 'blind-vote-' + D.run;
+  let v = [], i = 0, size = 'desktop', from = null;
+  try { v = JSON.parse(localStorage.getItem(KEY)) || []; } catch {}
+  i = D.pairs.findIndex((p, n) => !v[n]); if (i < 0) i = D.pairs.length;
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch {} };
+  const show = () => {
+    const end = i >= D.pairs.length; $('vote').hidden = end; $('vote').style.display = end ? 'none' : 'contents'; $('done').hidden = !end;
+    if (end) { $('out').value = 'Votes for ' + D.run + '\n' + v.map((x, n) => (n + 1) + ' ' + x.w + (x.y ? ' | ' + x.y : '')).join('\n'); return; }
+    const p = D.pairs[i], b = D.briefs[p.brief];
+    $('q').textContent = `Pair ${i + 1} of ${D.pairs.length}: ${b.name}. Which would you rather have made?`; $('brief').textContent = b.text;
+    for (const [box, l, side] of [['vl', p.left, 'Left'], ['vr', p.right, 'Right']]) { const im = $(box).querySelector('img'); im.src = `${p.brief}/${l}-${size}.jpg`; $(box).scrollTop = 0; }
+    $('m').className = size; $('phone').setAttribute('aria-pressed', size === 'phone'); $('desk').setAttribute('aria-pressed', size === 'desktop');
+    $('why').value = v[i]?.y || ''; document.querySelectorAll('.pick').forEach(x => x.setAttribute('aria-pressed', v[i]?.w === x.dataset.w)); $('back').disabled = !i;
+  };
+  const side = s => { $('m').dataset.side = s; $('sl').setAttribute('aria-pressed', s === 'left'); $('sr').setAttribute('aria-pressed', s === 'right'); };
+  $('sl').onclick = () => side('left'); $('sr').onclick = () => side('right');
+  $('phone').onclick = () => { size = 'phone'; show(); }; $('desk').onclick = () => { size = 'desktop'; show(); };
+  document.querySelectorAll('.pick').forEach(b => b.onclick = () => { v[i] = { w: b.dataset.w, y: $('why').value.replace(/\s+/g, ' ').trim() }; save(); i++; side('left'); show(); });
+  $('back').onclick = () => { i--; show(); }; $('again').onclick = () => { i = 0; show(); };
+  const use = (s, b) => { from = b; const p = D.pairs[i]; $('lt').textContent = s === 'left' ? 'Left' : 'Right'; $('f').src = `${p.brief}/${p[s]}/index.html`; $('live').hidden = false; $('close').focus(); };
+  $('ul').onclick = e => use('left', e.target); $('ur').onclick = e => use('right', e.target);
+  $('close').onclick = () => { $('live').hidden = true; $('f').src = 'about:blank'; from?.focus(); };
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !$('live').hidden) $('close').click(); });
+  $('lsize').onclick = () => { const p = $('live').classList.toggle('phone'); $('lsize').textContent = p ? 'Full width' : 'Phone width'; };
+  $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('out').value); $('said').textContent = 'Copied. Paste them into the chat.'; } catch { $('out').select(); $('said').textContent = 'Press copy on your keyboard: the votes are selected.'; } };
+  show();
+}
+</script>
+</body>
+</html>
