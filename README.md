@@ -84,7 +84,7 @@ The installer copies the Fastidious skills into `~/.claude/skills`, then install
 
 ## The standard
 
-Every page that sells or shows something is held to nine points without anyone asking: an idea that changes the layout, the product large and in the hand, sharp pictures made for the page, one set of colours, lettering that belongs, a choice that changes the world, sections that differ, a real task at the end, and the same care on phones and without scripts. [The standard](plugins/fastidious/skills/fastidious/references/the-standard.md) travels inside the plugin with pictures of the four pages that set it and [how each was made](plugins/fastidious/skills/fastidious/references/showpieces.md).
+Every page that sells or shows something is held to nine points without anyone asking: an idea that changes the layout, the product large and in the hand, sharp pictures made for the page, one set of colours, lettering that belongs, a choice that changes the world, sections that differ, a real task at the end, and the same care on phones and without scripts. [The standard](plugins/fastidious/skills/fastidious/references/the-standard.md) travels inside the plugin with pictures of the five pages that set it and [how each was made](plugins/fastidious/skills/fastidious/references/showpieces.md).
 
 `gates.py` measures what can be measured of it, and a clean but dull page fails. Two things decide how close a build gets: the model you run it on, and whether it can make pictures. Connect an image tool, or set `OPENROUTER_API_KEY` in your environment; Fastidious asks for a spending limit first, and its picture maker refuses to go past it. The gates need Node, Playwright with Chromium, and `pngjs`; cutting pictures out needs Python with numpy, scipy and Pillow.
 

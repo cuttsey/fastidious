@@ -1,6 +1,6 @@
 # The standard to expect by default
 
-A page that sells or shows something reaches this level on an ordinary request, wherever Fastidious runs. Nobody should have to ask for it. Look at the four pages in [`showpieces/`](showpieces/) before designing, because words undersell the finish: [Jjan](showpieces/jjan.jpg), [Purl](showpieces/purl.jpg), [Kestle Tern](showpieces/kestle-tern.jpg) and [How to be Jjan](showpieces/jjan-brand-book.jpg). How each was made is in `showpieces.md`. They set a level of finish, never a look to copy: a solicitor or a clinic meets the same nine points quietly.
+A page that sells or shows something reaches this level on an ordinary request, wherever Fastidious runs. Nobody should have to ask for it. Look at the five pages in [`showpieces/`](showpieces/) before designing, because words undersell the finish: [Jjan](showpieces/jjan.jpg), [Purl](showpieces/purl.jpg), [Kestle Tern](showpieces/kestle-tern.jpg), [How to be Jjan](showpieces/jjan-brand-book.jpg) and [Ibid.](showpieces/ibid.jpg). How each was made is in `showpieces.md`. They set a level of finish, never a look to copy: a solicitor or a clinic meets the same nine points quietly.
 
 1. **An idea that changes everything.** One sentence from the subject that decides the layout, words and controls. Jjan means "cheers" and "ta-da", so a soda became a pop group and the visitor makes the noise.
 2. **The product itself, large, first.** On the first screen, big enough to want, and in the hand: turned, opened, worn, driven or used. Choose live 3D when people would pick it up, film when it moves, photography when its surface is the point. Give it one touch nobody expects, such as condensation that rubs off.
@@ -14,7 +14,7 @@ A page that sells or shows something reaches this level on an ordinary request, 
 
 ## The gate
 
-`gates.py` runs `standard-check.js`, which measures what can be measured of these points: how much of the first screen is picture, whether it answers a hand, how sharp every picture is, how far a choice reaches, whether neighbouring sections repeat, and what is left without JavaScript or WebGL. All four showpieces pass it. A clean, accessible, dull page fails it. A FAIL means the point is missing, so build it; never argue with it in the rationale. Only a working tool, a document or a wireframe is exempt: run `gates.py --plain` and say why.
+`gates.py` runs `standard-check.js`, which measures what can be measured of these points: how much of the first screen is picture, whether it answers a hand, how sharp every picture is, how far a choice reaches, whether neighbouring sections repeat, and what is left without JavaScript or WebGL. All five showpieces pass it. A clean, accessible, dull page fails it. A FAIL means the point is missing, so build it; never argue with it in the rationale. Only a working tool, a document or a wireframe is exempt: run `gates.py --plain` and say why.
 
 ## Before showing it
 

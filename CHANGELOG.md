@@ -8,7 +8,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 - `cast-director`: decides whether a brand needs a character or a hero object, which kind and in what style, then fixes it on a model sheet.
 - Three pinned skills join the crew: Antialgorithm, Visualize and see-through.
-- The standard is now carried by the plugin and measured. `fastidious/references/showpieces.md` has pictures of the four pages that set it and how each was made; `standard-check.js`, a new gate in `gates.py`, measures the first screen, its answer to a hand, picture sharpness, colour, lettering, the reach of a choice, repeated sections, the task, and what is left without JavaScript or WebGL. `--plain` leaves it out for working tools and documents.
+- The standard is now carried by the plugin and measured. `fastidious/references/showpieces.md` has pictures of the five pages that set it and how each was made; `standard-check.js`, a new gate in `gates.py`, measures the first screen, its answer to a hand, picture sharpness, colour, lettering, the reach of a choice, repeated sections, the task, and what is left without JavaScript or WebGL. `--plain` leaves it out for working tools and documents.
 - `asset-director/references/picture-recipes.md`: the prompts behind the showpieces.
 - `asset-director/scripts/pictures.py`: makes a shot list's pictures through OpenRouter, stops before the agreed limit, never pays twice and keeps every cost. `cutout.py` cuts sheets, poses, turnarounds and labels, and finds backdrop colour left on an edge.
 - `parts/printed-can`: a 3D can to turn, wipe and open, with any label. `parts/sound-kit`: seven materials' sounds made in code.
