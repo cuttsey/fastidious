@@ -20,6 +20,7 @@ One line per part; variants listed under their concept. Read the part's `PART.md
 | ↳ [`echo-trail`](index-to-detail/echo-trail/PART.md) | A trail of the item's image echoes from grid to detail | manipulate | 2 | supporting | low | MIT (Codrops) |
 | ↳ [`push`](index-to-detail/push/PART.md) | The rest of the index is shoved off screen to make room for the chosen item | manipulate | 2 | supporting | low | MIT (Codrops) |
 | ↳ [`flip`](index-to-detail/flip/PART.md) | The item's picture glides to the detail and home again | manipulate | 2 | supporting | low | MIT (Fastidious) |
+| [`scroll-formation`](scroll-formation/PART.md) | Holds one set of pictures on screen and rearranges it from one formation into another as the visitor scrolls | hold, manipulate | 2 | signature | low | MIT (Codrops) |
 | [`hero-slideshow`](hero-slideshow/PART.md) | Full-bleed objects one at a time; four transitions with distinct characters | hold, manipulate | 2 | signature | low | MIT (Codrops) |
 | [`process-curve`](process-curve/PART.md) | A real process curve draws on scroll with a big live readout | manipulate, reveal | 2 | signature | low | MIT (Fastidious) |
 | [`grain-light`](grain-light/PART.md) | Film grain and a drifting soft light: depth without 3D | depth, rest | 1 | supporting | very low | MIT (Fastidious) |
