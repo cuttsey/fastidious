@@ -17,7 +17,7 @@ KIN=plugins/fastidious/skills/fastidious/scripts/kin.py # and the ones restyled 
 PORT=${PORT:-8765}
 JOBS=${JOBS:-2}
 names=("$@")
-[ ${#names[@]} -gt 0 ] || names=(kiln-and-co hollow-lane tidewater mallow-fenn tide-boat kestle-tern jjan jjan-brand-book purl ibid lump slow-bus menhir)
+[ ${#names[@]} -gt 0 ] || names=(kiln-and-co hollow-lane tidewater mallow-fenn tide-boat kestle-tern jjan jjan-brand-book purl ibid lump slow-bus menhir exposure)
 
 python3 -m http.server "$PORT" --bind 127.0.0.1 --directory examples >/dev/null 2>&1 &
 server=$!
@@ -120,6 +120,16 @@ for name in "${names[@]}"; do
       TOOL=$INTERFACE check menhir/site/index.html
       TOOL=$STANDARD check menhir/site/index.html
       TOOL=$KIN check menhir/site/index.html --name "Menhir" ;;
+    exposure)
+      check exposure/site/index.html --full --widths 390,820
+      check exposure/site/index.html --full --widths 1110,1440
+      faces() { echo "const s=document.getElementById('face');s.value='$1';s.dispatchEvent(new Event('change'))"; }
+      check exposure/site/index.html --full --widths 390,1440 --heights 900 --setup "$(faces east)" # a middling print
+      check exposure/site/index.html --full --widths 390,1440 --heights 900 --setup "$(faces north)" # a pale one
+      TOOL=$INTERFACE check exposure/site/index.html
+      TOOL=$STANDARD check exposure/site/index.html
+      TOOL=$KIN check exposure/site/index.html --name "Exposure"
+      node examples/exposure/make/check-sums.mjs || failed=1 ;;
     *) echo "Unknown example: $name"; exit 2 ;;
   esac
   finish
