@@ -15,6 +15,7 @@
 
   Usage: node legibility-check.js <url> [--widths 390,1110,1440] [--heights 700,900] [--full] [--motion] [--setup "<js run before each pass>"]
   --motion keeps motion on, so on a scroll film each stop is measured against the frame actually showing there;
+  it also stops three times inside every scene that is held still while the page scrolls;
   with --full it walks the whole page in half-screen steps. Run it both ways on any page with a canvas or film.
   --keep <folder> saves the three pictures of any screen that still fails, so a fault seen only on another machine can be looked at.
   Each --setup expression may change the page state (for example, switch a theme); separate several with ' ;; '.
@@ -115,11 +116,16 @@ function analyse(k1, k2, b, list) {
     const page = await browser.newPage({ viewport: { width: w, height: vh }, reducedMotion: motion ? 'no-preference' : 'reduce' });
     page.setDefaultTimeout(120000); // a WebGL page drawn in software can take over 30 seconds to picture on a small CI machine
     await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(1200);
+    let first = true;
     for (const setup of (setups.length ? setups : [''])) {
       if (setup) { await page.evaluate(setup); await page.waitForTimeout(900); }
       const H = await page.evaluate(() => document.documentElement.scrollHeight);
       // Screens overlap by half, so a line that straddles one screen's edge is whole on the next.
       const step = Math.floor(vh / 2), stops = full ? Array.from({ length: Math.ceil(H / step) }, (_, i) => i * step) : [0];
+      // Things move behind the words of a held scene, so with motion on it is measured part way through, not only at rest.
+      if (motion && !full && first) stops.push(...await page.evaluate(() => [...document.querySelectorAll('body *')].filter(e => getComputedStyle(e).position === 'sticky' && e.offsetHeight > innerHeight * .6 && e.parentElement.offsetHeight > innerHeight * 1.8)
+        .flatMap(e => { const r = e.parentElement.getBoundingClientRect(); return [.3, .5, .7].map(k => Math.round(r.top + scrollY + k * (r.height - innerHeight))); }).slice(0, 24)));
+      first = false;
       const found = [];
       for (const y of stops) {
         await page.evaluate(y => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, y); }, y);
