@@ -50,6 +50,18 @@ class Measuring(unittest.TestCase):
         out = self.check("#000", "#fff", hidden)
         self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
 
+    def test_words_in_a_held_scene_are_measured_part_way_through(self):
+        # fine at the top and at the end; half way down, something dark passes behind the words
+        scene = ('<div style="height:2400px"><div style="position:sticky;top:0;height:400px"><i id="x" style="position:absolute;inset:0;background:#111;opacity:0"></i>'
+                 '<p style="position:relative;font:20px sans-serif;color:#111">Copper cable, braided by hand</p></div></div>'
+                 '<script>addEventListener("scroll",()=>x.style.opacity=scrollY>600&&scrollY<1500?1:0)</script>')
+        with tempfile.TemporaryDirectory() as d:
+            f = pathlib.Path(d, "page.html")
+            f.write_text("<!doctype html><body style='margin:0;background:#fff'>" + scene, encoding="utf-8")
+            out = subprocess.run([NODE, str(SCRIPT), f.as_uri(), "--widths", "600", "--heights", "400", "--motion"], capture_output=True, text=True, timeout=90)
+        self.assertEqual(out.returncode, 1, out.stdout + out.stderr)
+        self.assertIn("Copper cable", out.stdout)
+
     # A fixed bar whose gaps let clicks through, with one solid, labelled piece over the start of the line.
     BAR = ('<div style="position:fixed;inset:10px 0 auto;height:50px;pointer-events:none">'
            '<b style="position:absolute;left:0;width:110px;height:50px;background:#111;color:#fff;font:20px sans-serif;pointer-events:auto">MENU</b></div>')
