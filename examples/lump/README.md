@@ -17,6 +17,8 @@ A shop for one tub of soft clay. The shop, its prices and its residents are made
 
 **Look.** Flamingo, coral and sky come from the generated pictures. Everything you press is leaf green, the one colour in the valley that stands against pink clay. Headings are Modak, a face as fat as dough and named after a dumpling; text is Baloo 2, from the same foundry. Buttons are pressed lumps, no two corners alike, and the tools stand on a clay shelf along the foot of the page. It first shipped with yellow buttons and floating panels, and was restyled because other examples had the same.
 
+**One logo.** The four clay letters roll up into the header one after another, and the menu budges over to let them in.
+
 **Fallbacks.** With reduced motion the walk stands still as four short notes. Without WebGL the lump is a picture. Without JavaScript the whole page can still be read. An upright phone gets each film as 32 frames on picture sheets.
 
 **Limits.** The live lump is a little plainer than the painted characters beside it. The films are 4 and 7 MB on wide screens, fetched as you come near them. Frame rate has not been measured on a real phone or graphics card.

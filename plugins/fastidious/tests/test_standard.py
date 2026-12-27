@@ -46,6 +46,19 @@ class Standard(unittest.TestCase):
         done = self.check(RICH)
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
 
+    def test_a_drawn_logo_is_the_logo_everywhere(self):
+        # the first screen draws the name; what the header does with it decides the result
+        art = "<svg viewBox='0 0 40 10' role='img' aria-label='Oda'{}><circle cx='5' cy='5' r='4'/><path d='M12 1h8v8h-8zM24 9l4-8 4 8z'/></svg>"
+        big = "<h1><span hidden></span><span style='position:absolute;opacity:.01'>Oda</span>" + art.format(" width='900' height='225'") + "</h1>"
+        page = "<!doctype html><title>Oda. A boat</title><style>body{{margin:0}}header{{position:fixed;top:0}}header svg{{width:96px;height:24px}}</style><header><a id='home' href='#top'>{}</a></header>" + big + "<main style='height:400vh'></main>{}"
+        small, swap = "<span style='position:absolute;opacity:.01'>Oda</span>" + art.format(""), "<script>const f=()=>home.style.opacity=scrollY>500?1:0;f();addEventListener('scroll',f)</script>"
+        for header, script, says in ((small, "", "shows the logo twice"), ("Oda", swap, "only types the name"), ("", "", "never seen again"), (small, swap, None)):
+            with self.subTest(says):
+                found = [line for line in self.check(page.format(header, script)).stdout.splitlines() if line.startswith("FAIL logo")]
+                self.assertEqual(len(found), 2 if says else 0, found)
+                for line in found:
+                    self.assertIn(says, line)
+
 
 if __name__ == "__main__":
     unittest.main()

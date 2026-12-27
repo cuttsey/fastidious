@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Skerry. homing-mark, restyled for an invented ferry</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/gasoek-one@5.2.8/400.css">
+<style>
+*{box-sizing:border-box;margin:0}body{background:#f7c7b6;color:#4b1238;font:400 22px/1.4 'Gasoek One',sans-serif}
+header{position:fixed;z-index:2;inset:0 0 auto;display:flex;align-items:center;gap:28px;padding:14px 4vw;height:72px}header::before{content:'';position:absolute;inset:0;z-index:-1;background:#f7c7b6;transform-origin:50% 0;transform:scaleY(calc(var(--home,1)*5 - 4));opacity:calc(var(--home,1)*20 - 16)}header a{color:inherit;text-decoration:none}.home{display:block;width:150px}.home svg{display:block;width:100%}nav{margin-left:auto;display:flex;gap:28px}
+.first{height:100svh;position:relative;overflow:clip;background:#f7c7b6}h1{position:absolute;left:4vw;right:4vw;top:15vh}h1 svg{display:block;width:100%}.boat{position:absolute;left:52%;bottom:16vh;width:min(38vw,520px)}.sea{position:absolute;inset:auto 0 0;height:20vh;background:#4b1238}
+section{min-height:90svh;padding:16vh 4vw;background:#4fb3a5}section+section{background:#ffde8a}p{font-size:clamp(2rem,6vw,5rem);line-height:1;max-width:12em}
+footer{background:#4b1238;padding:12vh 4vw}footer svg{display:block;width:100%;color:#f7c7b6}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="skerry" viewBox="0 0 640 120"><path transform="matrix(1 0 0 1.0545 0 -.33)" fill="currentColor" d="M92 6H34Q6 6 6 34t28 30h24q8 0 8 8t-8 8H8v34h54q34 0 34-32T62 48H42q-6 0-6-5t6-5h50zM110 6h32v40l36-40h38l-44 48 48 60h-40l-28-37-10 11v26h-32z"/><path fill="currentColor" d="M224 6h86v30h-54v14h48v24h-48v16h56v30h-88zM326 6h56q38 0 38 36 0 24-18 32l24 46h-36l-20-42h-12v42h-32zM358 32v22h18q10 0 10-11t-10-11zM434 6h56q38 0 38 36 0 24-18 32l24 46h-36l-20-42h-12v42h-32zM466 32v22h18q10 0 10-11t-10-11zM526 6h36l22 38 20-38h34l-38 66v48h-34V72z" fill-rule="evenodd"/></symbol></svg>
+<header><a class="home" href="#top"><svg viewBox="0 0 640 120" role="img" aria-label="Skerry"><use href="#skerry"/></svg></a><nav><a href="#a">Crossings</a><a href="#b">Fares</a></nav></header>
+<div class="first" id="top"><h1><svg viewBox="0 0 640 120" role="img" aria-label="Skerry"><use href="#skerry"/></svg></h1><i class="sea"></i><svg class="boat" viewBox="0 0 520 300" aria-hidden="true"><path fill="#d8402f" d="M20 190h480l-50 100H80z"/><path fill="#fff4e6" d="M110 110h270v80H110z"/><path fill="#ffb81f" d="M210 30h64v80h-64z"/><path fill="#4b1238" d="M135 130h34v30h-34zM195 130h34v30h-34zM255 130h34v30h-34zM315 130h34v30h-34z"/></svg></div>
+<section id="a"><p>Two boats, one tide, and a dog who thinks he is crew.</p></section><section id="b"><p>Pay on the way back. Everybody comes back.</p></section>
+<footer><svg viewBox="0 0 640 120" role="img" aria-label="Skerry"><use href="#skerry"/></svg></footer>
+<script type="module">
+import { homingMark } from './src/homing-mark.js';
+homingMark({ from: document.querySelector('h1 svg'), to: document.querySelector('.home svg'), home: document.querySelector('.home') });
+</script></html>

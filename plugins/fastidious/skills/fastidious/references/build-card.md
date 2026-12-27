@@ -1,8 +1,8 @@
 # The build card
 
-The full route for one page or one screen, on one card. It gets you to a first build quickly, so that most of the work can go into `enhance-loop.md`, which is where the page becomes extraordinary. Read that file too, before you design. The specialists remain the authority: open one when a trigger below sends you there, and never "to be thorough".
+The full route for one page or one screen, on one card. It gets you to a first build quickly, so that most of the work goes into `enhance-loop.md`. Read that file too, before you design. The specialists remain the authority: open one when a trigger below sends you there, and never "to be thorough".
 
-Reading has a price. Every file opened stays in the session and is paid for again on each later turn.
+Every file opened is paid for again on each later turn.
 
 ## How to read
 
@@ -74,7 +74,7 @@ The strongest device is usually the subject's own thing doing the page's real jo
 - Sound starts only from a gesture, with a visible switch. Stop drawing loops when nothing changes or the scene is off screen.
 - Weight: about 300 KB before the first picture and the main action appear. The showpiece may then stream in behind a composed still. Never cut its finish to save weight; compress, stage and step down by device.
 
-For a page that sells or shows something, meet the nine points in `the-standard.md` without being asked. `parts/printed-can` puts a product in the hand and `parts/sound-kit` gives things their sound.
+For a page that sells or shows something, meet the nine points in `the-standard.md` without being asked. `parts/homing-mark` shrinks a hero logo into the header, never both at once. `parts/printed-can` puts a product in the hand and `parts/sound-kit` gives things their sound.
 
 ## 5. Build it whole, then enhance it
 
@@ -91,14 +91,14 @@ Write the page complete, with real copy, every state, both widths and the fallba
 python3 fastidious/scripts/gates.py site/ --out .gates
 ```
 
-It serves the folder, runs every automatic check at once, the standard included, in a minute or two, prints only what needs a decision, and saves the pictures. Do not run the checkers one by one, write your own server or screenshot script for this, or wait on one gate at a time.
+It serves the folder, runs every automatic check at once, the standard included, in a minute or two, prints only what needs a decision, and saves the pictures. Do not run the checkers one by one or write your own server or screenshot script for this.
 
 1. **Look first.** Open the four pictures. Ask: does it perform the idea? Could it be any competitor's? Is anything ugly, crowded, empty or clipped? Would it be the weakest beside the pictures in `showpieces/`? List everything wrong, then mend it all in **one** patch.
 2. **Use it** as the visitor: the whole task, on a phone width, with the keyboard, with a mistake, with the worst-case data.
 3. **Mend the gates' FAILs** in the same patch. `standard` says which of the nine points is missing; build the thing, never explain it away. `--plain` leaves it out, for a working tool, document or wireframe only. `kin` names pages this one resembles: change the choice, unless the client's brand fixes it (`--given colour,type`). Keep a warning only with a line in `DESIGN-RATIONALE.md`.
 4. **Run the gates again** after the last change. Never hand over on an old run.
 
-These steps clear faults and no more. Go on to `enhance-loop.md` and stay in it until its stop test passes; run the gates again at the end and whenever a round changes structure. If separate agents are available, give one fresh critic the pictures, the brief and `default-detector/references/tells.md`, and ask: does this look like a model made it, and what is weakest? If they are not, say the critic did not run.
+These steps only clear faults. Go on to `enhance-loop.md` and stay in it until its stop test passes; run the gates again at the end and whenever a round changes structure. If separate agents are available, give one fresh critic the pictures, the brief and `default-detector/references/tells.md`, and ask: does this look like a model made it, and what is weakest? If they are not, say the critic did not run.
 
 ## 7. Hand over
 

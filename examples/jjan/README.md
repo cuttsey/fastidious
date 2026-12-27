@@ -15,10 +15,12 @@ A website for an invented Korean fruit soda, made to show what Fastidious does f
 
 **Look.** The five flavours are Coolors' [Sherbet](https://coolors.co/70d6ff-ff70a6-ff9770-ffd670-e9ff70). The fat lettering with a white outline and coloured drop is printed on the can, and every loud word and button repeats it. One dark section, for the concert.
 
+**One logo.** The header starts with the mark alone. Once the big name has gone up, it pops in beside the mark, as it is on the can.
+
 **Fallbacks.** With reduced motion nothing loops and the cans already touch. Without JavaScript or WebGL, rendered stills of the cans stand in. Phones have their own arrangement of the stage. Sound starts only when asked for.
 
 **Weight.** The first desktop screen needs about 0.6 MB before the can comes alive. The 3D can then adds about 0.7 MB. Frame rate has not been measured on a real graphics card or phone. Slow machines draw fewer pixels first.
 
-**Reasons on file.** The exclamation mark belongs to the brand's cry and is used nowhere else. The cream `#fff8e1` is the can's own cream.
+**Reasons on file.** The exclamation mark belongs to the brand's cry and is used nowhere else. In the header it is part of the logo. The cream `#fff8e1` is the can's own cream.
 
 Run it with `python3 -m http.server -d site`. `MANIFEST.md` lists every picture and its cost. `make/` holds the scripts.

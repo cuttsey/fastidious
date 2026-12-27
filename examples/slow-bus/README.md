@@ -22,6 +22,8 @@ One small blue bus, one unhurried day, driven by scrolling. The bus, its stops a
 
 **How it is made.** `site/world.js` says what stands where. `site/ride.js` is a small WebGL engine that draws it, with no library. `site/page.js` ties it to the scroll.
 
+**One logo.** The title shrinks into the corner as the bus pulls away, rides along beside the stop signs, and signs off in the footer.
+
 **Fallbacks.** With reduced motion, without WebGL or without JavaScript the day becomes a picture book of eight scenes. The postcard needs JavaScript. An upright phone gets each film as 32 frames on picture sheets, and smaller pictures.
 
 **Limits.** The films are 12 and 6 MB on wide screens, fetched as you come near them. Passengers on the roof do not appear in the films. Frame rate has not been measured on a real phone or graphics card.

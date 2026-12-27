@@ -169,3 +169,11 @@ Added the `fonts/` registry, cataloguing all 287 entries of the Awwwards free fo
 | 2 | The sounds in `examples/jjan` and `examples/jjan-brand-book` | 5 | **Admitted** as `sound-kit` | Every page with sound was writing the same helpers again. Seven materials, no files. |
 
 **Result.** 2 parts added. The library now holds 24 parts in 28 modules.
+
+## 27 December 2026: one logo
+
+| # | Candidate | Gate reached | Verdict | Reason |
+|---|---|---|---|---|
+| 1 | The header logo in `examples/menhir`, `examples/lump` and `examples/slow-bus` | 5 | **Admitted** as `homing-mark` | Their first screens drew the logo and their headers typed the name, or left it out. `travelling-object` carries a thing through the page; this one hands a mark from one owner to another and keeps it out of focus until it lands. Proven on an invented ferry. |
+
+**Result.** 1 part added. The library now holds 25 parts in 29 modules.

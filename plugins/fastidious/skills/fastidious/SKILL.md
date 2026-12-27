@@ -5,10 +5,9 @@ description: Builds visually rich, interactive showpiece websites, and is the en
 
 # Fastidious
 
+**The purpose:** showpiece interfaces, graphically rich and interactive, that feel real in whatever style they are drawn. They immerse people through details most agencies would forget. Every detail makes the experience. Clean, clever and correct is not enough. Build it, then follow `references/enhance-loop.md` over every hover, click, edge and wait, round after round, until it is truly astonishing.
 
-**The purpose:** showpiece interfaces, graphically rich and interactive, that feel real in whatever style they are drawn. They immerse people through details most agencies would forget. Every detail makes the experience. A page that is clean, clever and correct has not met the purpose. Build it, then follow `references/enhance-loop.md` over every hover, click, edge and wait, round after round, until it is truly astonishing.
-
-Built on impeccable taste. These house rules apply to all design work in this stack.
+These house rules apply to all design work in this stack.
 
 ## Start
 
@@ -45,4 +44,5 @@ In a new project, unless `STUDIO-STATE.md` records a choice or the quick route i
 8. **Brand books move.** Build every brand book's Applications chapter with `supermock`: the real site on a laptop and a phone, out-of-home in real, credited photographs, animated display ads and a showreel.
 9. **Never the default house style.** Run `default-detector` before anything is shown as finished, ahead of the studio test: the static scan for tells, then a fresh critic who looks at the rendered work and answers whether Claude made it. Hard tells go; soft tells stay only with a reason in `DESIGN-RATIONALE.md`. Never invent proof to fill a gap.
 10. **No defaults, our own included.** Colour, type, corners and layout come from the subject. Run `python3 scripts/kin.py avoid` before choosing; the `kin` gate fails a page that looks like earlier ones, unless a client's brand fixes it.
-11. **Portfolios carry one person's world.** For any portfolio, personal site or case study, work from `references/character-portfolios.md`: one idea carried through copy, layout and interaction, the serious work kept scannable, and the part AI played stated plainly.
+11. **One logo.** The mark on the first screen is the mark in the header and footer: same drawing, one place at a time.
+12. **Portfolios carry one person's world.** For any portfolio, personal site or case study, work from `references/character-portfolios.md`: one idea carried through copy, layout and interaction, the serious work kept scannable, and the part AI played stated plainly.

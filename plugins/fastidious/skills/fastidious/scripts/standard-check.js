@@ -95,6 +95,19 @@ function choices() {
     const e = free[Math.floor(free.length / 2)]; e.dataset.standardPick = ++id; return { id, n: g.length, name: name(e), range: e.type === 'range', radio: e.type === 'radio', score: (e.type === 'radio' || e.hasAttribute('aria-pressed') ? 2 : 0) + (g.length > 2 ? 1 : 0) }; }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 12);
 }
 
+// Runs in the page: the brand's name as the first screen shows it, and as the way home shows it. `first` is true at the top of the page.
+function marks(first) {
+  const flat = s => (s || '').toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]/gu, ''), brand = flat(document.title.split(/\s[|–—-]\s|[.:|,]\s/)[0]);
+  const seen = e => { if (!e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false; let o = 1; for (let n = e; n; n = n.parentElement) o *= +getComputedStyle(n).opacity; const r = e.getBoundingClientRect(); return o > .1 && r.width > 12 && r.height > 8 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; };
+  const says = e => flat([e.getAttribute('aria-label'), e.textContent, ...[...e.querySelectorAll('img')].map(i => i.alt)].join(' ')), pictures = e => [...e.querySelectorAll('img, svg, canvas')].filter(seen);
+  const painted = e => [e, ...e.querySelectorAll('*')].some(n => { const s = getComputedStyle(n); return seen(n) && /url\(/.test(s.backgroundImage + s.maskImage); });
+  const fixed = e => { for (let n = e; n; n = n.parentElement) if (/fixed|sticky/.test(getComputedStyle(n).position)) return true; return false; }, h1 = document.querySelector('h1');
+  const homes = [...document.querySelectorAll('a[href]')].filter(a => { const u = new URL(a.href, location.href); return u.pathname.replace(/index\.html$/, '') === location.pathname.replace(/index\.html$/, '') || u.pathname === '/'; }).filter(a => !h1?.contains(a) && !a.closest('footer') && brand.length > 1 && says(a).includes(brand) && (a.closest('header, nav, [role=banner]') || fixed(a)));
+  const shown = homes.filter(a => pictures(a).length || painted(a) || (() => { const t = document.createTreeWalker(a, 4); while (t.nextNode()) if (t.currentNode.data.trim() && seen(t.currentNode.parentElement) && getComputedStyle(t.currentNode.parentElement).clipPath === 'none') return true; return false; })());
+  const drawn = !!h1 && brand.length > 1 && says(h1).startsWith(brand) && (() => { const p = pictures(h1); return p.length > 0 && p.reduce((n, e) => { const r = e.getBoundingClientRect(); return n + r.width * r.height; }, 0) > innerWidth * innerHeight * .025; })();
+  return { brand, drawn: first && drawn, still: drawn, homes: homes.length, shown: shown.length, art: shown.some(a => pictures(a).length > 0 || painted(a)) };
+}
+
 async function open(b, width, height, more = {}) {
   const c = await b.newContext({ viewport: { width, height }, ...more }), p = await c.newPage(), faults = [];
   p.setDefaultTimeout(120000); p.on('dialog', d => d.dismiss().catch(() => {}));
@@ -169,6 +182,18 @@ async function phone(b) {
   [...new Set(faults)].slice(0, 5).forEach(f => add('FAIL', 'everywhere', `on a phone, ${f}`)); await close();
 }
 
+async function logo(b, width, height, where) { // one logo, one place at a time, and the same drawing in both
+  const { p, close } = await open(b, width, height), top = await p.evaluate(marks, true);
+  if (top.drawn) {
+    if (top.shown) add('FAIL', 'logo', `on ${where}, the first screen shows the logo twice: large, and again in the header. Let the large one shrink into the header (parts/homing-mark), or bring the small one in once it has gone`);
+    await p.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; }); let later = { shown: 0 };
+    for (const y of [1.6, 2.4, 2.2]) { await p.evaluate(k => scrollTo(0, innerHeight * k), y); await wait(900); const m = await p.evaluate(marks, false); if (!m.still && (m.shown > later.shown || m.art)) later = m; } // the last step looks up, for headers that step aside
+    if (!later.shown) add('FAIL', 'logo', `on ${where}, the logo drawn on the first screen is never seen again. Put it in the header, as the way back to the top`);
+    else if (!later.art) add('FAIL', 'logo', `on ${where}, the first screen draws the logo but the header only types the name. Use the same drawing, simplified if it is too fine at that size`);
+  }
+  await close();
+}
+
 async function bare(b, noGL) {
   const words = p => p.evaluate(() => document.body.innerText.replace(/\s+/g, ' ').length);
   const full = await open(b, 1440, 900), n = await words(full.p); await full.close();
@@ -181,8 +206,8 @@ async function bare(b, noGL) {
 
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), noGL = await chromium.launch({ args: ['--disable-3d-apis'] });
-  try { await Promise.all([laptop(b), world(b), phone(b).then(() => bare(b, noGL))]); } finally { await b.close(); await noGL.close(); }
-  const order = ['subject', 'sharp', 'colour', 'lettering', 'world', 'sections', 'task', 'everywhere'], bad = out.filter(o => o.level === 'FAIL').length;
+  try { await Promise.all([laptop(b), world(b), phone(b).then(() => bare(b, noGL)), logo(b, 1440, 900, 'a laptop').then(() => logo(b, 390, 844, 'a phone'))]); } finally { await b.close(); await noGL.close(); }
+  const order = ['subject', 'sharp', 'colour', 'lettering', 'logo', 'world', 'sections', 'task', 'everywhere'], bad = out.filter(o => o.level === 'FAIL').length;
   if (args.includes('--json')) console.log(JSON.stringify(out, null, 1));
   else { out.sort((x, y) => (x.level > y.level) - (x.level < y.level) || order.indexOf(x.point) - order.indexOf(y.point)).forEach(o => console.log(`${o.level} ${o.point}: ${o.msg}`)); console.log(`standard-check: ${bad} missing, ${out.length - bad} to look at. It cannot see the idea: could a competitor use this page with the logo changed? What would people show a friend?`); }
   process.exit(bad ? 1 : 0);

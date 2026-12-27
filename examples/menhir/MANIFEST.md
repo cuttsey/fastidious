@@ -9,7 +9,8 @@ Every picture and film was generated for this page through OpenRouter on 26 Dece
 | `wake.*`, `jump.*` and their picture sheets | Hailuo 3, seven seconds each |
 | Places, works, panels and lettering | Gemini Nano Banana 3 |
 | `rig.js`, `page.js`, `data.js` | Written for this page |
-| `sound-kit.js` | The Fastidious part of the same name (MIT) |
+| `sound-kit.js`, `homing-mark.js` | The Fastidious parts of the same names (MIT) |
+| `media/mark.svg` | The lettering traced as flat plates for the header and footer, drawn by `make/mark.py` |
 | `fonts/*` | Big Shoulders Stencil, one letter of Big Shoulders, and B612, SIL Open Font Licence; the licences are beside the fonts |
 
 The suits, places and people are original. The request came with reference pictures of an existing series; they are not included here, and no name, character or design from it is used.

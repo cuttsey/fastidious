@@ -19,6 +19,8 @@ An invented maker of fifteen-metre piloted robots. Three suits, each shown as a 
 
 **Look.** Big Shoulders Stencil for display, because the suits already carry stencilled marks. Its L comes from the uncut face, as the cut one reads like an I. Text is B612, which Airbus commissioned for cockpit screens. The turquoise is a cockpit paint; every button is a red tag of the "remove before flight" kind, punched at one end, and swings when you point at it. Film captions are painted strips the full width of the screen. It first shipped with amber buttons and dark cut-corner boxes, and was restyled because other examples had the same.
 
+**One logo.** The armoured name shrinks from behind the robot's head into the header, losing its rivets on the way. The header keeps the same plates as flat shapes, because the painting blurs at 40 pixels, and the footer has them in one colour.
+
 **Fallbacks.** With reduced motion the films become stills and the steps a plain list. Without WebGL the configurator still works beside a photograph. Without JavaScript the story, the works and the suits remain. An upright phone gets each film as 32 frames on picture sheets.
 
 **Limits.** The two films are 9 and 7 MB on wide screens, fetched as you come near them. Mixing parts can leave small steps where two suits' joints differ. Frame rate has not been measured on a real phone or graphics card.

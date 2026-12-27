@@ -36,7 +36,8 @@ This is the content a complete digital brand book carries. It is generalised fro
 
 ## 4. Logo: wordmark and logomark (required)
 - **Overview:** each mark and what it is for (symbol, wordmark, lockups).
-- **Versions:** colour, mono dark, mono light, and when to use each.
+- **Versions:** colour, simplified for small sizes, mono dark, mono light, and when to use each. All are cut from one drawing.
+- **On the site:** which version the first screen, header, footer and browser icon carry, and how the large one hands over to the header without both showing at once.
 - **Clear space and minimum size,** for digital and print.
 - **Placement and backgrounds:** which version on which ground and on photographs (a cheat sheet table).
 - **Misuse:** don'ts such as redrawing, stretching, recolouring, effects, busy grounds or rotating.
