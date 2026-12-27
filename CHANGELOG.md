@@ -2,6 +2,12 @@
 
 All notable changes to this repository. Versions follow [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Added
+
+- 27 December 2026, weekly update: `parts/scroll-formation`, from Codrops' On-Scroll Image Layout Animations (MIT). One set of pictures holds the screen and rearranges itself from one formation into another as the visitor scrolls; both formations are the host's own CSS. Proven on an invented rope maker; intake run 007 is in `parts/INTAKE-LOG.md`, with three newer WebGL and WebGPU candidates batched for a real-GPU review.
+
 ## Fastidious 1.9.0: 2026-12-26
 
 ### Added

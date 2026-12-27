@@ -177,3 +177,23 @@ Added the `fonts/` registry, cataloguing all 287 entries of the Awwwards free fo
 | 1 | The header logo in `examples/menhir`, `examples/lump` and `examples/slow-bus` | 5 | **Admitted** as `homing-mark` | Their first screens drew the logo and their headers typed the name, or left it out. `travelling-object` carries a thing through the page; this one hands a mark from one owner to another and keeps it out of focus until it lands. Proven on an invented ferry. |
 
 **Result.** 1 part added. The library now holds 25 parts in 29 modules.
+
+## Run 007: 27 December 2026, weekly update
+
+**Source.** The [codrops GitHub organisation](https://github.com/orgs/codrops/repositories) list as of 22 December 2026, the queue in `HUB-SURVEY.md`, and Codrops' [New on the Creative Web](https://tympanus.net/codrops/2026/12/23/new-on-the-creative-web-2/) round-up of 23 December 2026. Each candidate was shallow-cloned and its licence read in the repository; DOM candidates were run headless in Chromium (1440 × 900, 390 × 844, reduced motion) and captured at several scroll positions.
+
+| # | Candidate | Gate reached | Verdict | Reason |
+|---|---|---|---|---|
+| 1 | ScrollBasedLayoutAnimations (Layouts 01 and 02) | 5 | **Admitted** as `scroll-formation` | A new job: one set of pictures rearranged by scroll, held on screen. No admitted part changes a whole layout on scroll (`index-to-detail/flip` is a click, `lagging-columns` keeps its grid). 60 fps desktop and phone, 0 ms long tasks. Rebuilt to pin its own wrapper, drop Lenis and `filter`, and fade captions instead of scaling them. Unlike run 001's rejected OnScrollLayoutFormations, it costs nothing while scrolling. |
+| 2 | TextCharacterAnimations (19 variations) | 2 | Held | Typing, autocomplete, multi-cursor and caption simulations. Strong as a set, but each reads as "software writing" and the closest to an existing job, `text-emphasis/scramble`, is a look the library already warns is overused. Four variations are WebGL. Revisit only for a brief about writing or collaborative software. |
+| 3 | DepthScrollEffects (12 variations) | 1 | Batched for a real-GPU review | MIT, WebGPU and TSL. Variation 03 is credited as based on two named sites, which is recorded as a fact, not a verdict. The effect leans heavily on its imagery; judge with original pictures on a GPU. |
+| 4 | BreakingGlassTransitions | 1 | Batched for a real-GPU review | MIT code; sounds are CC0 from Freesound with each source named. Three.js with TSL; software rendering is unfair to it. |
+| 5 | InlineHoverReveals | 1 | Batched for a real-GPU review (already listed) | MIT; WebGL variants. |
+| 6 | three-drape by Serdar Öztürk | 1 | Batched for a real-GPU review | Apache-2.0 GPU cloth simulation for three.js, posted to Codrops on 18 December 2026. A library rather than a part; a candidate for a fabric beat inside `scene-stage`. Garments from its reference are not included upstream. |
+| 7 | AllWeatherJS, 3D Marquee, Turn Me On | 1 | Not cloned | Listed in the round-up; no repository licence could be read from this run, so gate 1 cannot start. |
+
+**Composition test.** `scroll-formation` (signature) with `grain-light` on the opening and `text-emphasis/marker-sweep` in the copy between the two formations, under the Oakum & Lay sign system. 60.4 fps desktop, 60.7 fps phone, 0 ms long tasks, no overflow, no errors; reduced motion shows both second formations still, with no pins. It caught one defect in the part, fixed in the part: captions Flipped by scale were squashed as they changed width. Captions now only fade.
+
+**Rule added to `PART.md`.** Items must keep their aspect ratio between the two formations, or the picture stretches; the first build turned a buoy into an ellipse.
+
+**Result.** 1 admitted, 1 held, 4 batched for a real-GPU review, 3 not started. The library now holds 26 parts in 30 modules.

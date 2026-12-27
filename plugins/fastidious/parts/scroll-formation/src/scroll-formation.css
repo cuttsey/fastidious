@@ -1,0 +1,13 @@
+/* scroll-formation — the two formations are the host's own CSS (.sf-layout and .sf-layout.sf-to).
+   This file only prepares the part's own elements. */
+.sf-formation {
+  --sf-height: 100svh;
+  min-height: var(--sf-height);
+  display: grid;
+  place-items: center;
+}
+.sf-item,
+.sf-caption {
+  will-change: transform;
+  backface-visibility: hidden;
+}

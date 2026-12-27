@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scroll-formation — clean-room example (Oakum &amp; Lay, invented brand)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/libertinus-serif@5.3.0/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/libertinus-serif@5.3.0/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/hanken-grotesk@5.3.0/wght.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5.3.0/wght.css">
+<style id="fd-fonts">:root { --fd-display: 'Libertinus Serif', serif; --fd-body: 'Hanken Grotesk Variable', sans-serif; --fd-mono: 'Geist Mono Variable', monospace; } html { font-synthesis: none; }</style>
+<script type="importmap">
+{ "imports": {
+  "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/index.js",
+  "gsap/": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/"
+} }
+</script>
+<link rel="stylesheet" href="src/scroll-formation.css">
+<style>
+  /* Clean-room brand: an invented rope maker. Original procedural artwork from ../_example, not the demo's pictures. */
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #ebe3d2; color: #2a211b; font: 1.0625rem/1.55 var(--fd-body); }
+  .intro, .between, .outro { max-width: 40rem; padding: 22vh 6vw 14vh; }
+  .intro { max-width: none; }
+  .kicker { font: 500 .8rem/1 var(--fd-mono); letter-spacing: .04em; color: #7a2e2a; margin-bottom: 1.4rem; }
+  h1 { font: 400 clamp(3.2rem, 11vw, 10rem)/.9 var(--fd-display); letter-spacing: -.02em; max-width: 12ch; text-wrap: balance; }
+  h1 em { color: #7a2e2a; }
+  h2 { font: 400 clamp(2rem, 5vw, 3.6rem)/1 var(--fd-display); margin-bottom: 1rem; text-wrap: balance; }
+  p { max-width: 34em; text-wrap: pretty; }
+  .pic { display: block; background: #d8ccb4 center/cover no-repeat; border-radius: 2px; }
+
+  /* Formation one: the nine coils of a range on a table, then cut and laid side by side as one long strand. */
+  .range { width: min(56rem, 90vw); display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .range .sf-item { aspect-ratio: 4 / 3; }
+  .range.sf-to { width: 96vw; grid-template-columns: repeat(9, 1fr); gap: 3px; }
+
+  /* Formation two: the day's off-cuts thrown in a pile, then ruled into the order book. */
+  .pile { position: relative; width: min(40rem, 90vw); height: 70svh; }
+  .pile .sf-item { position: absolute; width: 46%; aspect-ratio: 8 / 5; left: 27%; top: 24%; box-shadow: 0 1px 0 #0002; }
+  .pile .sf-item:nth-child(1) { transform: translate(-38%, -30%) rotate(-11deg); }
+  .pile .sf-item:nth-child(2) { transform: translate(34%, -22%) rotate(7deg); }
+  .pile .sf-item:nth-child(3) { transform: translate(-22%, 26%) rotate(4deg); }
+  .pile .sf-item:nth-child(4) { transform: translate(30%, 34%) rotate(-6deg); }
+  .pile .sf-item:nth-child(5) { transform: translate(0, -4%) rotate(2deg); }
+  .pile.sf-to { width: 92vw; height: auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; }
+  .pile.sf-to .sf-item { position: static; width: 100%; transform: none; box-shadow: none; }
+
+  @media (max-width: 48em) {
+    .range.sf-to { grid-template-columns: repeat(3, 1fr); width: 70vw; gap: 2px; }
+    .pile.sf-to { grid-template-columns: repeat(2, 1fr); }
+  }
+  /* Captions sit in one place for both formations: the part only fades them in. */
+  .sf-formation { grid-template-rows: auto auto; align-content: center; gap: 1.5rem; }
+  .sf-caption { font: 500 .8rem/1.3 var(--fd-mono); justify-self: center; text-align: center; max-width: 34em; }
+  .sample { font: 500 .75rem/1.4 var(--fd-mono); color: #6b5d50; }
+</style>
+</head>
+<body>
+  <header class="intro">
+    <p class="kicker">Oakum &amp; Lay · rope walk · invented brand</p>
+    <h1>One fibre, <em>nine</em> ropes.</h1>
+    <p class="sample">Example content. Figures and products on this page are placeholders.</p>
+  </header>
+
+  <section class="sf-formation" aria-labelledby="range-caption">
+    <div class="sf-layout range">
+      <span class="sf-item pic" style="background-image:url(../_example/img/still-coil.jpg)" role="img" aria-label="Coil, three-strand"></span>
+      <span class="sf-item pic" style="background-image:url(../_example/img/rope.svg)" role="img" aria-label="Coil, four-strand"></span>
+      <span class="sf-item pic" style="background-image:url(../_example/img/still-hook.jpg)" role="img" aria-label="Coil, cable-laid"></span>
+      <span class="sf-item pic" style="background-image:url(../_example/img/iron.svg)" role="img" aria-label="Coil, hawser"></span>
+      <span class="sf-item pic" style="background-image:url(../_example/img/still-buoy.jpg)" role="img" aria-label="Coil, sennit"></span>
+      <span class="sf-item pic" style="background-image:url(../_example/img/tide.svg)" role="img" aria-label="Coil, plaited"></span>
+      <span class="sf-item pic" style="background-image:url(../_example/img/still-weights.jpg)" role="img" aria-label="Coil, braided"></span>
+      <span class="sf-item pic" style="background-image:url(../_example/img/still-coil.svg)" role="img" aria-label="Coil, shroud-laid"></span>
+      <span class="sf-item pic" style="background-image:url(../_example/img/still-hook.svg)" role="img" aria-label="Coil, water-laid"></span>
+    </div>
+    <p class="sf-caption" id="range-caption">Nine lays from one bale of hemp, laid end to end as one strand.</p>
+  </section>
+
+  <section class="between">
+    <h2>What is left over goes in the book.</h2>
+    <p>Every off-cut is measured and sold by the fathom. The pile becomes a list without a picture leaving the screen.</p>
+  </section>
+
+  <section class="sf-formation" aria-labelledby="pile-caption">
+    <div class="sf-layout pile">
+      <span class="sf-item pic" style="background-image:url(../_example/img/still-weights.jpg)" role="img" aria-label="Off-cut one"></span>
+      <span class="sf-item pic" style="background-image:url(../_example/img/still-coil.jpg)" role="img" aria-label="Off-cut two"></span>
+      <span class="sf-item pic" style="background-image:url(../_example/img/still-buoy.jpg)" role="img" aria-label="Off-cut three"></span>
+      <span class="sf-item pic" style="background-image:url(../_example/img/still-hook.jpg)" role="img" aria-label="Off-cut four"></span>
+      <span class="sf-item pic" style="background-image:url(../_example/img/rope.svg)" role="img" aria-label="Off-cut five"></span>
+    </div>
+    <p class="sf-caption" id="pile-caption">Five off-cuts, [fill in: length] each.</p>
+  </section>
+
+  <section class="outro">
+    <h2>Order by the fathom.</h2>
+    <p>[fill in: how to order]</p>
+  </section>
+
+<script type="module">
+  import { mountScrollFormation } from './src/scroll-formation.js';
+  document.querySelectorAll('.sf-formation').forEach((el, i) =>
+    mountScrollFormation(el, i === 0 ? { stagger: 0.03 } : { stagger: 0.08, distance: 250 }));
+</script>
+</body>
+</html>
