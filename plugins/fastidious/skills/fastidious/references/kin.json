@@ -12,5 +12,6 @@
   {"name": "Ibid.", "display": "Jost", "body": "Libertinus Serif", "fills": [], "corner": "square", "headline": "low left", "plates": 1, "loud": [[25, 75]]},
   {"name": "Lump", "display": "Modak", "body": "Baloo 2", "fills": ["#45cc63"], "corner": "round", "headline": "low left", "plates": 2, "loud": [[355, 31], [195, 24]]},
   {"name": "The slow bus", "display": "Londrina Solid", "body": "Delius", "fills": [], "corner": "uneven", "headline": null, "plates": 0, "loud": [[205, 67], [25, 18]]},
-  {"name": "Menhir", "display": "Big Shoulders Stencil", "body": "B612", "fills": ["#cf1b2f"], "corner": "square", "headline": "low left", "plates": 1, "loud": [[175, 98]]}
+  {"name": "Menhir", "display": "Big Shoulders Stencil", "body": "B612", "fills": ["#cf1b2f"], "corner": "square", "headline": "low left", "plates": 1, "loud": [[175, 98]]},
+  {"name": "Exposure", "display": "Young Serif", "body": "Familjen Grotesk", "fills": ["#0a2c5e", "#ff9d8a"], "corner": "slight", "headline": "middle centre", "plates": 0, "loud": []}
 ]}

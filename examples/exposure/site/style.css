@@ -98,3 +98,6 @@ footer{background:var(--night);color:var(--white);padding:56px clamp(16px,6.6vw,
 
 /* without JavaScript: a finished print to look at, the kits, and the notes */
 html:not(.js) :is(.print .set,.bench,.dials,.answer .set,.answer .go,dl,.place,.pay,.ask form,.letter,.quiet.leafy){display:none}html:not(.js) .paper{background:url(media/print-plain.webp) center/cover}html:not(.js) .kit{grid-template-columns:1fr 1.6fr 7em 10em}html:not(.js) .pick{padding-left:0}html:not(.js) .pick::before{display:none}html:not(.js) .verdict{width:44%}
+/* with motion turned off the big name scrolls up under the menu instead of flying into it, so the menu needs solid ground from the start */
+@media(prefers-reduced-motion:reduce){.bar::before,.bar nav::before{opacity:1}.bar nav{color:var(--ink)}}
+@media(min-width:1001px) and (max-width:1260px){.verdict{width:42%}}

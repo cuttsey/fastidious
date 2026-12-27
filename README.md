@@ -212,7 +212,7 @@ Five more travel with the skills that use them:
 
 ## Examples
 
-Every example is invented. None is a real business, and nothing in them is for sale.
+Every brand here is invented. None is a real business, and nothing in them is for sale. Exposure compares real products from other sellers and earns nothing from them.
 
 | Example | What it proves |
 | --- | --- |
@@ -224,6 +224,7 @@ Every example is invented. None is a real business, and nothing in them is for s
 | [How to be Jjan](examples/jjan-brand-book) | The brand book for that soda, unpacked like a debut album. Fourteen tracks of rules you can try: stick the logo, turn the members round, make a poster and see it on a street screen, then pack a real zip of files. Its pictures are AI-generated |
 | [Purl](examples/purl) | A website for an invented Cornish knitwear maker, itself one piece of knitting. Type a word and it is knitted into a jumper you can stretch, turn and unravel; choosing a yarn knits the page again. Its pictures and film are AI-generated |
 | [Ibid.](examples/ibid) | A website for an invented superintelligence company that shows its sources. Each full stop is a round picture of the work behind the sentence, and you can fall through fourteen of them, from a painted cave to a black hole. Four works of art turn into a possible future as you scroll. Light and dark. The works are real; the futures are AI-generated |
+| [Exposure](examples/exposure) | A chooser for plug-in balcony solar, made as a sun print. You lay your neighbours' rooftops across the sun's paths and the whole page prints deeper or paler with the sun you have. A paper flat fills with colour as far as the panel can run it, and the answer can be "Don't buy one". It ends with a letter asking your landlord. The brand is invented; the nine kits, their prices and the rules are real and dated. Its pictures are AI-generated |
 | [Menhir](examples/menhir) | A maker of fifteen-metre piloted robots. A filmed head turns to watch you, a lens shows the frame or the drawing beneath the armour, and a photographed suit comes apart as you scroll. Four questions suggest a suit, then parts, paint, name and temper are yours to change within real limits of weight and power, and two keys place a pretend order. Its pictures and films are AI-generated |
 | [The slow bus](examples/slow-bus) | A hand-inked parallax day. You drive a small blue bus by scrolling, from the breakfast table through a crooked town, rain, snow and a sunset to a camp fire. Six odd passengers can be picked up, four seasons repaint the land, more than 70 things answer a press, and it ends with a postcard to write. Its pictures and films are AI-generated |
 | [Lump](examples/lump) | A shop for an invented tub of soft clay, made of what it sells. You squash a live 3D lump, choose its clay and face, and it walks through the page and into the tub you order. Each clay repaints the valley, six tools print your label, and six grumpy residents can be cheered up. Its pictures and films are AI-generated |
