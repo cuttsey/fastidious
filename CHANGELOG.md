@@ -6,8 +6,9 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ### Added
 
-- `fastidious/scripts/kin.py`, and a `kin` gate in `gates.py`: Fastidious now remembers how earlier pages looked and fails a new one that shares their colours, faces or layout. `avoid` lists what is spent before designing, `remember` adds a page at hand-over, and `--given` lets a client's existing brand repeat. The shipped examples are the first entries, and they show why it was needed: a yellow is loud or on the buttons in seven of the last ten.
+- `fastidious/scripts/kin.py`, and a `kin` gate in `gates.py`: Fastidious now remembers how earlier pages looked and fails a new one that shares their colours, faces or layout. `avoid` lists what is spent before designing, `remember` adds a page at hand-over, and `--given` lets a client's existing brand repeat. The shipped examples are the first entries, and they show why it was needed: before the restyling below, a yellow was loud or on the buttons in seven of the last ten.
 - Tells T-31, the marigold button that models choose once purple is banned (eight of nine builds in the first blind test, by three makers), and T-32, the family resemblance.
+- Menhir, Lump and The slow bus were restyled to pass the `kin` gate: new type, action colour, buttons and layout for each, drawn from its own subject, over the same pictures. `scripts/check_examples.sh` now holds each of them to it.
 - The build card's shortlist of typefaces and the starter page's built-in look are gone. Drafts start grey, in a face and palette chosen for the sentence. `catalogue.py` and `direct.py` pass over faces and button colours already used.
 - `cast-director`: decides whether a brand needs a character or a hero object, which kind and in what style, then fixes it on a model sheet.
 - Three pinned skills join the crew: Antialgorithm, Visualize and see-through.

@@ -34,7 +34,7 @@ void main(){ vec2 e = 1.5 / px; float m = H(u), k = 44.; vec2 g = vec2(H(u + vec
   col = mix(col, vec3(1., .88, .5), smoothstep(.25, .9, dot(n.xy, normalize(vec2(-.7, .7)))) * .55); col = mix(col, vec3(.62, .87, 1.), smoothstep(.22, .9, dot(n.xy, normalize(vec2(.8, -.35)))) * .32);
   col += (hash(U) - .5) * .045 + (ns(U / 2.2) - .5) * .03; vec2 v = u - vec2(.32, .7); col = mix(col, hi, .22 * exp(-dot(v, v) * 3.)); gl_FragColor = vec4(col, 1.); }`;
 const KIND = { comb: 0, poker: 1, stamp: 2, star: 3, roller: 4, eyes: 5 };
-window.makeSlab = (canvas, { words = [], font = 'Chango', calm = false, busy = () => {} } = {}) => {
+window.makeSlab = (canvas, { words = [], font = 'Modak', calm = false, busy = () => {} } = {}) => {
   const gl = canvas.getContext('webgl2', { antialias: false, preserveDrawingBuffer: true }); if (!gl) return null;
   const half = gl.getExtension('EXT_color_buffer_half_float') || gl.getExtension('EXT_color_buffer_float'); gl.getExtension('OES_texture_half_float_linear');
   const make = (fs) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, fs]]) { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(o)); gl.attachShader(p, o); } gl.bindAttribLocation(p, 0, 'p'); gl.linkProgram(p); const u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n); } return { p, u }; };

@@ -55,13 +55,13 @@ function look() { // runs in the page
   p.on('dialog', d => d.dismiss().catch(() => {}));
   await p.goto(url, { waitUntil: 'load', timeout: 45000 }); await wait(1800); if (setup) { await p.evaluate(setup); await wait(500); }
   await p.evaluate(() => document.fonts.ready.then(() => 1));
-  const print = await p.evaluate(look), bins = new Array(36).fill(0); let strong = 0;
+  const print = await p.evaluate(look), bins = new Array(36).fill(0); let strong = 0, seen = 0;
   print.fills = print.fills.filter(h => { const [, s, v] = hsv(...[1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16))); return s > .3 && v > .3; }).slice(0, 5);
   const H = await p.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; return document.documentElement.scrollHeight; }), stops = Math.min(14, Math.ceil(H / 900));
   for (let i = 0; i < stops; i++) {
     await p.evaluate(y => scrollTo(0, y), i * Math.max(0, H - 900) / Math.max(1, stops - 1)); await wait(260); const d = PNG.sync.read(await p.screenshot()).data;
-    for (let k = 0; k < d.length; k += 52) { const [h, s, v] = hsv(d[k], d[k + 1], d[k + 2]); if (s > .55 && v > .6) { bins[Math.floor(h / 10) % 36]++; strong++; } }
+    for (let k = 0; k < d.length; k += 52) { seen++; const [h, s, v] = hsv(d[k], d[k + 1], d[k + 2]); if (s > .55 && v > .6) { bins[Math.floor(h / 10) % 36]++; strong++; } }
   }
-  print.loud = strong ? bins.map((n, i) => [i * 10 + 5, Math.round(100 * (n + bins[(i + 1) % 36] * .5 + bins[(i + 35) % 36] * .5) / strong)]).sort((a, b) => b[1] - a[1]).filter(([h], i, all) => !all.slice(0, i).some(([o]) => Math.min(Math.abs(h - o), 360 - Math.abs(h - o)) < 30)).filter(x => x[1] >= 12).slice(0, 3) : [];
+  print.loud = strong > seen * .01 ? /* less is only the coloured fringe on black lettering */ bins.map((n, i) => [i * 10 + 5, Math.round(100 * (n + bins[(i + 1) % 36] * .5 + bins[(i + 35) % 36] * .5) / strong)]).sort((a, b) => b[1] - a[1]).filter(([h], i, all) => !all.slice(0, i).some(([o]) => Math.min(Math.abs(h - o), 360 - Math.abs(h - o)) < 30)).filter(x => x[1] >= 12).slice(0, 3) : [];
   console.log(JSON.stringify(print)); await b.close();
 })().catch(e => { console.error('kin-print: ' + e.message.split('\n')[0]); process.exit(2); });

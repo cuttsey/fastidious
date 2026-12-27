@@ -7,7 +7,7 @@ Every picture and film was generated for this page through OpenRouter on 26 Dece
 | Valley, hills, props, letters, characters, tools, tubs, kitchen | GPT Image 2.6, one style sheet passed to every picture as a reference |
 | `tub.mp4`, `bed.mp4` and their picture sheets | Hailuo 3, seven seconds each, from a first and last frame |
 | `lump.js` | `make/lump.src.js` with three.js (MIT), bundled with esbuild |
-| `fonts/chango-*`, `fonts/figtree-*` | SIL Open Font Licence; the licences are beside the fonts |
+| `fonts/*` | Modak and Baloo 2, SIL Open Font Licence; the licences are beside the fonts |
 
 The characters are original. The style came from a reference picture supplied for the project, which is not included here.
 

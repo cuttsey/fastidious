@@ -15,7 +15,7 @@ A shop for one tub of soft clay. The shop, its prices and its residents are made
 | The order | Name, clay, count, email and postcode, with errors in plain words. The lump drops into the tub |
 | Bedtime | A second film takes the whole valley from day to night |
 
-**Look.** Coral, flamingo, blush, sky blue and custard, all taken from the generated pictures, so the page and the pictures share one set of colours. Headings are Chango, which is as fat as the clay. Text is Figtree.
+**Look.** Flamingo, coral and sky come from the generated pictures. Everything you press is leaf green, the one colour in the valley that stands against pink clay. Headings are Modak, a face as fat as dough and named after a dumpling; text is Baloo 2, from the same foundry. Buttons are pressed lumps, no two corners alike, and the tools stand on a clay shelf along the foot of the page. It first shipped with yellow buttons and floating panels, and was restyled because other examples had the same.
 
 **Fallbacks.** With reduced motion the walk stands still as four short notes. Without WebGL the lump is a picture. Without JavaScript the whole page can still be read. An upright phone gets each film as 32 frames on picture sheets.
 

@@ -13,6 +13,7 @@ cd "$(dirname "$0")/.."
 CHECK=plugins/fastidious/skills/fastidious/scripts/legibility-check.js
 INTERFACE=plugins/fastidious/skills/interface-director/scripts/interface-check.js
 STANDARD=plugins/fastidious/skills/fastidious/scripts/standard-check.js # the pages that set the standard must keep meeting it
+KIN=plugins/fastidious/skills/fastidious/scripts/kin.py # and the ones restyled to stop looking alike must stay apart
 PORT=${PORT:-8765}
 JOBS=${JOBS:-2}
 names=("$@")
@@ -30,7 +31,7 @@ pids=()
 check() { # path, then options; runs in the background until finish
   local url="http://127.0.0.1:$PORT/$1" log="$logs/${#pids[@]}"; shift
   while [ "$(jobs -rp | wc -l)" -gt "$JOBS" ]; do sleep 0.5; done # the server is one of the jobs
-  { echo "$url $*"; curl -fsS -o /dev/null "$url" && node "${TOOL:-$CHECK}" "$url" "$@"; } >"$log" 2>&1 &
+  { echo "$url $*"; curl -fsS -o /dev/null "$url" && if [ "${TOOL:-}" = "$KIN" ]; then python3 "$KIN" check "$url" "$@"; else node "${TOOL:-$CHECK}" "$url" "$@"; fi; } >"$log" 2>&1 &
   pids+=($!)
 }
 finish() { # waits for this example's checks, prints them in order and records any failure
@@ -97,7 +98,8 @@ for name in "${names[@]}"; do
       check lump/site/index.html --full --widths 390,1440 --heights 900 --setup "$(clay 1) ;; $(clay 2)"
       check lump/site/index.html --full --widths 390,1440 --heights 900 --setup "$(clay 3) ;; $(clay 4)"
       TOOL=$INTERFACE check lump/site/index.html
-      TOOL=$STANDARD check lump/site/index.html ;;
+      TOOL=$STANDARD check lump/site/index.html
+      TOOL=$KIN check lump/site/index.html --name "Lump" ;;
     slow-bus)
       check slow-bus/site/index.html --full --widths 390,820
       check slow-bus/site/index.html --full --widths 1110,1440
@@ -105,7 +107,8 @@ for name in "${names[@]}"; do
       check slow-bus/site/index.html --motion --widths 390 --heights 844 --setup "$(stop dawdle) ;; $(stop lanes) ;; $(stop pass) ;; $(stop sands) ;; $(stop nod)"
       check slow-bus/site/index.html --motion --widths 1440 --heights 700 --setup "$(stop dawdle) ;; $(stop lanes) ;; $(stop pass) ;; $(stop sands) ;; $(stop nod)"
       TOOL=$INTERFACE check slow-bus/site/index.html
-      TOOL=$STANDARD check slow-bus/site/index.html ;;
+      TOOL=$STANDARD check slow-bus/site/index.html
+      TOOL=$KIN check slow-bus/site/index.html --name "The slow bus" ;;
     menhir)
       check menhir/site/index.html --full --widths 390,820
       check menhir/site/index.html --full --widths 1110,1440
@@ -115,7 +118,8 @@ for name in "${names[@]}"; do
       check menhir/site/index.html --full --widths 1440 --heights 900 --setup "$(suit 2); $(tab part) ;; $(suit 3); $(tab paint) ;; $(tab mark)"
       check menhir/site/index.html --motion --widths 390,1440 --heights 900
       TOOL=$INTERFACE check menhir/site/index.html
-      TOOL=$STANDARD check menhir/site/index.html ;;
+      TOOL=$STANDARD check menhir/site/index.html
+      TOOL=$KIN check menhir/site/index.html --name "Menhir" ;;
     *) echo "Unknown example: $name"; exit 2 ;;
   esac
   finish

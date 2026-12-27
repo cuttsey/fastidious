@@ -8,7 +8,7 @@ Every picture and film was generated for this page through OpenRouter on 26 Dece
 | `cave.mp4`, `whale.mp4`, their stills and their picture sheets | Hailuo 3, seven seconds each, from a first and last frame |
 | `still-*.webp`, `first-*.webp` | Photographed from the ride itself |
 | `sound-kit.js` | The Fastidious part of the same name (MIT) |
-| `fonts/*` | Darumadrop One and Delius, SIL Open Font Licence; the licences are beside the fonts |
+| `fonts/*` | Londrina Solid and Delius, SIL Open Font Licence; the licences are beside the fonts |
 
 The characters and places are original. The style came from a reference picture supplied for the project, which is not included here.
 
