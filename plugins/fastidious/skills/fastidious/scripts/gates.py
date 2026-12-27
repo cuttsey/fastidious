@@ -10,6 +10,8 @@ A folder or file is served on a free local port, so nothing needs a server first
   interface   focus, forms, tables, charts, tap targets, spoken names and a 320-pixel window
   standard    the nine points of references/the-standard.md, as far as they can be measured: the subject large and
               answering the hand, sharp pictures, colour, a choice that changes the world, a real task
+  kin         whether the page repeats the colours, faces or layout of earlier pages (kin.py); --given says what the
+              client's own brand fixes, and --name leaves the page out of its own comparison
   shots       pictures of the first screen and the whole page at both widths, saved in DIR for you to look at
 Full logs are kept in DIR (default: a new temporary folder, printed at the end). --setup is passed to the browser
 gates, to open a dialog or switch a theme first. --source adds files for the scan; a folder's own HTML and CSS are
@@ -31,6 +33,7 @@ SKILLS = pathlib.Path(__file__).resolve().parents[2]
 LEGIBILITY = SKILLS / "fastidious" / "scripts" / "legibility-check.js"
 STANDARD = SKILLS / "fastidious" / "scripts" / "standard-check.js"
 INTERFACE = SKILLS / "interface-director" / "scripts" / "interface-check.js"
+KIN = SKILLS / "fastidious" / "scripts" / "kin.py"
 TELLS = SKILLS / "default-detector" / "scripts" / "tells.py"
 MODULES = pathlib.Path(os.environ.get("FASTIDIOUS_CACHE", pathlib.Path.home() / ".cache" / "fastidious")) / "node"
 LIMIT = int(os.environ.get("FASTIDIOUS_GATE_SECONDS", 240))  # for one gate; a page of forty screens needs most of it
@@ -124,6 +127,8 @@ def main():
     ap.add_argument("--out")
     ap.add_argument("--only", default="")
     ap.add_argument("--plain", action="store_true")
+    ap.add_argument("--given", default="")
+    ap.add_argument("--name", default="")
     a = ap.parse_args()
     path = pathlib.Path(a.target)
     if a.target.startswith(("http://", "https://", "file://")):
@@ -136,7 +141,7 @@ def main():
         ap.error(f"{a.target} is not a folder, a file or a URL")
     out = pathlib.Path(a.out or tempfile.mkdtemp(prefix="gates-"))
     out.mkdir(parents=True, exist_ok=True)
-    env, setup = node_env(), ["--setup", a.setup] if a.setup else []
+    env, setup = {**node_env(), "FASTIDIOUS_GATES": "1"}, ["--setup", a.setup] if a.setup else []
     legible = lambda *extra: ["node", str(LEGIBILITY), url, "--full", *extra, *setup]
     gates = {
         "interface": ["node", str(INTERFACE), url, *setup],
@@ -145,6 +150,7 @@ def main():
         "desk": legible("--widths", "1440", "--heights", "900"),
         "shots": ["node", "-e", SHOTS, url, str(out), a.setup],
         "standard": ["node", str(STANDARD), url, *setup],
+        "kin": [sys.executable, str(KIN), "check", url, "--given", a.given, "--name", a.name, *setup],
     }
     if a.plain:
         del gates["standard"]

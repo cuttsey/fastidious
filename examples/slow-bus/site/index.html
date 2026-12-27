@@ -7,13 +7,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="One small blue bus, one unhurried day. Scroll to drive from the breakfast table to the stars, pick up whoever is waiting, and send a postcard home.">
 <meta name="theme-color" content="#f6e7c9">
-<link rel="preload" href="fonts/darumadrop-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/londrina-solid.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg stroke='%2317130f' stroke-width='2'%3E%3Cpath fill='%235a93bf' d='M3 8q0-3 4-3h17q3 0 4 6l1 6v7H3z'/%3E%3Cpath fill='%23fdf3e7' d='M7 9h5v6H7zM15 9h5v6h-5z'/%3E%3Ccircle fill='%23fdf3e7' cx='9' cy='24' r='4'/%3E%3Ccircle fill='%23fdf3e7' cx='23' cy='24' r='4'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'createImageBitmap' in window && document.createElement('canvas').getContext('webgl2')) document.documentElement.classList.add('rides'); document.documentElement.classList.add('js');</script>
 </head>
 <body>
 <a class="skip" href="#post">Skip the ride, send a postcard</a>
+<header class="ride-only"><a class="home" href="#table"><img src="media/title.webp" alt="The slow bus" width="1472" height="1012"></a></header>
 <main>
 <div class="track">
   <div class="stage">
@@ -25,7 +26,7 @@
   </div>
   <section id="table" class="stop on">
     <img class="still" src="media/still-table.webp" alt="A small blue bus parked on a breakfast table between a sleepy teacup and a wobbling stack of toast." width="1600" height="1000">
-    <div class="intro"><h1><img src="media/title.webp" alt="The slow bus" width="1477" height="922"></h1><div class="ticket"><p>One small bus. One unhurried day. <b class="ride-only">Scroll to drive, and touch anything you like.</b></p><button class="go ride-only" data-do="auto" type="button">Or put your feet up</button></div></div>
+    <div class="intro"><h1><img src="media/title.webp" alt="The slow bus" width="1472" height="1012"></h1><div class="ticket"><p>One small bus. One unhurried day. <b class="ride-only">Scroll to drive, and touch anything you like.</b></p><button class="go ride-only" data-do="auto" type="button">Or put your feet up</button></div></div>
   </section>
   <section id="dawdle" class="stop"><img class="still" src="media/still-dawdle.webp" alt="The bus in a crooked town of tall, leaning, flower-covered houses." width="1600" height="1000" loading="lazy">
     <div class="card"><p class="when">9:15</p><h2>Dawdle</h2><p>The houses lean in so that nobody has to shout.</p></div></section>
@@ -60,7 +61,7 @@
     </form>
     <figure class="easel"><canvas class="card-face" width="1500" height="1130" role="img" aria-label="Your postcard"></canvas></figure>
   </div>
-  <footer><img src="media/bus-small.webp" alt="" width="300" height="193" loading="lazy"><p>The slow bus runs daily, more or less. It’s an invented service, drawn for this page.</p></footer>
+  <footer><img src="media/title.webp" alt="The slow bus" width="1472" height="1012" loading="lazy"><p>It runs daily, more or less. It’s an invented service, drawn for this page.</p></footer>
 </section>
 </main>
 

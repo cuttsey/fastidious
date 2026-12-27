@@ -23,6 +23,7 @@ One line per part; variants listed under their concept. Read the part's `PART.md
 | [`hero-slideshow`](hero-slideshow/PART.md) | Full-bleed objects one at a time; four transitions with distinct characters | hold, manipulate | 2 | signature | low | MIT (Codrops) |
 | [`process-curve`](process-curve/PART.md) | A real process curve draws on scroll with a big live readout | manipulate, reveal | 2 | signature | low | MIT (Fastidious) |
 | [`grain-light`](grain-light/PART.md) | Film grain and a drifting soft light: depth without 3D | depth, rest | 1 | supporting | very low | MIT (Fastidious) |
+| [`homing-mark`](homing-mark/PART.md) | Shrinks the first screen's big logo into the header, where it stays: one logo, one place at a time | hold, manipulate | 1 | supporting | very low | MIT (Fastidious) |
 | [`sound-kit`](sound-kit/PART.md) | Gives everything the sound of what it is made of, silent until asked | manipulate | 1 | supporting | very low | MIT (Fastidious) |
 | [`live-status`](live-status/PART.md) | One honest line about now: open, closing soon, closed until… | rest | 1 | supporting | very low | MIT (Fastidious) |
 

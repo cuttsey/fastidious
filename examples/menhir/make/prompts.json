@@ -1,0 +1,444 @@
+{
+ "pictures": [
+  {
+   "name": "ani1",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "4K",
+   "refs": [
+    "g/full1/full1.png"
+   ],
+   "cost": 0.129573,
+   "prompt": "Edit image 1. Keep the camera, framing, size, pose, outline and every panel in an identical position to the pixel. Change only the medium: redraw it as aand-drawn cel animation frame in the manner of a lavish early-1990s science-fiction film: confident clean ink lines of varied weight, two-tone hard-edged cel shadows with a third highlight tone, painted gouache background, rich saturated colour, fine film grain. No words, no speech bubbles, no logos, no watermark. Same colours but purer and brighter. Only the robot, isolated on a fully transparent background."
+  },
+  {
+   "name": "ani2",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "4K",
+   "refs": [
+    "g/full2/full2.png"
+   ],
+   "cost": 0.1305855,
+   "prompt": "Edit image 1. Keep the camera, framing, size, pose, outline and every panel in an identical position to the pixel. Change only the medium: redraw it as aand-drawn cel animation frame in the manner of a lavish early-1990s science-fiction film: confident clean ink lines of varied weight, two-tone hard-edged cel shadows with a third highlight tone, painted gouache background, rich saturated colour, fine film grain. No words, no speech bubbles, no logos, no watermark. Same colours but purer and brighter. Only the robot, isolated on a fully transparent background."
+  },
+  {
+   "name": "ani3",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "4K",
+   "refs": [
+    "g/full3/full3.png"
+   ],
+   "cost": 0.1233705,
+   "prompt": "Edit image 1. Keep the camera, framing, size, pose, outline and every panel in an identical position to the pixel. Change only the medium: redraw it as aand-drawn cel animation frame in the manner of a lavish early-1990s science-fiction film: confident clean ink lines of varied weight, two-tone hard-edged cel shadows with a third highlight tone, painted gouache background, rich saturated colour, fine film grain. No words, no speech bubbles, no logos, no watermark. Same colours but purer and brighter. Only the robot, isolated on a fully transparent background."
+  },
+  {
+   "name": "bust1",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "4K",
+   "refs": [
+    "g/r1/r1.jpg"
+   ],
+   "cost": 0.1226955,
+   "prompt": "Exactly the same robot as in image 1, same head design, armour, colours and wear. New camera: close portrait of its head, neck, both shoulders and upper chest only, seen straight from the front at its own eye level, shoulders square to the camera, head facing exactly into the lens, looking at us. The head is in the exact centre of the wide frame and about half the frame height, the chest runs out of the bottom edge. Extremely detailed optics with glowing depth inside the glass. Isolated on a fully transparent background, no scenery, crisp clean edges. Real photograph, medium format digital, razor sharp to the smallest bolt. No readable words, no logos, no watermark."
+  },
+  {
+   "name": "bust2",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "4K",
+   "refs": [
+    "g/r2/r2.jpg"
+   ],
+   "cost": 0.127158,
+   "prompt": "Exactly the same robot as in image 1, same head design, armour, colours and wear. New camera: close portrait of its head, neck, both shoulders and upper chest only, seen straight from the front at its own eye level, shoulders square to the camera, head facing exactly into the lens, looking at us. The head is in the exact centre of the wide frame and about half the frame height, the chest runs out of the bottom edge. Extremely detailed optics with glowing depth inside the glass. Isolated on a fully transparent background, no scenery, crisp clean edges. Real photograph, medium format digital, razor sharp to the smallest bolt. No readable words, no logos, no watermark."
+  },
+  {
+   "name": "bust3",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "4K",
+   "refs": [
+    "g/r3/r3.jpg"
+   ],
+   "cost": 0.1224105,
+   "prompt": "Exactly the same robot as in image 1, same head design, armour, colours and wear. New camera: close portrait of its head, neck, both shoulders and upper chest only, seen straight from the front at its own eye level, shoulders square to the camera, head facing exactly into the lens, looking at us. The head is in the exact centre of the wide frame and about half the frame height, the chest runs out of the bottom edge. Extremely detailed optics with glowing depth inside the glass. Isolated on a fully transparent background, no scenery, crisp clean edges. Real photograph, medium format digital, razor sharp to the smallest bolt. No readable words, no logos, no watermark."
+  },
+  {
+   "name": "city",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "4K",
+   "refs": [],
+   "cost": 0.1250955,
+   "prompt": "Wide view at night in the rain of a dense harbour city built among black basalt columns, streets of warm windows, wet road reflecting coral, teal and amber light, a broad empty square in front. No people, no robots, no vehicles. Horizon low, the middle and lower centre calm and open so that a giant can stand there. Real photograph, medium format digital, razor sharp to the smallest bolt. No readable words, no logos, no watermark."
+  },
+  {
+   "name": "egg",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "4K",
+   "refs": [
+    "g/full3/full3.png"
+   ],
+   "cost": 0.130038,
+   "prompt": "A giant robot hand, bone ceramic with copper knuckles and plum panels like image 1, each finger as long as a person, holds one ordinary brown hen's egg perfectly unbroken between the very tips of finger and thumb. Dark plum laboratory, a mint light from the left, macro detail, wide empty space on the left. Real photograph, medium format digital, razor sharp. No readable words, no logos, no watermark."
+  },
+  {
+   "name": "full1",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "4K",
+   "refs": [
+    "g/r1/r1.jpg"
+   ],
+   "cost": 0.1217145,
+   "prompt": "Exactly the same robot as in image 1: same design, armour panels, colours, wear, pose, proportions and camera angle. Remove the hangar completely. The whole robot from the top of its head to its feet, large in the frame. Isolated on a fully transparent background: no floor, no hangar, no shadow, nothing cropped, crisp clean edges. Real photograph, medium format digital, razor sharp to the smallest bolt. No readable words, no logos, no watermark."
+  },
+  {
+   "name": "full2",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "4K",
+   "refs": [
+    "g/r2/r2.jpg"
+   ],
+   "cost": 0.1231395,
+   "prompt": "Exactly the same robot as in image 1: same design, armour panels, colours, wear, pose, proportions and camera angle. Remove the hangar completely. The whole robot from the top of its head to its feet, large in the frame. Isolated on a fully transparent background: no floor, no hangar, no shadow, nothing cropped, crisp clean edges. Real photograph, medium format digital, razor sharp to the smallest bolt. No readable words, no logos, no watermark."
+  },
+  {
+   "name": "full3",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "4K",
+   "refs": [
+    "g/r3/r3.jpg"
+   ],
+   "cost": 0.123363,
+   "prompt": "Exactly the same robot as in image 1: same design, armour panels, colours, wear, pose, proportions and camera angle. Remove the hangar completely. The whole robot from the top of its head to its feet, large in the frame. Isolated on a fully transparent background: no floor, no hangar, no shadow, nothing cropped, crisp clean edges. Real photograph, medium format digital, razor sharp to the smallest bolt. No readable words, no logos, no watermark."
+  },
+  {
+   "name": "glass",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "4K",
+   "refs": [],
+   "cost": 0.1233825,
+   "prompt": "Wide view of a desert of rose and rust dunes with fields of green natural glass shards, a dust wall towering in the distance, hard late sun, long shadows, a pale daytime moon. No people, no robots, no vehicles. Horizon low, the middle and lower centre calm and open so that a giant can stand there. Real photograph, medium format digital, razor sharp to the smallest bolt. No readable words, no logos, no watermark."
+  },
+  {
+   "name": "ice",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "4K",
+   "refs": [],
+   "cost": 0.12495,
+   "prompt": "Wide view of a polar station: blue-white ice shelf, a deep turquoise crevasse, black basalt peaks, low pink sun with a halo, blowing snow, small orange-lit huts far away. No people, no robots, no vehicles. Horizon low, the middle and lower centre calm and open so that a giant can stand there. Real photograph, medium format digital, razor sharp to the smallest bolt. No readable words, no logos, no watermark."
+  },
+  {
+   "name": "in1",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "4K",
+   "refs": [
+    "g/full1/full1.png"
+   ],
+   "cost": 0.1247295,
+   "prompt": "Edit image 1. Keep the camera, framing, size, pose, outline and position identical to the pixel. Change only one thing: every outer armour plate has become completely removed, showing the machine underneath in the same pose: black and gunmetal skeleton frame, thick bundles of copper-wound cable muscle, turbine core glowing in the chest, a small spherical pilot's cockpit pod with a seat in the upper chest, spinal column, pistons, coolant pipes in mint and amber, bare head mechanism with its lenses, finger bones. Beautiful precise engineering. Isolated on a fully transparent background. Real photograph, medium format digital, razor sharp. No readable words, no logos, no watermark."
+  },
+  {
+   "name": "in2",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "4K",
+   "refs": [
+    "g/full2/full2.png"
+   ],
+   "cost": 0.1293285,
+   "prompt": "Edit image 1. Keep the camera, framing, size, pose, outline and position identical to the pixel. Change only one thing: every outer armour plate has become completely removed, showing the machine underneath in the same pose: black and gunmetal skeleton frame, thick bundles of copper-wound cable muscle, turbine core glowing in the chest, a small spherical pilot's cockpit pod with a seat in the upper chest, spinal column, pistons, coolant pipes in mint and amber, bare head mechanism with its lenses, finger bones. Beautiful precise engineering. Isolated on a fully transparent background. Real photograph, medium format digital, razor sharp. No readable words, no logos, no watermark."
+  },
+  {
+   "name": "in3",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "4K",
+   "refs": [
+    "g/full3/full3.png"
+   ],
+   "cost": 0.124356,
+   "prompt": "Edit image 1. Keep the camera, framing, size, pose, outline and position identical to the pixel. Change only one thing: every outer armour plate has become completely removed, showing the machine underneath in the same pose: black and gunmetal skeleton frame, thick bundles of copper-wound cable muscle, turbine core glowing in the chest, a small spherical pilot's cockpit pod with a seat in the upper chest, spinal column, pistons, coolant pipes in mint and amber, bare head mechanism with its lenses, finger bones. Beautiful precise engineering. Isolated on a fully transparent background. Real photograph, medium format digital, razor sharp. No readable words, no logos, no watermark."
+  },
+  {
+   "name": "jump1",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "4K",
+   "refs": [
+    "g/full1/full1.png"
+   ],
+   "cost": 0.1338165,
+   "prompt": "The green scout robot of image 1 crouches on the very edge of a high basalt cliff at night, seen from the side and slightly behind, one hand on the rock, blades folded, visor glowing amber, thruster nozzles starting to glow at its calves; a sea of moonlit cloud below, a huge ringed moon ahead at the right. The robot is at the left third. Hand-drawn cel animation frame in the manner of a lavish early-1990s science-fiction film: confident clean ink lines of varied weight, two-tone hard-edged cel shadows with a third highlight tone, painted gouache background, rich saturated colour, fine film grain. No words, no speech bubbles, no logos, no watermark."
+  },
+  {
+   "name": "jump1b",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "4K",
+   "refs": [
+    "g/jump1/jump1.jpg"
+   ],
+   "cost": 0.121356,
+   "prompt": "Edit image 1. Keep everything identical to the pixel: camera, robot, pose, drawing style, background. Change only this: the robot's helmet has two thin upright blades. Remove the farther, left one completely, showing night sky and plain helmet there. Keep only the single blade above the round ear disc nearest to us."
+  },
+  {
+   "name": "jump2",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "4K",
+   "refs": [
+    "g/jump1b/jump1b.jpg",
+    "g/ani1/ani1.png"
+   ],
+   "cost": 0.1338285,
+   "prompt": "The next moment of the scene in image 1, same drawing style, same night, same ringed moon and sea of cloud: the same green scout robot now flies high above the clouds, body stretched out in a powerful dive toward the right, seen from the side and slightly below, its long folded blades opened wide as wings, blue-white thruster flames streaming from calves and back, vapour trailing from the wing tips, the cliff tiny far below at the left. Helmet has only ONE blade, behind one ear, and no other fins. The robot is large, in the centre."
+  },
+  {
+   "name": "lens",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "4K",
+   "refs": [
+    "g/bust2/bust2.png"
+   ],
+   "cost": 0.133818,
+   "prompt": "A technician in a white hood polishes the enormous round amber glass camera lens of the robot head in image 1 with a small cloth, their whole body reflected upside down in the glass, the lens taller than they are, gunmetal and marigold surroundings, soft workshop light. Real photograph, medium format digital, razor sharp. No readable words, no logos, no watermark."
+  },
+  {
+   "name": "look1L",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "2K",
+   "refs": [
+    "g/bust1/bust1.png"
+   ],
+   "cost": 0.0650685,
+   "prompt": "Exactly the same robot as in image 1, same camera, framing, scale, shoulders, chest, light and wear. Change only the head: it has turned on its neck about 45 degrees toward the LEFT edge of the picture, so that we see it in three-quarter view, its optics looking that way; neck cables twist slightly. Zoomed out very slightly so both complete shoulder guards are fully inside the frame. Isolated on a fully transparent background, crisp clean edges. Real photograph, medium format digital, razor sharp. No readable words, no logos, no watermark."
+  },
+  {
+   "name": "look1R",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "2K",
+   "refs": [
+    "g/bust1/bust1.png"
+   ],
+   "cost": 0.061596,
+   "prompt": "Exactly the same robot as in image 1, same camera, framing, scale, shoulders, chest, light and wear. Change only the head: it has turned on its neck about 45 degrees toward the RIGHT edge of the picture, so that we see it in three-quarter view, its optics looking that way; neck cables twist slightly. Zoomed out very slightly so both complete shoulder guards are fully inside the frame. Isolated on a fully transparent background, crisp clean edges. Real photograph, medium format digital, razor sharp. No readable words, no logos, no watermark."
+  },
+  {
+   "name": "look2L",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "2K",
+   "refs": [
+    "g/bust2/bust2.png"
+   ],
+   "cost": 0.0620085,
+   "prompt": "Exactly the same robot as in image 1, same camera, framing, scale, shoulders, chest, light and wear. Change only the head: it has turned on its neck about 45 degrees toward the LEFT edge of the picture, so that we see it in three-quarter view, its optics looking that way; neck cables twist slightly. Zoomed out very slightly so both complete shoulder guards are fully inside the frame. Isolated on a fully transparent background, crisp clean edges. Real photograph, medium format digital, razor sharp. No readable words, no logos, no watermark."
+  },
+  {
+   "name": "look2R",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "2K",
+   "refs": [
+    "g/bust2/bust2.png"
+   ],
+   "cost": 0.0595785,
+   "prompt": "Exactly the same robot as in image 1, same camera, framing, scale, shoulders, chest, light and wear. Change only the head: it has turned on its neck about 45 degrees toward the RIGHT edge of the picture, so that we see it in three-quarter view, its optics looking that way; neck cables twist slightly. Zoomed out very slightly so both complete shoulder guards are fully inside the frame. Isolated on a fully transparent background, crisp clean edges. Real photograph, medium format digital, razor sharp. No readable words, no logos, no watermark."
+  },
+  {
+   "name": "look3L",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "2K",
+   "refs": [
+    "g/bust3/bust3.png"
+   ],
+   "cost": 0.0619185,
+   "prompt": "Exactly the same robot as in image 1, same camera, framing, scale, shoulders, chest, light and wear. Change only the head: it has turned on its neck about 45 degrees toward the LEFT edge of the picture, so that we see it in three-quarter view, its optics looking that way; neck cables twist slightly. Zoomed out very slightly so both complete shoulder guards are fully inside the frame. Isolated on a fully transparent background, crisp clean edges. Real photograph, medium format digital, razor sharp. No readable words, no logos, no watermark."
+  },
+  {
+   "name": "look3R",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "2K",
+   "refs": [
+    "g/bust3/bust3.png"
+   ],
+   "cost": 0.065856,
+   "prompt": "Exactly the same robot as in image 1, same camera, framing, scale, shoulders, chest, light and wear. Change only the head: it has turned on its neck about 45 degrees toward the RIGHT edge of the picture, so that we see it in three-quarter view, its optics looking that way; neck cables twist slightly. Zoomed out very slightly so both complete shoulder guards are fully inside the frame. Isolated on a fully transparent background, crisp clean edges. Real photograph, medium format digital, razor sharp. No readable words, no logos, no watermark."
+  },
+  {
+   "name": "map1",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "2K",
+   "refs": [
+    "g/full1/full1.png"
+   ],
+   "cost": 0.082074,
+   "prompt": "Edit image 1 into a segmentation map. Keep the outline, position, size and framing identical to the pixel. Fill each part with ONE flat, solid, unshaded colour, no lines, no texture, no shading, no anti-aliased glow: head and neck = pure red #ff0000; chest, collar and abdomen = pure green #00ff00; hip and pelvis armour = pure blue #0000ff; shoulder guard on the LEFT side of the picture = yellow #ffff00; shoulder guard on the RIGHT side of the picture = magenta #ff00ff; whole arm from below the shoulder guard to the wrist including anything mounted on the forearm, LEFT side of the picture = cyan #00ffff; the same arm on the RIGHT side = orange #ff8000; hand on the LEFT side = white #ffffff; hand on the RIGHT side = mid grey #808080; thigh on the LEFT side = purple #8000ff; thigh on the RIGHT side = lime #80ff00; knee, shin and foot on the LEFT side = teal #008080; knee, shin and foot on the RIGHT side = brown #804000; anything mounted on the back (wings, blades, engines, extra arms, winch) = pink #ff80c0. Background pure black #000000."
+  },
+  {
+   "name": "map2",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "2K",
+   "refs": [
+    "g/full2/full2.png"
+   ],
+   "cost": 0.092523,
+   "prompt": "Edit image 1 into a segmentation map. Keep the outline, position, size and framing identical to the pixel. Fill each part with ONE flat, solid, unshaded colour, no lines, no texture, no shading, no anti-aliased glow: head and neck = pure red #ff0000; chest, collar and abdomen = pure green #00ff00; hip and pelvis armour = pure blue #0000ff; shoulder guard on the LEFT side of the picture = yellow #ffff00; shoulder guard on the RIGHT side of the picture = magenta #ff00ff; whole arm from below the shoulder guard to the wrist including anything mounted on the forearm, LEFT side of the picture = cyan #00ffff; the same arm on the RIGHT side = orange #ff8000; hand on the LEFT side = white #ffffff; hand on the RIGHT side = mid grey #808080; thigh on the LEFT side = purple #8000ff; thigh on the RIGHT side = lime #80ff00; knee, shin and foot on the LEFT side = teal #008080; knee, shin and foot on the RIGHT side = brown #804000; anything mounted on the back (wings, blades, engines, extra arms, winch) = pink #ff80c0. Background pure black #000000."
+  },
+  {
+   "name": "map3",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "2K",
+   "refs": [
+    "g/full3/full3.png"
+   ],
+   "cost": 0.069483,
+   "prompt": "Edit image 1 into a segmentation map. Keep the outline, position, size and framing identical to the pixel. Fill each part with ONE flat, solid, unshaded colour, no lines, no texture, no shading, no anti-aliased glow: head and neck = pure red #ff0000; chest, collar and abdomen = pure green #00ff00; hip and pelvis armour = pure blue #0000ff; shoulder guard on the LEFT side of the picture = yellow #ffff00; shoulder guard on the RIGHT side of the picture = magenta #ff00ff; whole arm from below the shoulder guard to the wrist including anything mounted on the forearm, LEFT side of the picture = cyan #00ffff; the same arm on the RIGHT side = orange #ff8000; hand on the LEFT side = white #ffffff; hand on the RIGHT side = mid grey #808080; thigh on the LEFT side = purple #8000ff; thigh on the RIGHT side = lime #80ff00; knee, shin and foot on the LEFT side = teal #008080; knee, shin and foot on the RIGHT side = brown #804000; anything mounted on the back (wings, blades, engines, extra arms, winch) = pink #ff80c0. Background pure black #000000."
+  },
+  {
+   "name": "muscle",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "4K",
+   "refs": [],
+   "cost": 0.1296285,
+   "prompt": "Extreme close-up of two gloved hands at a loom weaving a thick artificial muscle for a giant robot out of hundreds of fine copper and black fibres, plum-coloured silk tie threads, warm bench light against deep plum darkness, macro lens. Real photograph, medium format digital, razor sharp. No readable words, no logos, no watermark."
+  },
+  {
+   "name": "p1",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "4K",
+   "refs": [
+    "g/full1/full1.png"
+   ],
+   "cost": 0.1222455,
+   "prompt": "The green scout robot of image 1 sprints along a narrow basalt ridge, leaning hard, blades spread, one hand touching the rock, ahead of a towering boiling ash cloud lit orange inside; a line of small trucks with headlights escapes on the road below. Extreme dynamic wide-angle foreshortening, speed lines of dust. Hand-drawn cel animation frame in the manner of a lavish early-1990s science-fiction film: confident clean ink lines of varied weight, two-tone hard-edged cel shadows with a third highlight tone, painted gouache background, rich saturated colour, fine film grain. No words, no speech bubbles, no logos, no watermark."
+  },
+  {
+   "name": "p1b",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "4K",
+   "refs": [
+    "g/p1/p1.jpg"
+   ],
+   "cost": 0.121743,
+   "prompt": "Edit image 1. Keep everything identical to the pixel: camera, robot, pose, drawing style, background. Change only this: the robot's helmet has two thin upright blades. Remove the one on the left of the picture completely, leaving a plain round ear disc there. Keep only the single blade on the right."
+  },
+  {
+   "name": "p2",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "4K",
+   "refs": [
+    "g/full2/full2.png"
+   ],
+   "cost": 0.132735,
+   "prompt": "Seen from behind a crowd of townspeople with bundles and lanterns: the gunmetal and marigold robot of image 1 kneels in front of them with its two tall forearm shields locked together, holding back a black wave of ash and rock that splits around it on both sides, amber light through the gaps. Hand-drawn cel animation frame in the manner of a lavish early-1990s science-fiction film: confident clean ink lines of varied weight, two-tone hard-edged cel shadows with a third highlight tone, painted gouache background, rich saturated colour, fine film grain. No words, no speech bubbles, no logos, no watermark."
+  },
+  {
+   "name": "p3",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "4K",
+   "refs": [
+    "g/full3/full3.png"
+   ],
+   "cost": 0.1192635,
+   "prompt": "The bone and plum rescuer robot of image 1, waist deep in a rough teal night sea, holds a small red fishing boat safely in its two lower hands while its two back arms hold up floodlights in the rain; the crew look up at its gentle glowing face. Hand-drawn cel animation frame in the manner of a lavish early-1990s science-fiction film: confident clean ink lines of varied weight, two-tone hard-edged cel shadows with a third highlight tone, painted gouache background, rich saturated colour, fine film grain. No words, no speech bubbles, no logos, no watermark."
+  },
+  {
+   "name": "p4",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "4K",
+   "refs": [],
+   "cost": 0.1204965,
+   "prompt": "Close portrait of a pilot in a small round cockpit: an original character, a calm woman in her fifties with cropped silver hair, a scar through one eyebrow, a dark green flight suit with a high collar, amber instrument light on her face, hands on two worn levers, a small knitted bird hanging from a switch, stars in the glass. Hand-drawn cel animation frame in the manner of a lavish early-1990s science-fiction film: confident clean ink lines of varied weight, two-tone hard-edged cel shadows with a third highlight tone, painted gouache background, rich saturated colour, fine film grain. No words, no speech bubbles, no logos, no watermark."
+  },
+  {
+   "name": "press",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "4K",
+   "refs": [
+    "g/bust1/bust1.png"
+   ],
+   "cost": 0.125067,
+   "prompt": "Inside an armour foundry: a curved ceramic-steel shoulder plate the size of a van, glowing deep orange at its edges, lifted out of a giant hydraulic press by chains, sparks and steam, two workers in copper-coloured heat suits, teal shadows, the finished green plates of image 1 racked behind. Real photograph, medium format digital, razor sharp. No readable words, no logos, no watermark."
+  },
+  {
+   "name": "r1",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "2K",
+   "refs": [],
+   "cost": 0.06726,
+   "prompt": "An ORIGINAL giant piloted battle robot, twenty metres tall, unmistakably a ROBOT: heroic athletic humanoid proportions, broad chest, narrow waist, long powerful legs, big armoured forearms and articulated five-finger mechanical hands. Hard-surface industrial design at the level of the best film robots and Japanese mechanical design: many layered, interlocking armour panels with visible seams, sliding plates, exposed pistons, actuators, cable bundles, turbines and vents, crisp chamfered edges, thruster nozzles on the calves and back, warning stencils, decals and tally marks, chipped paint, oil and soot weathering. It must NOT resemble any existing robot or franchise: NO V-shaped forehead fin or horns, NO samurai-style face or mouth plate, NO white-blue-red-yellow colour scheme, NO car or truck parts, NO animal parts. HEAD: a sleek narrow helmet with one continuous wraparound amber glass visor band, a second small round sensor lens at the temple and a swept-back comms blade behind one ear only. Lean, fast scout: long shins, tapered waist, folded blade-like radiator wings low on the back, an over-sized shoulder guard on ONE side only. Colours: deep verdigris green armour, pale bone secondary plates, black frame, amber lights, small rust-rose accents. Full body, whole figure inside the frame with space around it, standing in a confident pose, three-quarter front view from low down, on wet concrete in a vast pale hazy hangar. Real photograph of a real full-size machine, medium format digital, razor sharp to the smallest bolt, large soft key light from the upper left and a crisp cool rim light. No readable words, no logos, no watermark."
+  },
+  {
+   "name": "r2",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "2K",
+   "refs": [],
+   "cost": 0.064332,
+   "prompt": "An ORIGINAL giant piloted battle robot, twenty metres tall, unmistakably a ROBOT: heroic athletic humanoid proportions, broad chest, narrow waist, long powerful legs, big armoured forearms and articulated five-finger mechanical hands. Hard-surface industrial design at the level of the best film robots and Japanese mechanical design: many layered, interlocking armour panels with visible seams, sliding plates, exposed pistons, actuators, cable bundles, turbines and vents, crisp chamfered edges, thruster nozzles on the calves and back, warning stencils, decals and tally marks, chipped paint, oil and soot weathering. It must NOT resemble any existing robot or franchise: NO V-shaped forehead fin or horns, NO samurai-style face or mouth plate, NO white-blue-red-yellow colour scheme, NO car or truck parts, NO animal parts. HEAD: a low broad armoured helmet set deep between the shoulders, with a cluster of three round amber camera lenses of different sizes behind a slotted guard. Heavy defender: huge stepped shoulder armour, thick segmented thighs, a tall two-part folding shield mounted on each forearm. Colours: gunmetal and basalt black armour, wide marigold amber panels, bone stencils, copper pistons. Full body, whole figure inside the frame with space around it, standing in a confident pose, three-quarter front view from low down, on wet concrete in a vast pale hazy hangar. Real photograph of a real full-size machine, medium format digital, razor sharp to the smallest bolt, large soft key light from the upper left and a crisp cool rim light. No readable words, no logos, no watermark."
+  },
+  {
+   "name": "r3",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "2K",
+   "refs": [],
+   "cost": 0.059205,
+   "prompt": "An ORIGINAL giant piloted battle robot, twenty metres tall, unmistakably a ROBOT: heroic athletic humanoid proportions, broad chest, narrow waist, long powerful legs, big armoured forearms and articulated five-finger mechanical hands. Hard-surface industrial design at the level of the best film robots and Japanese mechanical design: many layered, interlocking armour panels with visible seams, sliding plates, exposed pistons, actuators, cable bundles, turbines and vents, crisp chamfered edges, thruster nozzles on the calves and back, warning stencils, decals and tally marks, chipped paint, oil and soot weathering. It must NOT resemble any existing robot or franchise: NO V-shaped forehead fin or horns, NO samurai-style face or mouth plate, NO white-blue-red-yellow colour scheme, NO car or truck parts, NO animal parts. HEAD: a smooth rounded helmet with two narrow horizontal cyan-white optics one above the other, and a clear dome over a gyroscope at the crown. Engineer and rescuer: a second pair of slim folded working arms on the back, cargo rails, winch at the hip, floodlights on the shoulders. Colours: pale bone ceramic armour, plum-aubergine panels, bright copper joints, mint lights. Full body, whole figure inside the frame with space around it, standing in a confident pose, three-quarter front view from low down, on wet concrete in a vast pale hazy hangar. Real photograph of a real full-size machine, medium format digital, razor sharp to the smallest bolt, large soft key light from the upper left and a crisp cool rim light. No readable words, no logos, no watermark."
+  },
+  {
+   "name": "shelf",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "4K",
+   "refs": [],
+   "cost": 0.119277,
+   "prompt": "Epic wide landscape. An invented volcanic frontier on another world: black hexagonal basalt columns, plumes of white steam, terraces of milky turquoise and sulphur-yellow mineral pools, wet black sand. First light: huge cloud towers lit apricot and rose from the left, clear blue-green sky above, a faint large pale moon with a thin ring, distant lights of a small settlement at the foot of the columns. No people, no robots, no vehicles. Horizon low, the middle and lower centre calm and open so that a giant can stand there. Real photograph, medium format digital, razor sharp to the smallest bolt. No readable words, no logos, no watermark."
+  },
+  {
+   "name": "wake1",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "4K",
+   "refs": [
+    "g/wake2/wake2.jpg",
+    "g/full2/full2.png"
+   ],
+   "cost": 0.1290435,
+   "prompt": "Edit image 1. Keep the camera, landscape, light, sky, pools and tiny people identical to the pixel. Change only the robot: it is switched off and folded down, kneeling low on one knee, head bowed, both shields resting on the ground in front of it, all lenses dark, thickly buried in grey-black ash so that it looks like a dark mound in the landscape, less than half its standing height, in the same place in the frame. Real photograph, razor sharp. No words."
+  },
+  {
+   "name": "wake2",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "4K",
+   "refs": [
+    "g/full2/full2.png",
+    "g/shelf/shelf.jpg"
+   ],
+   "cost": 0.129012,
+   "prompt": "The robot of image 1 stands at full height, both forearm shields raised and locked together in front of its chest like a wall, three camera lenses burning amber, ash and dust pouring off its shoulders, on a black ash plain in front of the cliffs of image 2 at first light. Low camera, whole figure in frame, centre. Tiny people in yellow oilskins far below give the scale. An invented volcanic frontier: black hexagonal basalt columns, plumes of steam, turquoise and sulphur-yellow pools. Real photograph, medium format digital, razor sharp. No readable words, no logos, no watermark."
+  },
+  {
+   "name": "word",
+   "model": "google/gemini-nano-banana-3",
+   "resolution": "4K",
+   "refs": [],
+   "cost": 0.125598,
+   "prompt": "The single word \"MENHIR\" as six huge free-standing capital letters built like armour of a giant robot: extremely bold, wide, square geometric sans-serif letterforms with crisp chamfered edges, made of layered deep-green #1f5a4c and bone #dcd9ca painted steel plates with panel seams, flush bolts, vents, small amber lamps, copper pistons in the gaps, chipped paint and rain streaks. Straight-on front view, all six letters the same height on one line, tightly spaced, perfectly legible: M E N H I R. Letters fill the width. Isolated on a fully transparent background: no floor, no hangar, no shadow, nothing cropped, crisp clean edges. Real photograph, razor sharp. No other words."
+  }
+ ],
+ "films": [
+  {
+   "name": "turn1",
+   "cost": 0.65,
+   "prompt": "Locked-off camera, no zoom, no camera movement. The giant robot's body, shoulders and chest stay perfectly still. Only its head turns on its neck, slowly and at one constant speed, from the first frame to the last, like a heavy precision machine, passing through looking straight into the lens at the exact middle of the shot. The lenses glow steadily. The background stays one perfectly flat, uniform, unlit colour with no gradient, no smoke, no shadow. One continuous shot, no cuts, no text."
+  },
+  {
+   "name": "turn2",
+   "cost": 0.65,
+   "prompt": "Locked-off camera, no zoom, no camera movement. The giant robot's body, shoulders and chest stay perfectly still. Only its head turns on its neck, slowly and at one constant speed, from the first frame to the last, like a heavy precision machine, passing through looking straight into the lens at the exact middle of the shot. The lenses glow steadily. The background stays one perfectly flat, uniform, unlit colour with no gradient, no smoke, no shadow. One continuous shot, no cuts, no text."
+  },
+  {
+   "name": "turn3",
+   "cost": 0.65,
+   "prompt": "Locked-off camera, no zoom, no camera movement. The giant robot's body, shoulders and chest stay perfectly still. Only its head turns on its neck, slowly and at one constant speed, from the first frame to the last, like a heavy precision machine, passing through looking straight into the lens at the exact middle of the shot. The lenses glow steadily. The background stays one perfectly flat, uniform, unlit colour with no gradient, no smoke, no shadow. One continuous shot, no cuts, no text."
+  },
+  {
+   "name": "wake",
+   "cost": 0.91,
+   "prompt": "Locked-off camera, no camera movement, real photographic film. A giant robot buried in ash wakes: first a single deep breath of steam, then its three camera lenses light amber one by one, the head lifts, ash slides and pours off its armour in long curtains, it pushes up from its knee with enormous weight, rises slowly to its full height, and finally swings both forearm shields up and locks them together in front of its chest. The tiny people in yellow walk back and look up. Steam drifts, the pools ripple. It ends exactly on the last frame. One continuous shot, no cuts, no text."
+  },
+  {
+   "name": "jump",
+   "cost": 0.91,
+   "prompt": "Lavish hand-drawn 2D cel animation, crisp ink lines and hard-edged cel shading throughout, no 3D look. The green robot crouches lower on the cliff edge, its visor flares amber, thrusters ignite blue-white, rock dust bursts outward, it leaps off the cliff, drops, its long folded blades snap open into wings, and it curves up and over the sea of moonlit clouds with vapour trailing from the wing tips. The camera pulls gently along with it while the ringed moon stays in place. The helmet keeps only one blade. Ends exactly on the last frame. One continuous shot, no cuts, no text."
+  }
+ ]
+}

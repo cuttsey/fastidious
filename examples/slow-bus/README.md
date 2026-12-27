@@ -18,9 +18,11 @@ One small blue bus, one unhurried day, driven by scrolling. The bus, its stops a
 
 **Little things.** Every ink line is redrawn six times a second with a slight wobble. More than 70 different things answer a press, most with something to say. The horn scatters the birds. Four seasons repaint the trees, hills and town, spreading outwards from the bus. The bus can drive itself. The radio plays a waltz made in code and is off until asked for.
 
-**Look.** Cornflower, cream, leaf, honey and tomato, all taken from the drawings. Headings are Darumadrop One, drawn with a marker; text is Delius, a comic letterer's hand.
+**Look.** The controls are the bus. Buttons, clock and stop names are lengths of black destination blind between two rollers; the dashboard and the postcard desk are the blue of its paintwork. Headings are Londrina Solid, drawn from street lettering in São Paulo; text is Delius, a comic letterer's hand. It first shipped with yellow buttons and paper cards, and was restyled because other examples had the same.
 
 **How it is made.** `site/world.js` says what stands where. `site/ride.js` is a small WebGL engine that draws it, with no library. `site/page.js` ties it to the scroll.
+
+**One logo.** The title shrinks into the corner as the bus pulls away, rides along beside the stop signs, and signs off in the footer.
 
 **Fallbacks.** With reduced motion, without WebGL or without JavaScript the day becomes a picture book of eight scenes. The postcard needs JavaScript. An upright phone gets each film as 32 frames on picture sheets, and smaller pictures.
 

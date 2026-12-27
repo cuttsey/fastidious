@@ -17,6 +17,7 @@ Each tell has a permanent T- number. **Hard** tells must go. **Soft** tells need
 | T-19 | The three-tone palette: near-white, near-black and one accent that "never quite earns its place" ([Syrens](https://syrens.com/insights/claude-ification-of-design)); or black with a single neon pop | soft | critic | Give every colour a job, and let the subject's own colours lead |
 | T-18 | "Tasteful, slightly askew primary colours" and desaturated, mid-century hues (Celine Nguyen, via The New Yorker) | soft | critic | A palette built from the subject's own material and photography |
 | T-03 | Glowing orbs, blurred blobs, neon glows under rounded panels, a dark ground with a grid overlay | hard | scan | Real content where the glow was: a photograph, a product, a specimen |
+| T-31 | The marigold action colour: a yellow near #F0B51C to #FFC620 on the buttons, usually with near-black words. It passes every contrast test and is on no list of clichés, so models settle there once purple, terracotta and neon are ruled out. In our first blind test it was in eight of nine builds, by three different makers | soft | scan | A hue only this subject would own. Run `kin.py avoid` |
 
 ### Type
 
@@ -44,6 +45,8 @@ Each tell has a permanent T- number. **Hard** tells must go. **Soft** tells need
 | T-28 | "01 / 02" in the header or footer: brand name bottom left, slide count bottom right, on carousels and decks where the platform already shows position (Williams) | soft | scan | Drop the counter, or make the numbering mean something |
 | T-29 | Icons in tinted tiles: a soft-coloured rounded square behind every icon (55 Knots) | soft | scan | The icon alone, at the size the text needs, or no icon |
 | T-30 | Stops at layout: components that look finished but whose states snap, with no motion when a price changes, a tab moves, a badge appears, a dialog opens or a submit fails ([Jakub Antalík](https://www.linkedin.com/posts/jakubantalik_some-real-examples-of-desloping-ui-interactive-ugcPost-7523068178365612033-K-BG/), [transitions.dev](https://transitions.dev/builder.html)) | soft | critic | Audit every state for motion from one motion system, with a reduced-motion fallback (`motion-choreographer`, `emil-design-eng`) |
+| T-32 | The family resemblance: a maker's pages share their colours, faces, corners or layout, though no single page looks wrong | hard | `kin` gate | Change the shared choice. Judge every new page beside the last ten |
+| T-33 | Two logos: the first screen draws the brand's name, and the header types it in another face, repeats it at the same moment or never shows it | hard | `standard` gate | One drawing everywhere, one place at a time (`parts/homing-mark`) |
 | T-23 | Decks: a bright opener, three declarative bullets, the four-rectangle market slide and a centred "our move" close (Matt Ström-Awn, via The New Yorker) | hard | critic | Build each slide from its argument |
 | T-24 | Dashboards of nested rounded outlines (David McGillivray, via The New Yorker) | hard | critic | Hierarchy from type and space |
 

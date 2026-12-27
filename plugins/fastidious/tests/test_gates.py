@@ -47,7 +47,7 @@ class Gates(unittest.TestCase):
     def test_a_sound_page_passes_every_gate_and_is_photographed(self):
         done, files = self.gates("#111", "--plain")
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
-        self.assertEqual(done.stdout.count("pass  "), 6, done.stdout)
+        self.assertEqual(done.stdout.count("pass  "), 7, done.stdout)
         self.assertLessEqual({"first-390.png", "whole-390.png", "first-1440.png", "whole-1440.png"}, files)
 
     def test_a_sound_but_ordinary_page_is_held_to_the_standard(self):

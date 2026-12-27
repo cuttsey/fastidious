@@ -50,7 +50,7 @@ jobs:
       - name: Use a fresh copy as a new person would
         run: scripts/check_install.sh
       - name: Test the standard and the picture tools
-        run: python3 -m unittest -v plugins/fastidious/tests/test_standard.py plugins/fastidious/tests/test_pictures.py
+        run: python3 -m unittest -v plugins/fastidious/tests/test_standard.py plugins/fastidious/tests/test_pictures.py plugins/fastidious/tests/test_kin.py
 
   examples:
     name: Examples (${{ matrix.example }})
@@ -59,7 +59,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        example: [kiln-and-co, hollow-lane, tidewater, mallow-fenn, tide-boat, kestle-tern, jjan, jjan-brand-book, purl, ibid, lump, slow-bus]
+        example: [kiln-and-co, hollow-lane, tidewater, mallow-fenn, tide-boat, kestle-tern, jjan, jjan-brand-book, purl, ibid, lump, slow-bus, menhir]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

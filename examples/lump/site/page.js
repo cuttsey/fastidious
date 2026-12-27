@@ -45,9 +45,9 @@ $$('.let').forEach((l, i) => l.addEventListener('pointerdown', () => { say.press
 
 // ---- the slab of clay
 const slabS = $('.slab'), clayC = $('.clay'), head = $('#slab-h'); let slab = null, tool = 'comb', from = null, dragged = 0;
-const words = () => { const s = getComputedStyle(head), r = head.getBoundingClientRect(), b = slabS.getBoundingClientRect(), size = parseFloat(s.fontSize), lh = parseFloat(s.lineHeight) || size * .92; return ['Leave', 'a mark'].map((text, i) => ({ text, size, track: s.letterSpacing, x: r.left - b.left, y: r.top - b.top + lh * i + lh * .5 + size * .36 })); };
+const words = () => { const s = getComputedStyle(head), r = head.getBoundingClientRect(), b = slabS.getBoundingClientRect(), size = parseFloat(s.fontSize), lh = parseFloat(s.lineHeight) || size * .78; return ['Leave', 'a mark'].map((text, i) => ({ text, size, track: s.letterSpacing, x: r.left - b.left, y: r.top - b.top + lh * i + lh * .5 + size * .3 })); };
 const build = () => { if (slab || !window.makeSlab) return; slab = window.makeSlab(clayC, { words, calm }); if (slab) { slabS.classList.add('pressed'); const [, c, d, h] = CLAY[look.colour]; slab.colour([c, d, h]); } };
-new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); document.fonts.load('60px Chango').then(build, build); } }, { rootMargin: '90%' }).observe(slabS);
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); document.fonts.load('60px Modak').then(build, build); } }, { rootMargin: '90%' }).observe(slabS);
 const sizeOf = () => (phone.matches ? { comb: 46, poker: 42, stamp: 48, star: 56, roller: 54, eyes: 40 } : { comb: 84, poker: 66, stamp: 82, star: 98, roller: 92, eyes: 62 })[tool];
 const point = e => { const r = clayC.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
 const googly = (x, y) => { const s = sizeOf(); for (const k of [-1, 1]) { slab.stroke('eyes', x + k * s * .66, y, x + k * s * .66, y, s); const g = document.createElement('i'); g.className = 'googly'; g.style.cssText = `left:${x + k * s * .66}px;top:${y}px;--w:${s * 1.08}px`; slabS.insertBefore(g, $('.rack')); } const all = $$('.googly'); if (all.length > 24) all.slice(0, 2).forEach(g => g.remove()); };

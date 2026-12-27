@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-r="1">
+<head>
+<meta charset="utf-8">
+<title>Menhir: suits that stand their ground</title>
+<meta name="claude:search" content="Menhir: an invented maker of giant piloted robots. Meet three suits, look under their armour, take one apart by scrolling, configure your own and place a pretend order.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Menhir builds fifteen-metre suits that stand between people and trouble. Meet three, look under the armour, and configure your own.">
+<meta name="theme-color" content="#0f2622">
+<link rel="preload" href="fonts/big-shoulders-stencil.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/b612-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%233d7263' d='M7 3h18l4 9v11l-7 6H10l-7-6V12z'/%3E%3Cpath fill='%2335bfae' d='M6 13h20l-2 6H8z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('moves');</script>
+</head>
+<body>
+<a class="skip" href="#configure">Skip to the configurator</a>
+<header class="bar"><a class="home" href="#top"><span><img src="media/mark.svg" alt="Menhir" width="1500" height="415"><img class="full" src="media/word-s.webp" srcset="media/word-s.webp 1300w, media/word.webp 3000w" sizes="100vw" alt="" width="3000" height="830"></span></a><nav aria-label="Main"><a href="#three">The suits</a><a href="#inside">Inside</a><a href="#configure">Configure</a></nav><button class="sound js-only" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l6 5V4L8 9z"/><path class="wave" d="M17 8q3 4 0 8M20 5q5 7 0 14"/></svg><span>Sound</span></button></header>
+<main>
+
+<section class="hero" id="top">
+  <div class="sky"><img src="media/shelf.webp" srcset="media/shelf-s.webp 1400w, media/shelf.webp 3200w" sizes="(max-width: 760px) 190vw, 112vw" alt="" width="3200" height="1800" fetchpriority="high"></div>
+  <h1><img src="media/word.webp" srcset="media/word-s.webp 1300w, media/word.webp 3000w" sizes="100vw" alt="Menhir" width="3000" height="830"></h1>
+  <div class="bust"><img src="media/t1-body.webp" srcset="media/t1-body-s.webp 1280w, media/t1-body.webp 2560w" sizes="(max-width: 760px) 200vw, 90vw" alt="Kestrel, a green and bone scouting suit with an amber visor, seen from the chest up." width="2560" height="1440"><canvas aria-hidden="true"></canvas></div>
+  <canvas class="air" aria-hidden="true"></canvas>
+  <div class="say"><p class="line">Stand something in the way.</p><p>Fifteen-metre suits for rockfall, flood and worse, built one at a time.</p><a class="go" href="#configure">Configure yours</a></div>
+  <fieldset class="who js-only"><legend>Who’s watching you</legend><label><input type="radio" name="who" value="1" checked><span>Kestrel</span></label><label><input type="radio" name="who" value="2"><span>Anvil</span></label><label><input type="radio" name="who" value="3"><span>Harbour</span></label></fieldset>
+</section>
+
+<section class="three" id="three">
+  <div class="top"><h2>Three ways to hold a line</h2><fieldset class="lens js-only"><legend>Look through your lens at</legend><label><input type="radio" name="lens" value="frame" checked><span>The frame beneath</span></label><label><input type="radio" name="lens" value="anime"><span>The drawing it came from</span></label></fieldset></div>
+  <div class="row"></div>
+  <noscript><div class="row bare"><img src="media/r1-photo-s.webp" alt="Kestrel, the scout" width="960" height="1440"><img src="media/r2-photo-s.webp" alt="Anvil, the defender" width="960" height="1440"><img src="media/r3-photo-s.webp" alt="Harbour, the rescuer" width="960" height="1440"></div></noscript>
+</section>
+
+<section class="film" data-film="wake" aria-label="Anvil wakes">
+  <div class="pin"><img src="media/wake1.webp" alt="Anvil kneeling in ash on a volcanic plain at dusk, tiny figures in yellow beside it." width="2560" height="1440" loading="lazy"><video muted playsinline preload="none" aria-hidden="true"></video><canvas aria-hidden="true"></canvas>
+  <div class="beat" data-at="0 .3"><h2>It has been still for nine days</h2></div><div class="beat right" data-at=".36 .66"><p>Then the ridge moves.</p></div><div class="beat" data-at=".74 1.1"><p>So does Anvil.</p></div></div>
+</section>
+
+<section class="tale" id="tale">
+  <h2>The Tuesday it rained rock</h2>
+  <figure class="p a"><div><img src="media/p1b.webp" srcset="media/p1b-s.webp 1400w, media/p1b.webp 2560w" sizes="100vw" alt="Drawn panel: Kestrel sprinting along a cliff edge, wings half open, a volcano erupting behind and lorries fleeing below." width="2560" height="1440" loading="lazy"></div><figcaption>Kestrel saw it first. Kestrel always does.</figcaption></figure>
+  <figure class="p b"><div><img src="media/p2.webp" srcset="media/p2-s.webp 1400w, media/p2.webp 2560w" sizes="(max-width: 760px) 100vw, 60vw" alt="Drawn panel: Anvil closes both shields into a wall while boulders burst around a crowd with lanterns." width="2560" height="1440" loading="lazy"></div><figcaption>Anvil shut both shields and said nothing.</figcaption></figure>
+  <figure class="p c"><div><img src="media/p4.webp" srcset="media/p4-s.webp 1400w, media/p4.webp 2560w" sizes="(max-width: 760px) 100vw, 40vw" alt="Drawn panel: a silver-haired pilot at the controls, a knitted bird hanging from the canopy." width="2560" height="1440" loading="lazy"></div><figcaption>“Four hundred behind us. Nobody in front.”</figcaption></figure>
+  <figure class="p d"><div><img src="media/p3.webp" srcset="media/p3-s.webp 1400w, media/p3.webp 2560w" sizes="100vw" alt="Drawn panel: Harbour stands chest-deep in a storm, holding a red fishing boat and its crew in both hands." width="2560" height="1440" loading="lazy"></div><figcaption>Harbour brought the boat home. The whole boat.</figcaption></figure>
+</section>
+
+<section class="film" data-film="jump" aria-label="Kestrel leaps">
+  <div class="pin"><img src="media/jump1.webp" alt="Drawn scene: Kestrel crouched on a cliff above the clouds, engines lit, under a ringed moon." width="2560" height="1440" loading="lazy"><video muted playsinline preload="none" aria-hidden="true"></video><canvas aria-hidden="true"></canvas>
+  <div class="beat right low" data-at="0 .34"><p>Thirty tonnes.</p></div><div class="beat low" data-at=".7 1.1"><p>You’d never know.</p></div></div>
+</section>
+
+<section class="inside" id="inside">
+  <div class="pin"><div class="host" data-host="inside"><img src="media/r1-frame.webp" alt="The frame of a suit: cable muscle, open ribs and a glowing drive in its chest." width="1920" height="2880" loading="lazy"></div><svg class="wire" aria-hidden="true"><path/><circle r="7"/></svg>
+  <div class="step" data-step="0"><h2>Now take it apart</h2><p>Keep scrolling. It doesn’t mind.</p></div>
+  <div class="step" data-step="1"><h3>Shell</h3><p>Every plate hangs on its own sprung mount. A hit has to push the plate before it can push the suit.</p></div>
+  <div class="step" data-step="2"><h3>Muscle</h3><p>Copper and polymer cable, braided by hand and pulled tight by current. It gets warm when it works, like yours.</p></div>
+  <div class="step" data-step="3"><h3>Drive</h3><p>A sealed turbine no wider than a dinner table. Enough for a small village, or one very determined walk.</p></div>
+  <div class="step" data-step="4"><h3>And back again</h3><p>Two people and a crane can have the armour on before the kettle boils twice.</p></div></div>
+</section>
+
+<section class="works" id="works">
+  <h2>Made by people with burnt sleeves</h2>
+  <figure class="w1"><div><img src="media/press.webp" srcset="media/press-s.webp 1400w, media/press.webp 2560w" sizes="100vw" alt="Two workers guide a glowing shoulder plate out of a forging press." width="2560" height="1440" loading="lazy"></div><figcaption><b>Pressed once</b>Each plate is struck hot in a single blow, then left alone for two days.</figcaption></figure>
+  <figure class="w2"><div><img src="media/muscle.webp" srcset="media/muscle-s.webp 1400w, media/muscle.webp 2560w" sizes="100vw" alt="Gloved hands braid copper strands into a thick muscle cable on a loom." width="2560" height="1440" loading="lazy"></div><figcaption><b>Braided by hand</b>A machine can do it faster. We tried one, and the knee squeaked.</figcaption></figure>
+  <figure class="w3"><div><img src="media/lens.webp" srcset="media/lens-s.webp 1400w, media/lens.webp 2560w" sizes="100vw" alt="A technician in white polishes an amber lens as tall as they are, set in Anvil’s head." width="2560" height="1440" loading="lazy"></div><figcaption><b>Polished last</b>Somebody signs the inside of every lens. You’ll never see it.</figcaption></figure>
+  <figure class="w4"><div><img src="media/egg.webp" srcset="media/egg-s.webp 1400w, media/egg.webp 2560w" sizes="100vw" alt="Harbour’s hand holds a hen’s egg between two armoured fingertips." width="2560" height="1440" loading="lazy"></div><figcaption><b>Tested at breakfast</b>No suit leaves until it can pick up an egg. We get through a lot of omelettes.</figcaption></figure>
+</section>
+
+<section class="yard" id="configure" data-place="shelf">
+  <div class="stage"><div class="back"></div><div class="host" data-host="yard"><img src="media/r1-photo.webp" alt="Kestrel, standing" width="1920" height="2880" loading="lazy"></div><canvas class="air" aria-hidden="true"></canvas><p class="tip" aria-hidden="true"></p>
+    <div class="tools js-only"><button type="button" class="chip" data-do="anime" aria-pressed="false">Draw it</button><button type="button" class="chip" data-do="open" aria-pressed="false">Open it up</button><button type="button" class="chip" data-do="photo">Keep a picture</button></div></div>
+  <form class="panel js-only" action="#order" autocomplete="off"><h2>Build yours</h2>
+    <div class="tabs" role="tablist" aria-label="Configurator"><button type="button" role="tab" id="tb-need" aria-controls="tp-need" aria-selected="true">Needs</button><button type="button" role="tab" id="tb-part" aria-controls="tp-part" aria-selected="false" tabindex="-1">Parts</button><button type="button" role="tab" id="tb-paint" aria-controls="tp-paint" aria-selected="false" tabindex="-1">Paint</button><button type="button" role="tab" id="tb-mark" aria-controls="tp-mark" aria-selected="false" tabindex="-1">Name</button></div>
+    <div class="pane" id="tp-need" role="tabpanel" aria-labelledby="tb-need"></div>
+    <div class="pane" id="tp-part" role="tabpanel" aria-labelledby="tb-part" hidden></div>
+    <div class="pane" id="tp-paint" role="tabpanel" aria-labelledby="tb-paint" hidden></div>
+    <div class="pane" id="tp-mark" role="tabpanel" aria-labelledby="tb-mark" hidden></div>
+    <div class="sum"><div class="meters"></div><p class="verdict" role="status"></p><div class="buy"><p class="price"><span>Your suit</span><b></b></p><a class="go" href="#order">Buy this suit</a></div></div>
+  </form>
+  <noscript><p class="nojs">The configurator needs JavaScript switched on. Everything above works without it.</p></noscript>
+</section>
+
+<section class="order js-only" id="order">
+  <div class="host" data-host="order"></div>
+  <form class="sheet" novalidate><h2>Two keys, please</h2><p class="lead"></p>
+    <div class="two"><label>Your name<input name="buyer" required maxlength="40" autocomplete="name"></label><label>Where should it walk to?<input name="where" required maxlength="40" autocomplete="off" placeholder="A field is fine"></label></div>
+    <fieldset class="keys"><legend>Turn both keys within three seconds</legend><button type="button" class="key" data-key="0"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring" cx="60" cy="60" r="52"/><circle class="time" cx="60" cy="60" r="52" pathLength="1"/><g class="turn"><circle class="lock" cx="60" cy="60" r="36"/><path class="blade" d="M54 28h12v26q8 4 8 13a14 14 0 1 1-28 0q0-9 8-13z"/></g></svg><span>First key</span></button><button type="button" class="key" data-key="1"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring" cx="60" cy="60" r="52"/><circle class="time" cx="60" cy="60" r="52" pathLength="1"/><g class="turn"><circle class="lock" cx="60" cy="60" r="36"/><path class="blade" d="M54 28h12v26q8 4 8 13a14 14 0 1 1-28 0q0-9 8-13z"/></g></svg><span>Second key</span></button><label class="slow"><input type="checkbox" name="slow"> <span>Take as long as I like</span></label></fieldset>
+    <p class="said" role="status"></p><p class="small">This is a pretend order. No money moves, nothing is sent and nothing is stored.</p></form>
+  <div class="done" hidden tabindex="-1"><h2></h2><img alt="" width="1600" height="1000"><div class="acts"><a class="go" download="menhir-plate.png">Keep the plate</a><button type="button" class="plain" data-do="again">Build another</button></div></div>
+</section>
+</main>
+<footer class="end"><p class="big" role="img" aria-label="Menhir"></p><p>Menhir, its suits, its staff and its omelettes are invented. This is a design showcase made with Fastidious.</p><a href="#top">Back to the top</a></footer>
+<script type="module" src="page.js"></script>
+</body>
+</html>

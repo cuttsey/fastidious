@@ -65,7 +65,7 @@ Run `type-director` first when it is installed. It looks up faces whose history 
 
 ## Stage H: Minimum asset checklist
 
-- List the assets the build cannot proceed without: logo lockups (horizontal, stacked, icon-only at favicon scale), a favicon set at standard sizes, and an Open Graph image template for social sharing. Flag any of these that don't yet exist as a blocker, not a nice-to-have to pick up after launch.
+- List the assets the build cannot proceed without: logo lockups from one drawing (horizontal, stacked, simplified for the header, one colour for the footer, icon-only at favicon scale), a favicon set at standard sizes, and an Open Graph image template for social sharing. Flag any of these that don't yet exist as a blocker, not a nice-to-have to pick up after launch.
 
 ## Output
 

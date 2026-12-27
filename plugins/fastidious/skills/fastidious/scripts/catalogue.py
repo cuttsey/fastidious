@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Searches 62 styles, 46 Coolors palettes and 54 type pairings, and puts them together. One sentence is enough.
+"""Searches 62 styles, 45 Coolors palettes and 54 type pairings, and puts them together. One sentence is enough.
 
   python3 catalogue.py "a quiet hotel on a cold beach"            # three directions that differ in kind
   python3 catalogue.py "a festival, not neon" --kind palettes      # search one shelf: styles, palettes or pairings
@@ -8,7 +8,8 @@
   python3 catalogue.py --check                                     # contrast, licences and links between shelves
 
 "not", "no" and "without" are understood. A direction is a start: take the colours of the real subject over any palette
-here when you can see them, and pass the result through the enhance loop. The page's search gives the same answers.
+here when you can see them, and pass the result through the enhance loop. The page's search gives the same answers, except that
+this command also passes over the faces and button colours of pages already made (kin.py).
 """
 import argparse
 import base64
@@ -19,6 +20,8 @@ import shutil
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import kin  # noqa: E402
 DATA = json.loads((HERE.parent / "references" / "catalogue.json").read_text(encoding="utf-8"))
 ASSETS = HERE.parent / "assets" / "catalogue"
 SHELVES = ("styles", "palettes", "pairings")
@@ -132,8 +135,9 @@ def apart(a, b):
     return min(d, 360 - d)
 
 
-def directions(sentence):
-    """Three mixes: the closest fit, one from another family, and, unless the sentence sets the energy, a third of the opposite one."""
+def directions(sentence, spent=()):
+    """Three mixes: the closest fit, one from another family, and, unless the sentence sets the energy, a third of the opposite one.
+    `spent` is the pages already made: their faces are passed over and their button colours count against a palette."""
     asked = read(sentence)
     tags = asked[0]
     ranked = search(sentence, "styles")
@@ -153,8 +157,11 @@ def directions(sentence):
             if "dark" in item:
                 n -= sum(6 for m in out if apart(m["palette"]["hue"], item["hue"]) < 35)
                 n -= sum(100 for m in out if m["palette"]["id"] == item["id"])
+                n -= sum(5 for p in spent[:kin.RECENT] if any(kin.near(item["colours"][r], f) for r in ("main", "accent") for f in p["fills"]))
             else:
                 n -= sum(100 for m in out if m["pairing"]["id"] == item["id"])
+                n -= 60 if any(kin.cousins(item["display"]["family"], p["display"]) for p in spent) else 0
+                n -= 12 if any(kin.cousins(item["body"]["family"], p["body"]) for p in spent[:kin.RECENT]) else 0
             return n
         pick = lambda shelf: min(DATA[shelf], key=lambda x: (-fit(x), tie(sentence, x["id"])))
         mix = {"style": style, "palette": pick("palettes"), "pairing": pick("pairings")}
@@ -288,7 +295,7 @@ def main(argv=None):
             c = x.get("colours")
             print(f"{x['id']:<16} {x['name']}: " + (f"{x['link']} {c['ground']} {c['ink']} {c['main']} {c['accent']}" if c else x.get("why") or f"{x['phrase']}. Suits: {x['suits']}"))
         return 0
-    mixes = directions(o.sentence)
+    mixes = directions(o.sentence, kin.past())
     if o.json:
         print(json.dumps([[m["style"]["id"], m["palette"]["id"], m["pairing"]["id"]] for m in mixes]))
         return 0

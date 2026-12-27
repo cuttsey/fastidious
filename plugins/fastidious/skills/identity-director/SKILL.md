@@ -104,6 +104,7 @@ Use `templates/IDENTITY.md`: the character, the register, the category code, the
 - **Swap test:** the mark, the colour move and the motif could not move to a competitor.
 - **Favicon test:** the mark reads at 16 pixels in one colour.
 - **Covered-name test:** the brand is recognisable with its name hidden.
+- **One-logo test:** the first screen, header, footer, icon and share picture all carry the same drawing. A detailed mark has a set made from it: full, simplified for about 40 pixels tall, and one colour. None of them is the name typed in the headline face.
 - **Sock test:** the identity works on an object that is not a screen or a page.
 - **Register test:** the loudness suits what the customer has at stake.
 - **Ownership test:** `palette.py fit` passes against the category's colours.
@@ -111,6 +112,7 @@ Use `templates/IDENTITY.md`: the character, the register, the category code, the
 ## Anti-patterns
 
 - A wordmark on white as the whole identity.
+- A drawn logo on the first screen and the name in plain type in the header: two logos.
 - The category's colour code: blue for money, purple on black for creative tools, green for health.
 - An idea that needs a paragraph.
 - The literal reading of the name with nowhere to go (a star for Stellar).
