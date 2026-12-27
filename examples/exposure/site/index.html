@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-tone="full">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exposure. Is your balcony worth a solar panel?</title>
+<meta name="description" content="Lay your neighbours' rooftops across the sun's path and see what a plug-in solar panel would make on your balcony, wall or patio, what it would save, and which real kits may go there.">
+<meta name="theme-color" content="#0a2c5e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230a2c5e'/%3E%3Cpath d='M3 22Q16-4 29 22' fill='none' stroke='%23eef4f1' stroke-width='3' stroke-dasharray='7 2.4'/%3E%3Cpath d='M9 28V16h7v12zM18 28v-6h6v6z' fill='%23eef4f1'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#print">Skip to your print</a>
+<header class="bar">
+  <a class="home" href="#top" aria-label="Exposure, back to the top"><span class="half a"></span><span class="half b"></span></a>
+  <nav aria-label="Page"><a href="#print">Your print</a><a href="#flat">Your flat</a><a href="#answer">Your answer</a><a href="#kits">Kits</a><a href="#ask">Ask first</a></nav>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="sheet" aria-hidden="true"><i class="raw"></i></div>
+  <div class="leaves" aria-hidden="true"></div>
+  <div class="hero-in">
+    <p class="mark" aria-hidden="true"><span class="half a"></span><span class="half b"></span></p>
+    <h1>Is your balcony worth a solar&nbsp;panel?</h1>
+    <p class="lead">Lay your neighbours’ rooftops across the sun’s path and find out before you spend £600.</p>
+    <p class="go"><a class="btn" href="#print">Make your sun print</a> <button class="quiet leafy" type="button" hidden>Leave a leaf</button></p>
+  </div>
+  <div class="skyline" aria-hidden="true">
+    <img class="s1" src="media/oak.webp" alt=""><img class="s2" src="media/terrace.webp" alt=""><img class="s3" src="media/flats.webp" alt=""><img class="s4" src="media/bare.webp" alt=""><img class="s5" src="media/church.webp" alt=""><img class="s6" src="media/block.webp" alt=""><img class="s7" src="media/crane.webp" alt=""><img class="s8" src="media/hedge.webp" alt="">
+  </div>
+</section>
+
+<section class="print" id="print" aria-labelledby="h-print">
+  <div class="top">
+    <h2 id="h-print">Stand outside and look straight ahead</h2>
+    <div class="set">
+      <label>Nearest town<select id="town"></select></label>
+      <label>It faces<select id="face"></select></label>
+      <label class="tick"><input type="checkbox" id="slab"> There’s a balcony above mine</label>
+    </div>
+  </div>
+  <div class="pan" tabindex="0" role="group" aria-label="Your sun print. It scrolls sideways on small screens.">
+    <div class="paper" id="paper">
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <div class="slab" aria-hidden="true"></div>
+      <div class="things" id="things"></div>
+      <div class="compass" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="bench">
+    <div class="tray"><h3>Add what’s in the way</h3><div class="picks" id="picks"></div></div>
+    <div class="size" id="size">
+      <p class="none">Tap a building or tree on your print to move it, resize it or take it off.</p>
+      <div class="one" hidden>
+        <p class="note"><b id="what">Terrace</b> looks <b id="fists">2 fists</b> tall</p>
+        <input type="range" id="tall" min="4" max="60" step="1" aria-label="How tall it looks">
+        <div class="nudge"><button type="button" data-n="-3" aria-label="Move left">←</button><button type="button" data-n="3" aria-label="Move right">→</button><button type="button" id="off">Take it off</button></div>
+      </div>
+      <p class="tip">Hold a fist at arm’s length. It covers about 10° of the view, so stack fists from the horizon to the rooftop.</p>
+    </div>
+    <p class="score" aria-live="polite"><b id="pct">–</b><span id="says">of the sun a clear, south-facing balcony gets</span></p>
+  </div>
+</section>
+
+<section class="flat" id="flat" aria-labelledby="h-flat">
+  <div class="words"><h2 id="h-flat">Colour is what the sun pays for</h2><p>Your panel has no battery. It only saves money while something at home is running, so switch things on. What stays blue comes from the grid.</p></div>
+  <div class="pan2" tabindex="0" role="group" aria-label="A flat made of folded paper. It scrolls sideways on small screens.">
+    <div class="house" id="house"><img class="base" src="media/flat.webp" width="2600" height="1024" alt="A paper model of a flat: a kitchen, a living room and a bedroom, with a solar panel hung on the balcony." loading="lazy"></div>
+  </div>
+  <div class="dials">
+    <div class="on" id="switches" role="group" aria-label="Switch things on"></div>
+    <div class="when">
+      <label>Month<select id="month"></select></label>
+      <label class="wide"><span>Time of day <output id="clock">12 noon</output></span><input type="range" id="hour" aria-label="Time of day" min="5" max="21" step=".25" value="13"></label>
+      <fieldset class="seg"><legend>Sky</legend><label><input type="radio" name="sky" value="clear" checked>Clear</label><label><input type="radio" name="sky" value="grey">Cloudy</label></fieldset>
+    </div>
+    <p class="sum" aria-live="polite" id="sum"></p>
+  </div>
+</section>
+
+<section class="answer" id="answer" aria-labelledby="h-answer">
+  <div class="view"><div class="photo"><picture><source media="(max-width:760px)" srcset="media/balcony-s.webp"><img src="media/balcony.webp" width="2600" height="1462" alt="A sixth-floor balcony in morning sun. Your sun print hangs from a line by two pegs, still dripping." loading="lazy"></picture><canvas id="hung" width="1000" height="1000" aria-hidden="true"></canvas></div></div>
+  <div class="verdict">
+    <h2 id="h-answer">Make a print to get your answer</h2>
+    <p id="why">The sums run in your browser, so this part needs JavaScript. The kits and the notes below don’t.</p>
+    <dl><div><dt>It would make</dt><dd id="kwh">–</dd></div><div><dt>You’d save</dt><dd id="gbp">–</dd></div><div><dt>It pays for itself in</dt><dd id="yrs">–</dd></div></dl>
+    <div class="set">
+      <label>Home in the daytime<select id="home"><option value=".3">Hardly ever</option><option value=".5" selected>Some days</option><option value=".7">Most days</option></select></label>
+      <label>You pay, pence per unit<input id="price" type="number" inputmode="decimal" min="5" max="99" step=".1" value="33"></label>
+    </div>
+    <p class="go"><button class="btn" id="save" type="button">Keep your print</button><a class="quiet" href="#kits">See the kits</a></p>
+  </div>
+</section>
+
+<section class="kits" id="kits" aria-labelledby="h-kits">
+  <!--KITS--><div class="head"><h2 id="h-kits">Where will it go?</h2>
+    <fieldset class="seg place"><legend class="vh">Where will it go?</legend>
+      <label><input type="radio" name="place" value="railing" checked>Hung on a railing</label><label><input type="radio" name="place" value="floor">Stood on the balcony</label><label><input type="radio" name="place" value="wall">Fixed to a wall</label><label><input type="radio" name="place" value="ground">On the ground</label></fieldset>
+    <p id="found" aria-live="polite">Only two of these nine kits are sold for a railing.</p></div>
+  <ol class="list" id="list"><li class="kit" data-id="px" data-w="920" data-cost="599.00" data-place="railing wall" data-name="PowerXpress Two-panel kit, 920 W">
+      <button class="pick" type="button" aria-pressed="false"><span class="who">PowerXpress</span><span class="nm">Two-panel kit, 920 W</span></button>
+      <p class="says">“Balcony, wall, or rack installation with adjustable 15°–45° bracket”. Bracket included.</p>
+      <p class="cost"><b>£599</b></p>
+      <p class="pay"><span class="bar" aria-hidden="true"><i></i></span><span class="yr"></span></p>
+      <a href="https://www.powerxpress.com/uk/2-rigid-panels-marstek-micro-inverter-balcony-5m-cable-1.html" rel="noopener">See it at PowerXpress</a></li><li class="kit" data-id="eco" data-w="500" data-cost="599.00" data-place="railing ground" data-name="EcoFlow Stream kit, 500 W panel">
+      <button class="pick" type="button" aria-pressed="false"><span class="who">EcoFlow</span><span class="nm">Stream kit, 500 W panel</span></button>
+      <p class="says">“Suitable for almost any setup, including balconies, flat roofs, and gardens”. The page lists balcony brackets at £59 to £129, which aren’t counted here. Check whether one is included, and whether you get one panel or two: it says both.</p>
+      <p class="cost"><b>£599</b></p>
+      <p class="pay"><span class="bar" aria-hidden="true"><i></i></span><span class="yr"></span></p>
+      <a href="https://uk.ecoflow.com/products/stream-plug-in-solar-kit" rel="noopener">See it at EcoFlow</a></li><li class="kit" data-id="ps1" data-w="445" data-cost="449.00" data-place="floor ground" data-name="PatioSun Lite, 445 W">
+      <button class="pick" type="button" aria-pressed="false"><span class="who">PatioSun</span><span class="nm">Lite, 445 W</span></button>
+      <p class="says">“Great for balconies and small patios”. Comes on its own fold-out stand. It stands on the floor, needs weighing down, and is delivered at ground level.</p>
+      <p class="cost"><b>£449</b></p>
+      <p class="pay"><span class="bar" aria-hidden="true"><i></i></span><span class="yr"></span></p>
+      <a href="https://patiosun.myshopify.com/products/patiosun-lite" rel="noopener">See it at PatioSun</a></li><li class="kit" data-id="sfd" data-w="910" data-cost="489.00" data-place="ground" data-name="Solarfy Duo, 910 W">
+      <button class="pick" type="button" aria-pressed="false"><span class="who">Solarfy</span><span class="nm">Duo, 910 W</span></button>
+      <p class="says">Sold for gardens and flat roofs, with a flat mount included. Free delivery.</p>
+      <p class="cost"><b>£489</b></p>
+      <p class="pay"><span class="bar" aria-hidden="true"><i></i></span><span class="yr"></span></p>
+      <a href="https://solarfy.co.uk/products/solarfy-duo-910-plug-in-solar-kit-910-w-ena-registered-garden-flat-roof" rel="noopener">See it at Solarfy</a></li><li class="kit" data-id="sc1" data-w="455" data-cost="379.98" data-place="ground" data-name="The Solar Centre Starter kit, 455 W">
+      <button class="pick" type="button" aria-pressed="false"><span class="who">The Solar Centre</span><span class="nm">Starter kit, 455 W</span></button>
+      <p class="says">Sold with a ground-mount bracket set. </p>
+      <p class="cost"><b>£379.98</b><span>with delivery</span></p>
+      <p class="pay"><span class="bar" aria-hidden="true"><i></i></span><span class="yr"></span></p>
+      <a href="https://pluginsolar.thesolarcentre.co.uk/kits/plug-in-solar-starter-kit" rel="noopener">See it at The Solar Centre</a></li><li class="kit" data-id="sc2" data-w="910" data-cost="580.00" data-place="ground" data-name="The Solar Centre Starter kit, two panels, 910 W">
+      <button class="pick" type="button" aria-pressed="false"><span class="who">The Solar Centre</span><span class="nm">Starter kit, two panels, 910 W</span></button>
+      <p class="says">Sold with two ground-mount bracket sets. </p>
+      <p class="cost"><b>£580</b><span>with delivery</span></p>
+      <p class="pay"><span class="bar" aria-hidden="true"><i></i></span><span class="yr"></span></p>
+      <a href="https://pluginsolar.thesolarcentre.co.uk/kits/plug-in-solar-starter-kit-2-panels" rel="noopener">See it at The Solar Centre</a></li><li class="kit" data-id="oc1" data-w="460" data-cost="450.00" data-place="wall ground" data-name="Octopus Energy One-panel bundle, 460 W">
+      <button class="pick" type="button" aria-pressed="false"><span class="who">Octopus Energy</span><span class="nm">One-panel bundle, 460 W</span></button>
+      <p class="says">Wall mount is for “a solid structured wall such as a brick wall”. Delivery included. Choose a wall or a ground mount.</p>
+      <p class="cost"><b>£450</b></p>
+      <p class="pay"><span class="bar" aria-hidden="true"><i></i></span><span class="yr"></span></p>
+      <a href="https://octopus.energy/plug-in-solar/product/single-panel-plug-in-solar-bundle/" rel="noopener">See it at Octopus Energy</a></li><li class="kit" data-id="oc2" data-w="920" data-cost="650.00" data-place="wall ground" data-name="Octopus Energy Two-panel bundle, 920 W">
+      <button class="pick" type="button" aria-pressed="false"><span class="who">Octopus Energy</span><span class="nm">Two-panel bundle, 920 W</span></button>
+      <p class="says">Wall mount is for “a solid structured wall such as a brick wall”. Delivery included. Choose a wall or a ground mount.</p>
+      <p class="cost"><b>£650</b></p>
+      <p class="pay"><span class="bar" aria-hidden="true"><i></i></span><span class="yr"></span></p>
+      <a href="https://octopus.energy/plug-in-solar/product/two-panel-plug-in-solar-bundle/" rel="noopener">See it at Octopus Energy</a></li><li class="kit" data-id="bg" data-w="930" data-cost="649.00" data-place="ground" data-name="British Gas Solar Start, 930 W">
+      <button class="pick" type="button" aria-pressed="false"><span class="who">British Gas</span><span class="nm">Solar Start, 930 W</span></button>
+      <p class="says">“The mounting brackets included in our kit are not suitable for balconies”. Kit only. An engineer’s visit costs more.</p>
+      <p class="cost"><b>£649</b></p>
+      <p class="pay"><span class="bar" aria-hidden="true"><i></i></span><span class="yr"></span></p>
+      <a href="https://www.britishgas.co.uk/electrical/plug-in-solar.html" rel="noopener">See it at British Gas</a></li></ol>
+  <p class="small">Prices were read on each seller’s own page on 27 December 2026 and will change. We haven’t tested the kits. Before you buy, look the model up on the Energy Networks Association’s register: it must be listed as compliant to be plugged in legally. A panel weighs about 22 to 27 kg and catches the wind, so have the building’s owner confirm the railing or wall can take it.</p><!--/KITS-->
+</section>
+
+<section class="ask" id="ask" aria-labelledby="h-ask">
+  <div class="side"><h2 id="h-ask">Rent or lease? Ask before you buy</h2>
+    <noscript><p>The letter writer needs JavaScript too. In short: name the kit, say where it goes and how it’s held, and promise to take it away when you leave.</p></noscript><p>If you rent, you need your landlord’s permission. If you lease, you may need the freeholder’s. This letter answers the questions landlords are told to ask, using the kit and balcony you chose above.</p>
+    <form id="form" novalidate>
+      <label>Your name<input id="f-me" name="name" autocomplete="name" aria-describedby="e-me"></label><p class="err" id="e-me" hidden></p>
+      <label>Who’s it to?<input id="f-to" name="to" autocomplete="off" aria-describedby="e-to"></label><p class="err" id="e-to" hidden></p>
+      <label>Your address<input id="f-ad" name="address" autocomplete="street-address" aria-describedby="e-ad"></label><p class="err" id="e-ad" hidden></p>
+      <p class="go"><button class="btn" type="submit">Copy the letter</button><button class="quiet" type="button" id="dl">Save it as a file</button></p>
+      <p class="done" role="status" id="done"></p>
+      <p class="small">What you type stays on this page. Nothing is sent.</p>
+    </form>
+  </div>
+  <div class="letter" id="letter" aria-label="Your letter"></div>
+</section>
+
+<section class="how" id="how" aria-labelledby="h-how">
+  <h2 id="h-how">How the sums work, and where they stop</h2>
+  <!--HOW--><div class="cols">
+  <div><h3>What a clear balcony makes</h3><p>We start from yearly output for 0.8 kW of upright panels in 20 towns, modelled with the European Commission’s PVGIS tool and <a href="https://www.balconysolarguide.co.uk/guides/balcony-solar-output-by-uk-city">published by Balcony Solar Guide</a>. The compass points between come from its <a href="https://www.balconysolarguide.co.uk/guides/north-facing-balcony-solar-uk">London figures</a>.</p></div>
+  <div><h3>What your print takes away</h3><p>We follow the sun through the middle day of every month and count what your shapes cover. Direct sun is lost behind a shape; light from the rest of the sky is lost in proportion to the sky covered. Leafy trees count for half from November to March.</p></div>
+  <div><h3>What it saves</h3><p>Only power you use as it’s made saves money. We assume 30%, 50% or 70% of it, the range <a href="https://www.balconysolarguide.co.uk/guides/balcony-solar-self-consumption-guide">this guide uses</a>. The 33p a unit is Ofgem’s average cap from 1 January 2027, so change it to the figure on your bill. Payments for spare power are left out, though some suppliers do pay.</p></div>
+  <div><h3>What it can’t know</h3><p>Your print is only as good as your eye. The sums ignore clouds that hang about in one place, hot panels, dirt and wear, and they treat every panel as upright. A tilted one makes more. Expect to be out by a fifth either way. The government’s own estimate is <a href="https://www.gov.uk/government/news/households-can-save-as-plug-in-solar-panels-come-to-market">up to £110 a year</a>.</p></div>
+  <div><h3>The rules</h3><p>Plug-in kits of up to 800 watts have been legal in Great Britain since 27 August 2026, one to a home. They aren’t yet legal in Northern Ireland, so no town there is listed. <a href="https://www.which.co.uk/reviews/solar-panels/article/solar-panels/plug-in-solar-panels-aOhuM9h9notO">Which?</a> says to tell your network operator within 28 days. Listed buildings and some flats may need planning permission.</p></div>
+  <div><h3>The pictures</h3><p>Sun prints, or cyanotypes, are made by laying things on treated paper in daylight. Anna Atkins used them to record seaweed in 1843. The paper, plants, buildings, flat and balcony here were generated and then cut out in code.</p></div>
+  </div><!--/HOW-->
+</section>
+</main>
+<footer><span class="foot-mark" role="img" aria-label="Exposure"></span><p>A demonstration made with Fastidious, a design harness. The products, prices and rules are real and dated; the brand is not a company. It sells nothing and earns nothing from these links.</p></footer>
+<noscript><style>.js-only{display:none}</style></noscript>
+<script type="module" src="main.js"></script>
+</body>
+</html>
