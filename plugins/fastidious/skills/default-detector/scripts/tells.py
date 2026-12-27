@@ -42,6 +42,7 @@ FIX = {
     "T-15": "Source it or remove it: every stat, logo, quote and status light needs a real origin.",
     "T-16": "Rewrite in the client's voice; open headlines on the subject, never on a marketing verb.",
     "T-17": "Use decorative dots and markers only where they mark something; count them.",
+    "T-31": "A marigold button is where models go when purple is banned. Take the hue from the subject; kin.py avoid lists what is spent.",
     "T-28": "Drop the slide or section counter, or make the numbering mean something.",
     "T-29": "Show the icon alone at the size the text needs, or drop it.",
 }
@@ -86,6 +87,12 @@ def scan(name, text):
         h, l, s = hls(m.group(0))
         if 235 <= h <= 290 and s > 0.45 and 0.3 < l < 0.75:
             add("T-02", m.start(), m.group(0))
+    # T-31 marigold, reported once a file
+    for m in re.finditer(r"#[0-9a-fA-F]{6}\b", text):
+        h, l, s = hls(m.group(0))
+        if 36 <= h <= 52 and s > 0.75 and 0.45 < l < 0.72:
+            add("T-31", m.start(), m.group(0))
+            break
     # T-03 orbs and glows
     for m in re.finditer(r"filter\s*:\s*blur\(\s*(\d+)", low):
         if int(m.group(1)) >= 30:

@@ -6,7 +6,7 @@ Reading has a price. Every file opened stays in the session and is paid for agai
 
 ## How to read
 
-- This card, `the-standard.md`, `enhance-loop.md` and the brief, then design. Look at the pictures in `showpieces/` too. Open at most **five** more skill files in the whole build, each for a named trigger.
+- This card, `the-standard.md`, `enhance-loop.md` and the brief, then design. See `showpieces/` for finish, once your own look is chosen. Open at most **five** more skill files in the whole build, each for a named trigger.
 - One file per command, and only the section you need (`grep -n '^#' file`, then that range). Never read the whole skills folder.
 
 | Open this | Only when |
@@ -41,24 +41,17 @@ The strongest device is usually the subject's own thing doing the page's real jo
 
 ## 2. Decide the look from the subject
 
+**See what is spent.** `python3 fastidious/scripts/kin.py avoid` lists the colours, faces and layouts earlier pages used. A first thought found there is habit: return to the subject.
+
 **Search before you choose.** `python3 fastidious/scripts/catalogue.py "<the job in a sentence>"` offers three mixes of style, Coolors palette and type. `--use a/b/c` prints the CSS; `--page <folder>` lets the person choose on a full-screen picture.
 
 **One set of colours.** The page takes its colours from the picture (`colour-director/scripts/picture.py read`) or the picture is regraded into the palette (`picture.py grade`). `picture.py agree` must pass. A style must change how the picture is made (ink, glass, cut paper), as well as the type beside it.
 
-**Avoid the model's own house style.** Hard, never: glowing orbs, frosted glass, gradient headline text, one fancy italic or coloured word in a headline, emoji as icons, a centred hero with a pill button, the same rounded shadowed card for everything, dashboards of nested outlines, invented proof. Only with a written reason: cream grounds, terracotta, framework purple, near-black with one neon accent, tracked-out capitals over sections, mono for labels, pill shapes, coloured side borders, marquees, live dots, icons in tinted tiles, "01 / 02".
+**Avoid the model's own house style.** Hard, never: glowing orbs, frosted glass, gradient headline text, one fancy italic or coloured word in a headline, emoji as icons, a centred hero with a pill button, the same rounded shadowed card for everything, dashboards of nested outlines, invented proof. Only with a written reason: cream grounds, terracotta, framework purple, near-black with one neon accent, tracked-out capitals over sections, mono for labels, pill shapes, coloured side borders, marquees, live dots, icons in tinted tiles, "01 / 02", marigold buttons with dark words.
 
 **Colour.** Take a set from the subject's own materials and light, never one favourite at a time. Every colour has a job: ground, surface, text, one accent for action, signals apart from it. Fill whole areas with it. One loud colour leads where the subject is calm; a joyful or edible one can carry five, each with its own job. Wide range of lightness, tinted lights, darks with a hue. Not the category's code. Stakes set the volume: quiet where people risk money or health, loud where they make things. Write `colour/tokens.json` as `{"colours": {...}, "pairs": [...]}` and run `python3 colour-director/scripts/palette.py check` on it once.
 
-**Type.** One display face whose history fits the subject and one plain companion; a third only for a real job. Load only from the catalogue's pairings or this list (OFL, all on jsDelivr as `https://cdn.jsdelivr.net/npm/<package>@5.3.0/<file>.css`):
-
-| Not in the catalogue | Package and file |
-| --- | --- |
-| Bagnard, Bagnard Sans: craft, inscription | `@fontsource/bagnard/400`, `@fontsource/bagnard-sans/400` |
-| Aleo, Bitter: slab warmth, trade | `@fontsource-variable/aleo/wght`, `@fontsource-variable/bitter/wght` |
-| Spectral, Libertinus Serif: long reading | `@fontsource/spectral/400`, `@fontsource/libertinus-serif/400` |
-| Oranienbaum, Norwester: poster, railway sign | `@fontsource/oranienbaum/400`, `@fontsource/norwester/400` |
-
-The version goes after the package name: `.../npm/@fontsource/bagnard@5.3.0/400.css`. More faces are in `font-registry`. Never a system face, never two display faces arguing. `font-synthesis: none`. Body at least 16px, 45 to 75 characters a line, `tabular-nums` for figures people compare. Use one unforgettable event in type, and break display lines by hand.
+**Type.** One display face whose history fits the subject and one plain companion; a third only for a real job. There is no shortlist: search by voice (`catalogue.py "<voice>" --kind pairings`), then `font-registry`. Never a system face, never two display faces arguing. `font-synthesis: none`. Body at least 16px, 45 to 75 characters a line, `tabular-nums` for figures people compare. Use one unforgettable event in type, and break display lines by hand.
 
 **Shape, edge, material.** One brand shape used everywhere, and every change from one section to the next designed.
 
@@ -102,11 +95,11 @@ It serves the folder, runs every automatic check at once, the standard included,
 
 1. **Look first.** Open the four pictures. Ask: does it perform the idea? Could it be any competitor's? Is anything ugly, crowded, empty or clipped? Would it be the weakest beside the pictures in `showpieces/`? List everything wrong, then mend it all in **one** patch.
 2. **Use it** as the visitor: the whole task, on a phone width, with the keyboard, with a mistake, with the worst-case data.
-3. **Mend the gates' FAILs** in the same patch. `standard` says which of the nine points is missing; build the thing, never explain it away. `--plain` leaves it out, for a working tool, document or wireframe only. Keep a warning only with a line in `DESIGN-RATIONALE.md`.
+3. **Mend the gates' FAILs** in the same patch. `standard` says which of the nine points is missing; build the thing, never explain it away. `--plain` leaves it out, for a working tool, document or wireframe only. `kin` names pages this one resembles: change the choice, unless the client's brand fixes it (`--given colour,type`). Keep a warning only with a line in `DESIGN-RATIONALE.md`.
 4. **Run the gates again** after the last change. Never hand over on an old run.
 
 These steps clear faults and no more. Go on to `enhance-loop.md` and stay in it until its stop test passes; run the gates again at the end and whenever a round changes structure. If separate agents are available, give one fresh critic the pictures, the brief and `default-detector/references/tells.md`, and ask: does this look like a model made it, and what is weakest? If they are not, say the critic did not run.
 
 ## 7. Hand over
 
-One file, `DESIGN-RATIONALE.md`, about a page: the idea and why it won; for each signature moment the personality it shows, what was rejected, how you would test it, who it might fail and its cost; warnings kept; assumptions to confirm; what was not done. Write `STUDIO-STATE.md` with `Route: card` so the work can grow into the full route.
+One file, `DESIGN-RATIONALE.md`, about a page: the idea and why it won; for each signature moment the personality it shows, what was rejected, how you would test it, who it might fail and its cost; warnings kept; assumptions to confirm; what was not done. Run `python3 fastidious/scripts/kin.py remember site/ --name "<job>"`. Write `STUDIO-STATE.md` with `Route: card` so the work can grow into the full route.

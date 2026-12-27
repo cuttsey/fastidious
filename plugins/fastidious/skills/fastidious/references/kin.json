@@ -1,0 +1,16 @@
+{"pages": [
+  {"name": "Kiln & Co.", "display": "Archivo", "body": "Archivo", "fills": ["#1e2bb0", "#e8c75a"], "corner": "slight", "headline": "high right", "plates": 0, "loud": [[235, 91]]},
+  {"name": "Hollow Lane", "display": "IM Fell Double Pica", "body": "Source Serif 4", "fills": ["#c9802f"], "corner": "pill", "headline": "middle left", "plates": 0, "loud": [[35, 66]]},
+  {"name": "Tidewater", "display": "Poetsen One", "body": "Trispace Variable", "fills": [], "corner": "pill", "headline": "middle centre", "plates": 0, "loud": [[15, 100]]},
+  {"name": "Mallow Fenn", "display": "Archivo Narrow Variable", "body": "Spectral", "fills": [], "corner": null, "headline": null, "plates": 0, "loud": [[15, 99]]},
+  {"name": "The Oda boat", "display": "Archivo Variable", "body": "Archivo Variable", "fills": [], "corner": "square", "headline": "high left", "plates": 0, "loud": [[325, 100]]},
+  {"name": "Somewhere, a light", "display": "Archivo Variable", "body": "Hanken Grotesk Variable", "fills": [], "corner": null, "headline": "high left", "plates": 0, "loud": [[35, 33], [335, 26]]},
+  {"name": "Kestle Tern", "display": "Archivo Variable", "body": "Geist Variable", "fills": [], "corner": "slight", "headline": "high left", "plates": 0, "loud": [[35, 77]]},
+  {"name": "Jjan", "display": "Mochiy Pop One", "body": "M PLUS Rounded 1c", "fills": [], "corner": "round", "headline": null, "plates": 5, "loud": [[195, 43], [45, 29]]},
+  {"name": "Purl", "display": "Jersey 10", "body": "Aleo", "fills": ["#9c2727", "#ffb81c"], "corner": "slight", "headline": "high left", "plates": 2, "loud": [[5, 34], [45, 32], [225, 32]]},
+  {"name": "How to be Jjan", "display": "Mochiy Pop One", "body": "M PLUS Rounded 1c", "fills": ["#70d6ff", "#ff70a6", "#ff9770", "#ffd670", "#e9ff70"], "corner": "round", "headline": null, "plates": 5, "loud": [[45, 43], [195, 18], [335, 16]]},
+  {"name": "Ibid.", "display": "Jost", "body": "Libertinus Serif", "fills": [], "corner": "square", "headline": "low left", "plates": 1, "loud": [[25, 75]]},
+  {"name": "Lump", "display": "Chango", "body": "Figtree", "fills": ["#ffc620"], "corner": "round", "headline": null, "plates": 3, "loud": [[205, 29], [355, 28]]},
+  {"name": "The slow bus", "display": "Darumadrop One", "body": "Delius", "fills": ["#f0b443", "#ee6a45"], "corner": "uneven", "headline": null, "plates": 1, "loud": [[35, 39], [205, 30]]},
+  {"name": "Menhir", "display": "Mattone", "body": "Trispace", "fills": ["#ffb13b"], "corner": "square", "headline": "low left", "plates": 7, "loud": [[35, 69]]}
+]}

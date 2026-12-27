@@ -6,6 +6,9 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ### Added
 
+- `fastidious/scripts/kin.py`, and a `kin` gate in `gates.py`: Fastidious now remembers how earlier pages looked and fails a new one that shares their colours, faces or layout. `avoid` lists what is spent before designing, `remember` adds a page at hand-over, and `--given` lets a client's existing brand repeat. The shipped examples are the first entries, and they show why it was needed: a yellow is loud or on the buttons in seven of the last ten.
+- Tells T-31, the marigold button that models choose once purple is banned (eight of nine builds in the first blind test, by three makers), and T-32, the family resemblance.
+- The build card's shortlist of typefaces and the starter page's built-in look are gone. Drafts start grey, in a face and palette chosen for the sentence. `catalogue.py` and `direct.py` pass over faces and button colours already used.
 - `cast-director`: decides whether a brand needs a character or a hero object, which kind and in what style, then fixes it on a model sheet.
 - Three pinned skills join the crew: Antialgorithm, Visualize and see-through.
 - The standard is now carried by the plugin and measured. `fastidious/references/showpieces.md` has pictures of the five pages that set it and how each was made; `standard-check.js`, a new gate in `gates.py`, measures the first screen, its answer to a hand, picture sharpness, colour, lettering, the reach of a choice, repeated sections, the task, and what is left without JavaScript or WebGL. `--plain` leaves it out for working tools and documents.

@@ -16,6 +16,10 @@ import re
 import shutil
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import catalogue  # noqa: E402
+import kin  # noqa: E402
+
 HERE = pathlib.Path(__file__).resolve().parent
 DATA = json.loads((HERE.parent / "references" / "scenes.json").read_text(encoding="utf-8"))
 PART = HERE.parents[2] / "parts" / "scene-stage"
@@ -77,7 +81,8 @@ def start(folder, ids, sentence):
         leave = f", out: {{ type: '{s['change']}', len: .25 }}" if n + 1 < len(ids) else ""
         chapters.append(f"    {{ id: '{i}', layers: standIns['{i}'](){leave} }},")
     page = (STARTERS / "index.html").read_text(encoding="utf-8")
-    page = page.replace("<!-- sections -->", "\n".join(sections)).replace("/* chapters */", "\n".join(chapters).strip())
+    look = catalogue.directions(sentence or " ".join(ids), kin.past())[0]
+    page = page.replace("<!-- look -->", catalogue.css(look["palette"], look["pairing"])).replace("<!-- sections -->", "\n".join(sections)).replace("/* chapters */", "\n".join(chapters).strip())
     (out / "index.html").write_text(page, encoding="utf-8")
     (out / "WORLD.md").write_text(f"# World\n\n> {sentence}\n\nScenes: {', '.join(SCENES[i]['name'] for i in ids)}\n\n- **The place and the hour:**\n- **The materials:**\n- **The physics:**\n- **The showpiece:**\n- **What becomes what:** On this page, ... becomes ...\n\nEverything from `stand-ins.js` must be gone before anyone sees this.\n", encoding="utf-8")
     print(f"Started {out}/index.html. Fill in WORLD.md, then replace stand-ins.js one scene at a time.")
