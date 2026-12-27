@@ -126,9 +126,14 @@ def fingerprint(target, setup=""):
         sys.path.insert(0, str(HERE))
         import gates
         env = gates.node_env()
-    done = subprocess.run(["node", str(HERE / "kin-print.js"), target, *(["--setup", setup] if setup else [])], env=env, capture_output=True, text=True, timeout=150)
-    if server:
-        server.shutdown()
+    try:
+        done = subprocess.run(["node", str(HERE / "kin-print.js"), target, *(["--setup", setup] if setup else [])], env=env, capture_output=True, text=True, timeout=240)
+    except subprocess.TimeoutExpired:
+        print("kin: the page was too slow to read, so it was not compared", file=sys.stderr)
+        sys.exit(2)
+    finally:
+        if server:
+            server.shutdown()
     if done.returncode:
         print(done.stderr.strip() or "kin: the page could not be read", file=sys.stderr)
         sys.exit(2)
