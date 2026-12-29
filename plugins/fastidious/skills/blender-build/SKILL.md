@@ -72,6 +72,8 @@ procedural one when it must follow the object's own form (grain along a stick, w
 3. Then the full set: stills (96–128 samples), turntable (40 samples), GLB.
 4. Check the GLB: size, texture count, and load it in `assets/glb-viewer.html` (copy it beside the file and serve it; `window.RESULT` reports vertices and maps) before handing it on.
 
+5. When there is a `WORLD-BIBLE.md`, put the stills through its series critic with the other pictures. A render that drifts from the world goes back to the spec, never to a retouch.
+
 ## What procedural materials can and can't do
 A procedural material follows the object's form and holds up at whole-object framing. In close-up (the object filling the frame) the denoiser smooths fine fibres into streaks and it stops passing as a photograph. For any close-up, blend in a scanned CC0 texture (`pbr`) or capture the real object. Tested on the cudgel: the hero and the end grain pass, the grip close-up doesn't.
 

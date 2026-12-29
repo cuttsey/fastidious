@@ -17,7 +17,7 @@ The process follows the Design Council's double diamond, alternating divergence 
 - Resuming a project: read `STUDIO-STATE.md` first and continue from there.
 - Steering: when the person asks "what next?", when the work feels off, or when evidence contradicts an earlier decision.
 
-For a single, self-contained task (one critique, one copy review), call the specialist skill directly; the conductor is not needed. For one page or one screen, use `fastidious/references/build-card.md`, which holds this process in brief.
+For a single, self-contained task (one critique, one copy review), call the specialist skill directly; the conductor is not needed. For one page or one screen, use `fastidious/references/build-card.md`, which runs every stage at that size.
 
 Open each skill when its phase begins, one file at a time. Once the first build stands, run `fastidious/references/enhance-loop.md` until its stop test passes. Reading them all first fills the session with instructions that every later turn pays for, and crowds out the work.
 
@@ -35,7 +35,7 @@ Open each skill when its phase begins, one file at a time. Once the first build 
 
 ## Stage 0: take stock
 
-At the start of every session:
+At the start of every session (on a new project, first run the opening steps of `fastidious/references/give-back.md`):
 
 1. **Inventory the skills** available in this session and match them to the phase map below. Mark each as installed or missing. If the job includes promotional film, run `python3 scripts/promo_stack.py check` from the `fastidious` skill's folder (a sibling of this skill's folder) and record the result: the promo stack is pinned, and a version that differs from the lock is a broken dependency.
 2. **Inventory the artefacts** already in the project root (`FRAME.md`, `POSITIONING.md`, `BEAT-MAP.md`, `INTERACTION-BASELINE.md`, `TRANSFER-BRIEF.md`, `SIGN-SYSTEM.md`, `BRAND-SYSTEM.md`, `REFERENCE-BOARD.md`, `WORLD-BIBLE.md`, `COPY-DECK.md`, `COMPONENT-INVENTORY.md`, `MOBILE-AUDIT.md`, `VERIFICATION-LOG.md`, and for film `BRIEF.md`, `NOTE.md` and the Gauntlet ledger, and so on), with their status (draft or locked) and date.
@@ -51,25 +51,25 @@ Write the result to `STUDIO-STATE.md`.
 
 ## The phase map
 
-Skills marked *(planned)* may not be installed yet; check Stage 0.
-
 | Phase | Purpose | Skills, in order | Exit gate |
 | --- | --- | --- | --- |
-| **0. Horizon** (optional) | Sense what is changing and which futures matter | futures-cone *(planned)*, deep-research | Key signals and scenarios recorded |
-| **1. Discover** | Understand people, context and system | design:user-research, deep-research, systems-mapper *(planned)*, design:research-synthesis | Insights evidenced and synthesised |
-| **2. Define** | Choose the problem, the person and the core idea | frame-shifter, positioning-strategist, value-architect *(planned)*, then the route decision in narrative-architect (fit test) | `FRAME.md` and `POSITIONING.md` locked; route chosen; `BEAT-MAP.md` locked on the immersive route |
-| **3. Develop: structure and meaning** | Generate and choose how it works and what it means | analogy-scout, morphological-explorer *(planned)*, sign-system-architect, consequence-scanner *(planned)* | `TRANSFER-BRIEF.md` and `SIGN-SYSTEM.md` locked |
+| **0. Horizon** (optional) | Sense what is changing and which futures matter | deep-research | Key signals and scenarios recorded |
+| **1. Discover** | Understand people, context and system | design:user-research, deep-research, design:research-synthesis | Insights evidenced and synthesised |
+| **2. Define** | Choose the problem, the person and the core idea | frame-shifter, positioning-strategist, then the route decision in narrative-architect (fit test) | `FRAME.md` and `POSITIONING.md` locked; route chosen; `BEAT-MAP.md` locked on the immersive route |
+| **3. Develop: structure and meaning** | Generate and choose how it works and what it means | analogy-scout, sign-system-architect (with its honesty check on the myth) | `TRANSFER-BRIEF.md` and `SIGN-SYSTEM.md` locked |
 | **4. Develop: system and direction** | Turn meaning into tokens, words and a visual direction | identity-director (register, idea, mark, motif and owned colour move), then colour-director and type-director, then brand-system-architect (translating `SIGN-SYSTEM.md` and their choices into tokens), reference-curator, cast-director (whether the work needs a character or hero object, and its style), world-bible (when the work needs a series of pictures), then the art direction lead (see precedence), then copy-director | `IDENTITY.md`, `BRAND-SYSTEM.md`, `REFERENCE-BOARD.md` and `COPY-DECK.md` locked, and `CAST.md` with its model sheet and `WORLD-BIBLE.md` with its anchor frames when there are any; direction chosen from variants |
 | **5. Deliver** | Build it | Immersive route: motion-choreographer with gsap-core and gsap-scrolltrigger, render-engineer (only on escalation), asset-director. Conventional route: interaction-minimum-designer. Both routes: detail-craft (signature moments and the detail layer), component-librarian, design:ux-copy (error and empty states, under copy-director), emil-design-eng, design:design-system, design:design-handoff. Film route: showreel-director, directing the pinned promo stack (hyperframes, motionmaxxing, business-motion-film, the elevenlabs skills) and fastidious-motion for generated shots | Build complete end to end; for film, a rendered master |
 | **5b. Explain** | Justify every detail before assurance | detail-craft stage F (six-register rationale: personality, persuasion, routes deprioritised, proof, inclusion, craft and cost; tags for meaning, journey, ethics, source) | `DESIGN-RATIONALE-DETAILS.md` complete for every detail; shared with the person |
 | **6. Assure** | Check quality, access and performance | `default-detector` (the scan for tells, then a fresh critic on the rendered work), the studio test against the benchmark works (`fastidious/references/studio-benchmark.md`), detail-craft's detail audit (stage E), design:design-critique, design:accessibility-review (static designs), mobile-auditor, scroll-verifier, accessibility-performance-auditor (final gate). Film: business-motion-film's Gauntlet with fresh critics, motionmaxxing's gates, HyperFrames' check, the flash screen and loudness | The fresh critic no longer finds a Claude default, with any soft tell kept explained by its T- number; the studio test passes against two or three comparable benchmark works (`B-` IDs); auditor passes; critique and audit findings resolved or logged. Film: the Gauntlet reaches its quality bar and the flash screen passes |
-| **7. Learn** | Test what matters and feed it back | the measurement plan from `DESIGN-RATIONALE-DETAILS.md` (register 4), experiment-designer *(planned)* | Assumptions tested; results fed back to the phase they affect |
+| **7. Learn** | Test what matters and feed it back | `fastidious/references/give-back.md` on every project (kin, recipe-compiler, taste-library, parts-librarian, new tells, one lesson), then the measurement plan from `DESIGN-RATIONALE-DETAILS.md` (register 4), asked and answered through `fastidious/scripts/outcomes.py` | Give-back complete; assumptions tested; results fed back to the phase they affect |
 
 **Routes.** narrative-architect's fit test decides the route for a website. A pass takes the immersive route; a fail or a plainly conventional site takes the conventional route through interaction-minimum-designer, whose own escalation trigger can still send the build to narrative-architect mid-way. A promotional film (launch or promo film, sizzle reel, hype or teaser) takes the film route. Phases 1 to 3 run as usual, narrative-architect writes the film's `BEAT-MAP.md` without a fit test, and showreel-director runs phases 5 and 6. A film can follow a site build and reuse its artefacts.
 
 **Relationship to build-sequencer.** build-sequencer sequences the build-stage specialists when used alone. When this skill is installed, it owns sequencing and build-sequencer's order is adjusted: frame-shifter runs first, positioning-strategist before brand-system-architect, and sign-system-architect before brand-system-architect. build-sequencer's routing and sequencing rules still apply within the build stages.
 
-Not every project needs every skill. Skip a skill only with a reason, and log the reason.
+**Every stage runs.** Never skip, condense or merge one to save time or tokens. A skill that only some work needs still gets its question asked: "not needed", with a reason about the work, is a result, and it is logged. A mode the person chose (sprint, repair, horizon) sets which phases are in play; within them, every stage runs. For a site, keep the tally with `python3 fastidious/scripts/stages.py`.
+
+**Threads that run through every phase.** option-ledger numbers each option, decision and output. model-switcher sends mechanical steps to a cheaper model. font-registry supplies every face. In phase 5, iconography, blender-build and parts-librarian serve detail-craft and render-engineer. After phase 6, brand-book and supermock run when others will apply the brand or see the work.
 
 ## Precedence rules
 

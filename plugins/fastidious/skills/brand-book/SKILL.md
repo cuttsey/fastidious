@@ -65,7 +65,11 @@ Each page follows the page anatomy in `references/content-model.md`: purpose lin
 - Review screenshots at desktop and phone width before reporting.
 
 ### Stage F: report
-Summarise what the book covers, list the gaps with who decides each, and give the link. Write the six-register rationale only for the book's signature moment and baseline details. The identity's own rationale already lives in `DESIGN-RATIONALE-DETAILS.md`; link to it, don't repeat it.
+Summarise what the book covers, list the gaps with who decides each, and give the link.
+
+**Close the gaps.** A gap that belongs to a skill goes back to it: the mark and motif to `identity-director`, tokens and voice to `brand-system-architect`, icons to `iconography`, words to `copy-director`. That skill settles it with the person in its own file, and the book is updated from there. Go round until every gap left is one only the person can close. The book never settles a gap itself.
+
+ Write the six-register rationale only for the book's signature moment and baseline details. The identity's own rationale already lives in `DESIGN-RATIONALE-DETAILS.md`; link to it, don't repeat it.
 
 ## Guardrails
 - The book documents decisions; it does not make new brand decisions silently. A new rule the book needs is either a *recommendation* (derivable) or a *gap* (needs a decision).

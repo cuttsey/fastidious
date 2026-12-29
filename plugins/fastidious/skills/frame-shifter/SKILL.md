@@ -13,7 +13,7 @@ Framing is the core act of design, not a preliminary to it (Schön, 1983; Dorst,
 
 ## Where it sits in the pipeline
 
-Run it first in the define phase: after any discovery research and futures work, before `narrative-architect`, `analogy-scout`, `value-architect` or any concept work.
+Run it first in the define phase: after any discovery research and futures work, before `narrative-architect`, `analogy-scout` or any concept work.
 
 - **Reads:** the brief as given, research outputs (`research-synthesis`, `deep-research` reports), any futures or scenario files, and the person's own account of the situation.
 - **Writes:** `FRAME.md` in the project root.
@@ -117,7 +117,7 @@ Rewrite the brief through the chosen frame:
 - **The reframed brief,** in a short paragraph.
 - **How might we questions:** three to five, each opening a different line of solution, none so narrow it contains the answer nor so broad it gives no direction.
 - **Success, restated:** what would show the frame was right.
-- **Assumptions to test:** the riskiest claims the frame rests on, ranked by importance and weakness of evidence. These go to `experiment-designer` if installed, or to `studio-conductor`'s log if not.
+- **Assumptions to test:** the riskiest claims the frame rests on, ranked by importance and weakness of evidence. These go to `studio-conductor`'s log, and the ones only the world can settle to `fastidious/scripts/outcomes.py`.
 
 ## The tests
 

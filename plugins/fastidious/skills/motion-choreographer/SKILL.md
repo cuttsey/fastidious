@@ -20,7 +20,7 @@ You are the motion choreographer. You take `BEAT-MAP.md` and build the scroll me
 
 ## Choosing from the parts library
 
-The parts library ships with this plugin at `parts/` (beside `skills/`); a project may also keep its own `parts/`. Check `parts/INDEX.md` for every beat before building anything from scratch.
+The parts library ships with this plugin at `parts/` (beside `skills/`); the person's own shelf is `~/.claude/fastidious/parts/`. Check both indexes for every beat before building anything from scratch.
 
 1. For each beat, filter the index by the beat's intent and by the highest rendering rung the beat is allowed. Shortlist two or three parts whose **Job** line fits what the beat must do for the visitor, not merely how it should look.
 2. Present the shortlist through `option-ledger` with IDs, stating for each what it would do in this beat, its cost band, and how much restyling it needs.
@@ -33,7 +33,7 @@ Composition rules:
 - **No collage.** If the parts chosen for neighbouring beats come from visibly different design languages, restyle them until they share one, or swap one out.
 - **One outside library.** At most one outside animated component library per build, alongside shadcn/ui when used, and only from parts-librarian's "Component libraries" list. Stacking several gives a page several design languages at once.
 - **Motion budget.** Add up the cost bands of all parts on the page; if the total breaks the performance budget, cut the least necessary part first, never the signature.
-- When no part fits a beat, build it from the primitives below as usual, and if the result is good enough to reuse, flag it to `parts-librarian` as a candidate. When a reference shows a technique the library lacks, log it in `parts/WANTED.md` rather than copying it.
+- When no part fits a beat, build it from the primitives below as usual, and if the result is good enough to reuse, flag it to `parts-librarian` as a candidate. When a reference shows a technique the library lacks, log it in `~/.claude/fastidious/parts/WANTED.md` rather than copying it.
 
 ## How the benchmark works move
 

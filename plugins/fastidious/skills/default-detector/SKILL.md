@@ -35,6 +35,6 @@ A clean scan is never a pass by itself. Most of the worst tells (the centred her
 ## Rules
 
 1. Never invent proof to fill a gap. Leave a marked placeholder (`[TODO: real customer quote]`) and say so.
-2. The catalogue grows. When a person or critic names a new tell, add it with the next T- number, its source and its fix.
+2. The catalogue grows. When a person or critic names a new tell, add it to `~/.claude/fastidious/tells.md` with its source and its fix, where an update cannot overwrite it, and read that file alongside the catalogue on every run. In the Fastidious repository itself, add it to the catalogue with the next T- number.
 3. Tokens before prompts. Set the palette and type tokens first so off-brand values cannot appear; then review for hard-coded values that bypass them.
 4. British English, sentence case headings, no em dashes.

@@ -2,6 +2,29 @@
 
 All notable changes to this repository. Versions follow [Semantic Versioning](https://semver.org/).
 
+## Fastidious 1.10.0: 2026-12-29
+
+### Added
+
+- `fastidious/references/every-stage.md`: all 36 stages of a one-page job with the skill that owns each, and `scripts/stages.py`, which writes them into `STAGES.md` and fails while any has no result. "Not needed" must give a reason about the work, never about time or tokens.
+- `fastidious/references/give-back.md`: the last step of every route. Recipes, references, wanted parts, new tells and one lesson carry forward, and `kin.py` keeps the next page from looking like this one.
+- `fastidious/scripts/outcomes.py`: a hand-over asks one to three questions only the world can answer, and a later job asks the person what happened. What held is offered first next time; what did not is changed or retired.
+- A brand book now sends each gap back to the skill that owns the decision, a Blender render goes through the world bible's series critic, and `supermock` asks how the work was received. Every skill now sits in at least one loop.
+
+### Changed
+
+- The README groups the skills as the website does.
+- The build card runs every stage. It no longer condenses the specialists or limits a build to five more skill files, so a build reads more than it did in 1.9.0; the saving measured in `benchmark/results/practice-2.md` no longer applies to it.
+- The quick route now includes the enhance loop, on the signature moment and the main task, and one fresh critic. It covers fewer things and finishes each.
+- `studio-conductor` calls `recipe-compiler`, `parts-librarian`, `brand-book`, `supermock`, `iconography`, `blender-build`, `font-registry`, `option-ledger` and `model-switcher`, which its phase map had left out.
+
+### Fixed
+
+- Recipes were saved only inside the project that made them, so the next project never found them. They are now shelved in `~/.claude/fastidious/recipes/`, where every route looks first.
+- Parts admitted during a job were lost to the next one, or to a plugin update. They now go on the person's own shelf in `~/.claude/fastidious/parts/`, which `motion-choreographer` checks beside the shipped library.
+- `studio-conductor` and `frame-shifter` no longer name six skills that were never built. Their jobs go to skills that exist, and the experiment step is now `outcomes.py`.
+- New tells are kept in `~/.claude/fastidious/tells.md`, where a plugin update cannot erase them.
+
 ## Fastidious 1.9.0: 2026-12-26
 
 ### Added

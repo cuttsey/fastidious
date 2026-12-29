@@ -56,6 +56,9 @@ Pick four to eight artefacts that tell the work's story, mixing scales: one or t
 ### 6. Present
 Build `supermock/index.html`, the "work in the world" page, as a real piece of design (`artifact-design` and the brand's tokens). It opens on the reel, then shows each clip as a muted, looping, `playsinline` video with its poster, a caption (format, place, what it shows), and the photo credits. Publish it as an Artifact, with the videos as files (each under 15 MB; re-encode with a higher CRF if not).
 
+### 7. Bring back what they said
+When the work has been shown, ask the person once how it was received: what people pointed at, what they doubted, what they chose. Record it with `python3 fastidious/scripts/outcomes.py`, naming who said it. Praise with no detail is "unclear". This is how the next job learns from the room.
+
 ## Rules
 - **Real work only.** Everything inside the frame is the actual build or artwork. Don't improve the work in the mockup.
 - **Label concept placements as concepts** ("Concept: 48-sheet, Bristol") unless the campaign actually ran there.
