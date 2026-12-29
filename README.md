@@ -165,12 +165,12 @@ This repository is a Claude Code plugin marketplace with two plugins.
 
 | Group | Skills |
 | --- | --- |
-| Spine | `fastidious`, `studio-conductor`, `build-sequencer`, `option-ledger`, `model-switcher` |
-| Purpose | `frame-shifter`, `positioning-strategist`, `analogy-scout`, `narrative-architect` |
-| Identity | `sign-system-architect`, `identity-director`, `brand-system-architect`, `world-bible`, `cast-director`, `copy-director`, `type-director`, `font-registry`, `colour-director`, `brand-book`, `iconography`, `taste-library`, `reference-curator` |
-| Craft | `detail-craft`, `interaction-minimum-designer`, `interface-director`, `component-librarian`, `parts-librarian`, `motion-choreographer`, `render-engineer`, `asset-director`, `blender-build` |
-| Checks | `default-detector`, `mobile-auditor`, `scroll-verifier`, `accessibility-performance-auditor`, `recipe-compiler` |
-| Presentation | `supermock`, `showreel-director` |
+| Questions the brief | `studio-conductor`, `frame-shifter`, `positioning-strategist`, `narrative-architect`, `analogy-scout` |
+| Gives it a meaning | `sign-system-architect`, `identity-director`, `brand-system-architect`, `brand-book`, `copy-director`, `colour-director`, `type-director`, `font-registry`, `iconography` |
+| Builds the world | `world-bible`, `cast-director`, `asset-director`, `render-engineer`, `blender-build`, `supermock`, `showreel-director` |
+| Makes it feel real | `fastidious`, `detail-craft`, `motion-choreographer`, `interface-director`, `interaction-minimum-designer`, `parts-librarian`, `component-librarian` |
+| Marks its own work | `default-detector`, `accessibility-performance-auditor`, `mobile-auditor`, `scroll-verifier` |
+| Remembers | `taste-library`, `reference-curator`, `option-ledger`, `recipe-compiler`, `build-sequencer`, `model-switcher` |
 
 **The parts library** ([`plugins/fastidious/parts`](plugins/fastidious/parts/INDEX.md)): 25 vetted interaction and experience parts in 29 modules (`scene-stage` for parallax, scrubbed film, 3D and shaders in one scene; scroll effects, text effects, index-to-detail moves, view and page transitions), each normalised to tokens, measured, licence-checked and proven on a made-up brand, with two whole sites built from them as composition tests in [`examples`](examples). `parts-librarian` admits parts; `motion-choreographer` chooses them. The [font registry](plugins/fastidious/parts/fonts/README.md) catalogues the Awwwards free fonts collection; every build takes its type from it by reference, and never uses a basic or generic face.
 

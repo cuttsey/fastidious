@@ -33,7 +33,7 @@ A recipe is not finished until it has been replayed.
 3. Record every difference in `recipes/<slug>/REPLAY-LOG.md`. For each, fix `PROMPT.md` or `CLAUDE.md` so the gap closes, not the replayed output.
 4. Replay again. Stop when a single run matches the original on layout, type, colour, motion and copy, and when `accessibility-performance-auditor` passes on the replayed build too.
 
-Only then shelve it: copy `recipes/<slug>/` to `~/.claude/fastidious/recipes/<slug>/` and add it to `~/.claude/fastidious/recipes/INDEX.md` (slug, niche, signature sentence, link to preview). A recipe left inside its project is one the next project never finds. Leave out client facts and pictures the person has not agreed to keep.
+Only then shelve it: copy `recipes/<slug>/` to `~/.claude/fastidious/recipes/<slug>/` and add it to `~/.claude/fastidious/recipes/INDEX.md` (slug, niche, signature sentence, link to preview, and "proven" once `outcomes.py` has an answer from the world). A recipe left inside its project is one the next project never finds. Leave out client facts and pictures the person has not agreed to keep.
 
 ## Using recipes on a new build
 
