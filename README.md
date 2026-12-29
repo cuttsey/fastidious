@@ -6,9 +6,11 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-171717?style=flat-square" alt="MIT licence"></a>
 </p>
 
-<p align="center"><a href="assets/fastidious-intro.mp4"><img src="assets/fastidious-intro-poster.jpg" alt="The Fastidious tour, on the scene that shows the Kiln and Co. brand book as an example of great output." width="100%"></a></p>
+<p align="center"><a href="assets/fastidious-showreel.mp4"><img src="assets/fastidious-showreel.webp" alt="The Fastidious showreel, playing on a loop. Nine businesses ask AI for a website and all get the same page. Then 38 design skills, sorted into six jobs, turn one default Shop now button into the Open the can button on Jjan, a soda site. The 13 tools and 17 places Fastidious looks follow, then its logo on white." width="480"></a></p>
 
-<p align="center"><a href="assets/fastidious-intro.mp4"><b>Take the 87-second tour</b></a> &middot; <a href="PRFAQ.md"><b>Read the press release and FAQ</b></a></p>
+<p align="center"><a href="assets/fastidious-showreel.mp4"><b>Watch the showreel with sound</b></a> &middot; <a href="https://jamieacutt.com/fastidious/"><b>Visit the site</b></a> &middot; <a href="PRFAQ.md"><b>Read the press release and FAQ</b></a></p>
+
+<p align="center">Fastidious is free and <a href="LICENSE">MIT licensed</a>, so it is ready for you to improve. It is still improving daily. <a href="CONTRIBUTING.md">Here is how to join in</a>.</p>
 
 # Fastidious
 
@@ -54,7 +56,9 @@ Every phase opens wide and then narrows, and you choose. Options are scored agai
 
 ## See it in 87 seconds
 
-The film at the top of this page is a silent tour, with captions: what Fastidious is, the problem it solves, why it starts from great taste (the best work is the baseline, not the ceiling), what it works with, examples of its output, the prompt builder, the sources, where to get it and how to start. Kiln and Co. in the film is an invented business, and its people and images are AI-generated.
+<p align="center"><a href="assets/fastidious-intro.mp4"><img src="assets/fastidious-intro-poster.jpg" alt="The Fastidious tour, on the scene that shows the Kiln and Co. brand book as an example of great output." width="100%"></a></p>
+
+This longer film is a silent tour, with captions: what Fastidious is, the problem it solves, why it starts from great taste (the best work is the baseline, not the ceiling), what it works with, examples of its output, the prompt builder, the sources, where to get it and how to start. Kiln and Co. in the film is an invented business, and its people and images are AI-generated.
 
 Prefer to browse? The [Fastidious site](https://jamieacutt.com/fastidious/) carries the same tour with chapters, the style inventory (60 named styles, and growing, each with a live example and a phrase to paste into a brief) and a prompt builder that crosses your chosen styles with Coolors palettes.
 
