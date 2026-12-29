@@ -6,7 +6,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-171717?style=flat-square" alt="MIT licence"></a>
 </p>
 
-<p align="center"><a href="assets/fastidious-showreel.mp4"><img src="assets/fastidious-showreel.webp" alt="The Fastidious showreel, playing on a loop. Nine businesses ask AI for a website and all get the same page. Then 38 design skills, sorted into six jobs, turn one default Shop now button into the Open the can button on Jjan, a soda site. The 13 tools and 17 places Fastidious looks follow, then its logo on white." width="480"></a></p>
+<p align="center"><a href="assets/fastidious-showreel.mp4"><img src="assets/fastidious-showreel.webp" alt="The Fastidious showreel, playing on a loop. Nine businesses ask AI for a website and all get the same page. Then 38 design skills, sorted into six jobs, turn one default Shop now button into the Open the can button on Jjan, a soda site. Your references form a loop, where the weakest drop out and better ones take their place. Three jobs each leave something for the next: a recipe, a part and a lesson. A map shows all 38 skills joined by 16 loops, five that compound and eleven that hold the line. The 13 tools and 17 places Fastidious looks follow, then its logo on white." width="480"></a></p>
 
 <p align="center"><a href="assets/fastidious-showreel.mp4"><b>Watch the showreel with sound</b></a> &middot; <a href="https://jamieacutt.com/fastidious/"><b>Visit the site</b></a> &middot; <a href="PRFAQ.md"><b>Read the press release and FAQ</b></a></p>
 
@@ -14,9 +14,15 @@
 
 # Fastidious
 
-**One shot at greatness.** Design skills for Claude Code that will not settle for good.
+**Skills that learn.** Design skills for Claude Code that learn your taste and keep improving the craft.
 
 The best designers are always dissatisfied. They know the work could be better, and they keep going until it is. They are fastidious. This is Fastidious.
+
+**It learns your taste.** Share the work you admire and Fastidious keeps it as your own reference library. As better examples arrive, it offers to retire the weakest, and you decide what stays.
+
+**It improves the craft.** A signed-off job can leave a tested recipe, a reusable part and a lesson. The next job looks there before it starts, so it begins further along. Fastidious also remembers the colours, typefaces and layouts it has used, and steers the next job away from them, so better craft does not settle into one house look.
+
+What it learns sits in plain files on your own machine, in `~/.claude/fastidious/`, where you can read, edit or delete it. Carrying it from job to job arrived in version 1.10.0. The loops are built and tested; how much each job gains from the last has not been measured yet.
 
 Any designer can build a strong harness for Claude Code: good prompts, good skills, good tools. Getting great output from it consistently takes something more, a system of context: what the work is for, what it should mean, whose taste it follows, and which decisions were made and why. Fastidious is that system. It gathers the context a senior designer carries in their head, writes it down in plain files and works from it at every step, so great output becomes the norm, and it aims to get there from one brief, in one shot.
 
