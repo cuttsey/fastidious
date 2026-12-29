@@ -1,30 +1,24 @@
 # The build card
 
-The full route for one page or one screen, on one card. It gets you to a first build quickly, so that most of the work goes into `enhance-loop.md`. Read that file too, before you design. The specialists remain the authority: open one when a trigger below sends you there, and never "to be thorough".
-
-Every file opened is paid for again on each later turn.
+The full route for one page or one screen. This card is the thread; the specialists do the work. `every-stage.md` lists every stage and its owner. **Run them all, in order: never skip, condense or merge one.** Most of the effort goes into `enhance-loop.md`.
 
 ## How to read
 
-- This card, `the-standard.md`, `enhance-loop.md` and the brief, then design. See `showpieces/` for finish, once your own look is chosen. Open at most **five** more skill files in the whole build, each for a named trigger.
-- One file per command, and only the section you need (`grep -n '^#' file`, then that range). Never read the whole skills folder.
+- Start with `python3 fastidious/scripts/stages.py start`, then the opening steps of `give-back.md`: what earlier jobs learned.
+- Open each owner's `SKILL.md` when its stage begins, one at a time, never all at once. Record each result in `STAGES.md`. See `showpieces/` for finish, once your own look is chosen.
+- The files below are extra to the stages.
 
 | Open this | Only when |
 | --- | --- |
-| `interface-director/SKILL.md`, sections 2 to 5 | People enter, compare or decide something on the screen |
 | `detail-craft/references/recipes.md`, one recipe | You have chosen a moment and want its tested code |
 | `asset-director/references/picture-recipes.md` | The page needs pictures, which it almost always does |
 | `fastidious/references/showpieces.md`, one entry | You want to see how a page like this one was made |
-| `render-engineer/SKILL.md`, its first two sections | The page has a showpiece scene, which it usually should |
 | `render-engineer/references/photographed-worlds.md` | The scene shows a real place, material or thing, and a generator or photographs are to hand |
 | `fastidious/references/stacks.md`, one section | The project uses React, Vue, Svelte, a site builder or a native app |
 | `fastidious/references/formats.md`, one section | The job is a deck, a banner, a social post or an app screen |
 | `detail-craft/references/immersive-tier.md`, one section | The idea needs sound, film or real 3D |
-| `identity-director/SKILL.md` | The job includes a logo or identity |
-| `cast-director/SKILL.md` | A character or mascot might lead the page |
-| `iconography/SKILL.md` | The page needs four or more icons or drawn motifs |
 | `copy-director/references/devices.md` | The headline is still ordinary after three tries |
-| `motion-choreographer/SKILL.md` with `gsap-scrolltrigger/SKILL.md` | More than half the sections are scroll scenes |
+| `gsap-scrolltrigger/SKILL.md` | Any section is a scroll scene |
 | `studio-conductor/SKILL.md` | The job is bigger than this card: a brand, a campaign, a film, several page types |
 
 ## 1. Frame it (a few minutes, half a page)
@@ -102,4 +96,4 @@ These steps only clear faults. Go on to `enhance-loop.md` and stay in it until i
 
 ## 7. Hand over
 
-One file, `DESIGN-RATIONALE.md`, about a page: the idea and why it won; for each signature moment the personality it shows, what was rejected, how you would test it, who it might fail and its cost; warnings kept; assumptions to confirm; what was not done. Run `python3 fastidious/scripts/kin.py remember site/ --name "<job>"`. Write `STUDIO-STATE.md` with `Route: card` so the work can grow into the full route.
+`DESIGN-RATIONALE.md`: the idea and why it won, warnings kept, assumptions to confirm. `DESIGN-RATIONALE-DETAILS.md`: all six registers, from `detail-craft`. Write `STUDIO-STATE.md` with `Route: card` so the work can grow. Then run `give-back.md`, so the next job starts higher and looks different, and finish with `python3 fastidious/scripts/stages.py check`. Work with an empty stage is not finished.

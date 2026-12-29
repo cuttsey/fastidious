@@ -33,11 +33,11 @@ A recipe is not finished until it has been replayed.
 3. Record every difference in `recipes/<slug>/REPLAY-LOG.md`. For each, fix `PROMPT.md` or `CLAUDE.md` so the gap closes, not the replayed output.
 4. Replay again. Stop when a single run matches the original on layout, type, colour, motion and copy, and when `accessibility-performance-auditor` passes on the replayed build too.
 
-Only then add the recipe to `recipes/INDEX.md` (slug, niche, signature sentence, link to preview).
+Only then shelve it: copy `recipes/<slug>/` to `~/.claude/fastidious/recipes/<slug>/` and add it to `~/.claude/fastidious/recipes/INDEX.md` (slug, niche, signature sentence, link to preview). A recipe left inside its project is one the next project never finds. Leave out client facts and pictures the person has not agreed to keep.
 
 ## Using recipes on a new build
 
-When `build-sequencer` starts a build, check `recipes/INDEX.md` for two or three recipes in the same niche or register. Offer them through `option-ledger` with what each would change for this business and how much work the change is. A recipe is a starting point that still goes through the pipeline's gates, never a way around them. A recipe used for a new client keeps its structure and craft, but its signature must be re-derived for that client's facts, or the result is a template.
+When any route starts a build, check `~/.claude/fastidious/recipes/INDEX.md` for two or three recipes in the same niche or register. Offer them through `option-ledger` with what each would change for this business and how much work the change is. A recipe is a starting point that still goes through the pipeline's gates, never a way around them. A recipe used for a new client keeps its structure and craft, but its signature must be re-derived for that client's facts, or the result is a template. Its colours, faces and layout are already spent: `kin.py` will fail a page that repeats them, and it is right to. Take the craft, never the look.
 
 ## Non-negotiables
 

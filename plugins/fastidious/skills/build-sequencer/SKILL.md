@@ -18,9 +18,9 @@ You are the build sequencer for Fastidious. You do not do the work of any indivi
 7. `scroll-verifier` → produces `VERIFICATION-LOG.md`
 8. `accessibility-performance-auditor` → final sign-off, no file of its own beyond its report
 9. **The premium bar** (below) → checked against the signed-off build; failures go back to the stage that owns them
-10. `recipe-compiler`, when installed → compiles the passed build into a tested, replayable recipe under `recipes/`
+10. `recipe-compiler`, when installed → compiles the passed build into a tested, replayable recipe under `recipes/`, then shelves it for later projects; the rest of `fastidious/references/give-back.md` follows
 
-Before stage 1, when `recipes/INDEX.md` exists, offer two or three recipes in the same niche or register as starting points. A recipe changes where the build starts, never which gates it passes.
+Before stage 1, when `~/.claude/fastidious/recipes/INDEX.md` exists, offer two or three recipes in the same niche or register as starting points. A recipe changes where the build starts, never which gates it passes.
 
 ## Working alongside the rest of Fastidious
 

@@ -2,6 +2,24 @@
 
 All notable changes to this repository. Versions follow [Semantic Versioning](https://semver.org/).
 
+## Fastidious 1.10.0: 2026-12-29
+
+### Added
+
+- `fastidious/references/every-stage.md`: all 36 stages of a one-page job with the skill that owns each, and `scripts/stages.py`, which writes them into `STAGES.md` and fails while any has no result. "Not needed" must give a reason about the work, never about time or tokens.
+- `fastidious/references/give-back.md`: the last step of every route. Recipes, references, wanted parts, new tells and one lesson carry forward, and `kin.py` keeps the next page from looking like this one.
+
+### Changed
+
+- The build card runs every stage. It no longer condenses the specialists or limits a build to five more skill files, so a build reads more than it did in 1.9.0; the saving measured in `benchmark/results/practice-2.md` no longer applies to it.
+- The quick route now includes the enhance loop, on the signature moment and the main task, and one fresh critic. It covers fewer things and finishes each.
+- `studio-conductor` calls `recipe-compiler`, `parts-librarian`, `brand-book`, `supermock`, `iconography`, `blender-build`, `font-registry`, `option-ledger` and `model-switcher`, which its phase map had left out.
+
+### Fixed
+
+- Recipes were saved only inside the project that made them, so the next project never found them. They are now shelved in `~/.claude/fastidious/recipes/`, where every route looks first.
+- New tells are kept in `~/.claude/fastidious/tells.md`, where a plugin update cannot erase them.
+
 ## Fastidious 1.9.0: 2026-12-26
 
 ### Added
