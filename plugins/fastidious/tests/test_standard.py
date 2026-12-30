@@ -52,8 +52,10 @@ class Standard(unittest.TestCase):
         big = "<h1><span hidden></span><span style='position:absolute;opacity:.01'>Oda</span>" + art.format(" width='900' height='225'") + "</h1>"
         page = "<!doctype html><title>Oda. A boat</title><style>body{{margin:0}}header{{position:fixed;top:0}}header svg{{width:96px;height:24px}}</style><header><a id='home' href='#top'>{}</a></header>" + big + "<main style='height:400vh'></main>{}"
         small, swap = "<span style='position:absolute;opacity:.01'>Oda</span>" + art.format(""), "<script>const f=()=>home.style.opacity=scrollY>500?1:0;f();addEventListener('scroll',f)</script>"
-        for header, script, says in ((small, "", "shows the logo twice"), ("Oda", swap, "only types the name"), ("", "", "never seen again"), (small, swap, None)):
-            with self.subTest(says):
+        # the same page on a busy machine: after a scroll it takes three seconds to draw, and the header changes when it draws
+        slow = "<script>let until=0;const draw=requestAnimationFrame.bind(window);window.requestAnimationFrame=f=>until>performance.now()?setTimeout(()=>draw(f),until-performance.now()):draw(f);addEventListener('scroll',()=>{until=until||performance.now()+3000});const g=()=>home.style.opacity=scrollY>500?1:0;g();addEventListener('scroll',()=>requestAnimationFrame(g))</script>"
+        for name, header, script, says in (("twice", small, "", "shows the logo twice"), ("typed", "Oda", swap, "only types the name"), ("gone", "", "", "never seen again"), ("right", small, swap, None), ("right but slow to draw", small, slow, None)):
+            with self.subTest(name):
                 found = [line for line in self.check(page.format(header, script)).stdout.splitlines() if line.startswith("FAIL logo")]
                 self.assertEqual(len(found), 2 if says else 0, found)
                 for line in found:

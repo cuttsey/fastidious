@@ -24,6 +24,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 - Parts admitted during a job were lost to the next one, or to a plugin update. They now go on the person's own shelf in `~/.claude/fastidious/parts/`, which `motion-choreographer` checks beside the shipped library.
 - `studio-conductor` and `frame-shifter` no longer name six skills that were never built. Their jobs go to skills that exist, and the experiment step is now `outcomes.py`.
 - New tells are kept in `~/.claude/fastidious/tells.md`, where a plugin update cannot erase them.
+- `standard-check.js` could say a logo was never seen again when a heavy scene was slow to draw. It now waits for the page to draw after each scroll before it looks.
 
 ## Fastidious 1.9.0: 2026-12-26
 
