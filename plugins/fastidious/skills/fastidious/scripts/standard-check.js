@@ -182,12 +182,15 @@ async function phone(b) {
   [...new Set(faults)].slice(0, 5).forEach(f => add('FAIL', 'everywhere', `on a phone, ${f}`)); await close();
 }
 
+// A heavy scene on a busy machine can take seconds to draw, and a page answers a scroll only when it draws. Wait for that, up to 20 seconds.
+const drawn = p => p.evaluate(() => Promise.race([new Promise(r => setTimeout(r, 20000)), new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r))))]).then(() => {}));
+
 async function logo(b, width, height, where) { // one logo, one place at a time, and the same drawing in both
   const { p, close } = await open(b, width, height), top = await p.evaluate(marks, true);
   if (top.drawn) {
     if (top.shown) add('FAIL', 'logo', `on ${where}, the first screen shows the logo twice: large, and again in the header. Let the large one shrink into the header (parts/homing-mark), or bring the small one in once it has gone`);
     await p.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; }); let later = { shown: 0 };
-    for (const y of [1.6, 2.4, 2.2]) { await p.evaluate(k => scrollTo(0, innerHeight * k), y); await wait(900); const m = await p.evaluate(marks, false); if (!m.still && (m.shown > later.shown || m.art)) later = m; } // the last step looks up, for headers that step aside
+    for (const y of [1.6, 2.4, 2.2]) { await p.evaluate(k => scrollTo(0, innerHeight * k), y); await drawn(p); await wait(900); const m = await p.evaluate(marks, false); if (!m.still && (m.shown > later.shown || m.art)) later = m; } // the last step looks up, for headers that step aside
     if (!later.shown) add('FAIL', 'logo', `on ${where}, the logo drawn on the first screen is never seen again. Put it in the header, as the way back to the top`);
     else if (!later.art) add('FAIL', 'logo', `on ${where}, the first screen draws the logo but the header only types the name. Use the same drawing, simplified if it is too fine at that size`);
   }
